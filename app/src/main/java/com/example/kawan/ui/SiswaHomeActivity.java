@@ -1,26 +1,52 @@
 package com.example.kawan.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.example.kawan.R;
+import com.example.kawan.data.AuthRepository;
+import com.example.kawan.data.Callback;
+import com.example.kawan.model.AppUser;
 
 public class SiswaHomeActivity extends AppCompatActivity {
+
+    private final AuthRepository authRepo = new AuthRepository();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_siswa_home);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        TextView tvSapaan = findViewById(R.id.tvSapaan);
+        authRepo.getCurrentUser(new Callback<AppUser>() {
+            @Override
+            public void onSuccess(AppUser user) {
+                if (user != null) tvSapaan.setText("Halo, " + user.name + "!");
+            }
+
+            @Override
+            public void onError(String message) { }
+        });
+
+        findViewById(R.id.btnLapor).setOnClickListener(v ->
+                startActivity(new Intent(this, ReportFormActivity.class)));
+        findViewById(R.id.btnCekStatus).setOnClickListener(v ->
+                startActivity(new Intent(this, CheckStatusActivity.class)));
+        findViewById(R.id.btnLaporanSaya).setOnClickListener(v ->
+                startActivity(new Intent(this, MyReportsActivity.class)));
+        findViewById(R.id.btnBantuan).setOnClickListener(v ->
+                startActivity(new Intent(this, HelpActivity.class)));
+        findViewById(R.id.btnEdukasi).setOnClickListener(v ->
+                startActivity(new Intent(this, EducationActivity.class)));
+
+        findViewById(R.id.btnKeluar).setOnClickListener(v -> {
+            authRepo.logout();
+            Intent intent = new Intent(this, LoginActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
         });
     }
 }
