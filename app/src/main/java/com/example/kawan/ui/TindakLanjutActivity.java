@@ -9,22 +9,18 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.kawan.R;
-import com.google.firebase.auth.FirebaseAuth;
-import android.widget.Toast;
 
-public class MainActivity extends AppCompatActivity {
+public class TindakLanjutActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_tindak_lanjut);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        FirebaseAuth auth = FirebaseAuth.getInstance();
-        Toast.makeText(this, "Firebase tersambung! User: " + auth.getCurrentUser(), Toast.LENGTH_LONG).show();
     }
 }
