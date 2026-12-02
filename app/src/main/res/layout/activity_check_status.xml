@@ -1,90 +1,128 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:fitsSystemWindows="true"
-    android:background="#F8F7FC">
+    android:background="@color/kawan_background"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="20dp">
 
-        <TextView
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnBack"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:paddingStart="0dp"
             android:text="← Kembali"
-            android:textSize="14sp"
-            android:textColor="#7656A5"
-            android:padding="8dp" />
+            android:textColor="@color/kawan_dark_green" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:text="Cek Status Laporan"
-            android:textSize="25sp"
-            android:textStyle="bold"
-            android:textColor="#292438"
-            android:layout_marginTop="16dp" />
+            android:textColor="@color/kawan_text"
+            android:textSize="26sp"
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="20dp"
             android:text="Masukkan kode tiket untuk melihat perkembangan laporan kamu."
-            android:textSize="14sp"
-            android:textColor="#777184"
-            android:layout_marginTop="6dp"
-            android:layout_marginBottom="20dp" />
+            android:textColor="@color/kawan_text_soft"
+            android:textSize="14sp" />
 
-        <LinearLayout
+        <!-- KARTU INPUT KODE TIKET -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="18dp"
-            android:background="#FFFFFF">
+            app:cardBackgroundColor="@color/kawan_surface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="0dp">
 
-            <EditText
-                android:id="@+id/etTicket"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Masukkan kode tiket"
-                android:inputType="textCapCharacters"
-                android:singleLine="true" />
+                android:orientation="vertical"
+                android:padding="18dp">
 
-            <Button
-                android:id="@+id/btnCheck"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Masukkan kode tiket (contoh: SZ-...)">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etTicket"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapCharacters"
+                        android:singleLine="true" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCheck"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="14dp"
+                    android:text="Cek Status"
+                    app:backgroundTint="@color/kawan_rose"
+                    app:cornerRadius="16dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- KARTU HASIL STATUS (Tersembunyi sebelum dicari) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/kawan_surface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="0dp">
+
+            <TextView
+                android:id="@+id/tvResult"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Cek Status"
-                android:layout_marginTop="16dp" />
+                android:lineSpacingExtra="4dp"
+                android:padding="16dp"
+                android:textColor="@color/kawan_text"
+                android:textSize="15sp" />
+        </com.google.android.material.card.MaterialCardView>
 
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/tvResult"
+        <!-- KARTU RIWAYAT PERUBAHAN (Tersembunyi sebelum dicari) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardHistory"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="16dp"
-            android:layout_marginTop="20dp"
-            android:textSize="16sp"
-            android:textColor="#292438"
-            android:background="#FFFFFF" />
-
-        <TextView
-            android:id="@+id/tvHistory"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="16dp"
             android:layout_marginTop="12dp"
-            android:textSize="14sp"
-            android:textColor="#555064"
-            android:background="#FFFFFF" />
+            android:layout_marginBottom="24dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/kawan_surface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="0dp">
+
+            <TextView
+                android:id="@+id/tvHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="4dp"
+                android:padding="16dp"
+                android:textColor="@color/kawan_text_soft"
+                android:textSize="14sp" />
+        </com.google.android.material.card.MaterialCardView>
 
     </LinearLayout>
-
 </androidx.core.widget.NestedScrollView>

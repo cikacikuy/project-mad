@@ -1,68 +1,173 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/kawan_background"
     android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="20dp">
 
+        <!-- HEADER SAPAAN -->
         <TextView
             android:id="@+id/tvSapaan"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:text="Halo!"
-            android:textSize="24sp"
+            android:textColor="@color/kawan_text"
+            android:textSize="28sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:text="Kamu aman di sini. Mau melakukan apa?" />
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="20dp"
+            android:text="Kamu aman di sini. Apa yang bisa kami bantu hari ini?"
+            android:textColor="@color/kawan_text_soft"
+            android:textSize="14sp" />
 
-        <Button
+        <!-- MENU UTAMA: BUAT LAPORAN -->
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLapor"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Buat Laporan" />
+            android:layout_height="76dp"
+            android:layout_marginBottom="14dp"
+            android:gravity="start|center_vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:text="Buat Laporan"
+            android:textAllCaps="false"
+            android:textColor="@color/kawan_white"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/kawan_rose"
+            app:cornerRadius="20dp"
+            app:icon="@drawable/ic_report_add"
+            app:iconGravity="textStart"
+            app:iconPadding="14dp"
+            app:iconSize="26dp"
+            app:iconTint="@color/kawan_white" />
 
-        <Button
-            android:id="@+id/btnCekStatus"
+        <!-- BARIS 1: 2 KOLOM (CEK STATUS & LAPORAN SAYA) -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Cek Status Laporan" />
+            android:layout_marginBottom="14dp"
+            android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/btnLaporanSaya"
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCekStatus"
+                style="@style/Widget.Material3.Button.ElevatedButton"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_marginEnd="7dp"
+                android:layout_weight="1"
+                android:padding="16dp"
+                android:text="Cek Status\nLaporan"
+                android:textAllCaps="false"
+                android:textColor="@color/kawan_text"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/kawan_surface"
+                app:cornerRadius="20dp"
+                app:elevation="2dp"
+                app:icon="@drawable/ic_search_status"
+                app:iconGravity="top"
+                app:iconPadding="10dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/kawan_dark_green" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLaporanSaya"
+                style="@style/Widget.Material3.Button.ElevatedButton"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_marginStart="7dp"
+                android:layout_weight="1"
+                android:padding="16dp"
+                android:text="Laporan\nSaya"
+                android:textAllCaps="false"
+                android:textColor="@color/kawan_text"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/kawan_surface"
+                app:cornerRadius="20dp"
+                app:elevation="2dp"
+                app:icon="@drawable/ic_folder_history"
+                app:iconGravity="top"
+                app:iconPadding="10dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/kawan_dark_green" />
+        </LinearLayout>
+
+        <!-- BARIS 2: 2 KOLOM (PUSAT BANTUAN & EDUKASI) -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Laporan Saya" />
+            android:layout_marginBottom="24dp"
+            android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/btnBantuan"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Pusat Bantuan" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBantuan"
+                style="@style/Widget.Material3.Button.ElevatedButton"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_marginEnd="7dp"
+                android:layout_weight="1"
+                android:padding="16dp"
+                android:text="Pusat\nBantuan"
+                android:textAllCaps="false"
+                android:textColor="@color/kawan_text"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/kawan_surface"
+                app:cornerRadius="20dp"
+                app:elevation="2dp"
+                app:icon="@drawable/ic_support_help"
+                app:iconGravity="top"
+                app:iconPadding="10dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/kawan_sage" />
 
-        <Button
-            android:id="@+id/btnEdukasi"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Edukasi" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEdukasi"
+                style="@style/Widget.Material3.Button.ElevatedButton"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_marginStart="7dp"
+                android:layout_weight="1"
+                android:padding="16dp"
+                android:text="Pojok\nEdukasi"
+                android:textAllCaps="false"
+                android:textColor="@color/kawan_text"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/kawan_surface"
+                app:cornerRadius="20dp"
+                app:elevation="2dp"
+                app:icon="@drawable/ic_education_book"
+                app:iconGravity="top"
+                app:iconPadding="10dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/kawan_sage" />
+        </LinearLayout>
 
-        <Button
+        <!-- TOMBOL KELUAR -->
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnKeluar"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Keluar" />
+            android:layout_height="52dp"
+            android:text="Keluar"
+            android:textColor="@color/kawan_rose"
+            app:cornerRadius="16dp"
+            app:strokeColor="@color/kawan_rose" />
+
     </LinearLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>

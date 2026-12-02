@@ -33,5 +33,15 @@
         <item name="cornerSize">28dp</item>
     </style>
 
+    <style name="KawanTitle" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/kawan_text</item>
+    </style>
+    <style name="KawanSubtitle" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/kawan_text_soft</item>
+    </style>
+
     <style name="Theme.KAWAN" parent="Base.Theme.KAWAN" />
 </resources>

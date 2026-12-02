@@ -62,6 +62,11 @@ public class ReportFormActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_report_form);
 
+        View btnBack = findViewById(R.id.btnBack);
+        if (btnBack != null) {
+            btnBack.setOnClickListener(v -> finish());
+        }
+
         etLokasi = findViewById(R.id.etLokasi);
         etTanggal = findViewById(R.id.etTanggal);
         etDeskripsi = findViewById(R.id.etDeskripsi);
