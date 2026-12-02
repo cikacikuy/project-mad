@@ -1,10 +1,112 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.ReportFormActivity">
+    android:fillViewport="true">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Buat Laporan"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="Ceritakan dengan aman. Identitasmu bisa disembunyikan dari Guru BK." />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kamu sebagai:" />
+        <RadioGroup
+            android:id="@+id/rgPeran"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton android:id="@+id/rbKorban" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="Korban" />
+            <RadioButton android:id="@+id/rbSaksi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Saksi" />
+        </RadioGroup>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Jenis perundungan" />
+        <Spinner android:id="@+id/spKategori" android:layout_width="match_parent" android:layout_height="48dp" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:hint="Lokasi kejadian">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etLokasi" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:hint="Tanggal kejadian">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etTanggal" android:layout_width="match_parent" android:layout_height="wrap_content" android:focusable="false" android:clickable="true" android:inputType="none" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:hint="Ceritakan apa yang terjadi">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etDeskripsi" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="top" android:inputType="textMultiLine|textCapSentences" android:minLines="4" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:hint="Nama / ciri-ciri terlapor (boleh kosong)">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etTerlapor" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Tingkat urgensi" />
+        <Spinner android:id="@+id/spUrgensi" android:layout_width="match_parent" android:layout_height="48dp" />
+
+        <TextView
+            android:id="@+id/tvDarurat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:text="Kalau kamu dalam bahaya sekarang, jangan menunggu aplikasi. Segera cari orang dewasa yang kamu percaya atau hubungi SAPA 129 (telepon 129 / WhatsApp 08111-129-129)."
+            android:textColor="?attr/colorError"
+            android:visibility="gone" />
+
+        <CheckBox
+            android:id="@+id/cbAnonim"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="Lapor anonim (identitasmu disembunyikan dari Guru BK)" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFoto"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Lampirkan foto bukti (maks 3)" />
+
+        <TextView
+            android:id="@+id/tvFotoInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Belum ada foto" />
+
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnKirim"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Kirim Laporan" />
+    </LinearLayout>
+</ScrollView>

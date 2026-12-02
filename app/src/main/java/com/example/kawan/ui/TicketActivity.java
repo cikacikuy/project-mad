@@ -1,26 +1,46 @@
 package com.example.kawan.ui;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.TextView;
+import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.example.kawan.R;
+import com.example.kawan.model.Konstanta;
 
 public class TicketActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_ticket);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        final String ticket = getIntent().getStringExtra(Konstanta.Extras.TICKET);
+        ((TextView) findViewById(R.id.tvKode)).setText(ticket);
+
+        findViewById(R.id.btnSalin).setOnClickListener(v -> {
+            ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(ClipData.newPlainText("Kode tiket", ticket));
+            Toast.makeText(this, "Kode disalin", Toast.LENGTH_SHORT).show();
+        });
+
+        findViewById(R.id.btnBagikan).setOnClickListener(v -> {
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType("text/plain");
+            send.putExtra(Intent.EXTRA_TEXT, "Kode tiket laporan SAFEZONE-ku: " + ticket);
+            startActivity(Intent.createChooser(send, "Bagikan kode"));
+        });
+
+        findViewById(R.id.btnBeranda).setOnClickListener(v -> {
+            Intent home = new Intent(this, SiswaHomeActivity.class);
+            home.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(home);
+            finish();
         });
     }
 }
