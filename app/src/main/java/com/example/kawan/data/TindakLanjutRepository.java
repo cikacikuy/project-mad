@@ -1,8 +1,16 @@
-
 package com.example.kawan.data;
 
+import com.example.kawan.model.Konstanta;
+import com.example.kawan.model.StatusUpdate;
 import com.example.kawan.model.TindakLanjut;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.Query;
+import com.google.firebase.firestore.WriteBatch;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class TindakLanjutRepository {
 
@@ -19,12 +27,87 @@ public class TindakLanjutRepository {
             return;
         }
 
-        db.collection("reports")
-                .document(reportId)
+        if (data == null) {
+            callback.onError("Data tindak lanjut tidak valid.");
+            return;
+        }
+
+        String ticket = reportId.trim().toUpperCase();
+
+        long now = System.currentTimeMillis();
+        data.createdAt = now;
+
+        DocumentReference reportRef = db.collection("reports")
+                .document(ticket);
+
+        DocumentReference actionRef = reportRef
                 .collection("actions")
-                .add(data)
-                .addOnSuccessListener(documentReference ->
+                .document();
+
+        DocumentReference updateRef = reportRef
+                .collection("updates")
+                .document();
+
+        StatusUpdate statusUpdate = new StatusUpdate();
+        statusUpdate.status = Konstanta.Status.DITINDAKLANJUTI;
+        statusUpdate.message =
+                "Laporan telah ditindaklanjuti oleh guru BK.";
+        statusUpdate.byUid = data.byUid;
+        statusUpdate.createdAt = now;
+
+        WriteBatch batch = db.batch();
+
+        batch.set(actionRef, data);
+
+        batch.update(
+                reportRef,
+                "status",
+                Konstanta.Status.DITINDAKLANJUTI
+        );
+
+        batch.set(updateRef, statusUpdate);
+
+        batch.commit()
+                .addOnSuccessListener(unused ->
                         callback.onSuccess(null))
+                .addOnFailureListener(e ->
+                        callback.onError(e.getMessage()));
+    }
+
+    public void ambilRiwayatTindakLanjut(
+            String reportId,
+            Callback<List<TindakLanjut>> callback) {
+
+        if (reportId == null || reportId.trim().isEmpty()) {
+            callback.onError("Kode laporan tidak valid.");
+            return;
+        }
+
+        String ticket = reportId.trim().toUpperCase();
+
+        db.collection("reports")
+                .document(ticket)
+                .collection("actions")
+                .orderBy("createdAt", Query.Direction.DESCENDING)
+                .get()
+                .addOnSuccessListener(snapshot -> {
+
+                    List<TindakLanjut> riwayat =
+                            new ArrayList<>();
+
+                    for (DocumentSnapshot doc :
+                            snapshot.getDocuments()) {
+
+                        TindakLanjut data =
+                                doc.toObject(TindakLanjut.class);
+
+                        if (data != null) {
+                            riwayat.add(data);
+                        }
+                    }
+
+                    callback.onSuccess(riwayat);
+                })
                 .addOnFailureListener(e ->
                         callback.onError(e.getMessage()));
     }

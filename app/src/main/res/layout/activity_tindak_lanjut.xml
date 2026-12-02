@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="#FFFFFF">
+    android:fitsSystemWindows="true"
+    android:background="#F8F7FC">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -13,95 +15,131 @@
         android:padding="24dp">
 
         <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="← Kembali ke Detail"
+            android:textColor="#7656A5"
+            android:textSize="14sp"
+            android:padding="8dp"
+            android:id="@+id/btnBack" />
+
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Tindak Lanjut Laporan"
-            android:textSize="24sp"
+            android:textSize="25sp"
             android:textStyle="bold"
-            android:textColor="#222222"
-            android:layout_marginBottom="8dp" />
+            android:textColor="#292438"
+            android:layout_marginTop="16dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Catat hasil verifikasi dan tindakan yang dilakukan oleh guru BK."
             android:textSize="14sp"
-            android:textColor="#666666"
+            android:textColor="#777184"
+            android:layout_marginTop="6dp"
             android:layout_marginBottom="20dp" />
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:background="#FFFFFF">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nama pihak terlapor"
+                android:textStyle="bold"
+                android:textColor="#292438" />
+
+            <EditText
+                android:id="@+id/etRespondentName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Masukkan nama pihak terlapor"
+                android:inputType="textPersonName" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Hasil verifikasi"
+                android:textStyle="bold"
+                android:textColor="#292438"
+                android:layout_marginTop="16dp" />
+
+            <EditText
+                android:id="@+id/etVerification"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Masukkan hasil verifikasi"
+                android:inputType="textMultiLine"
+                android:minLines="2"
+                android:gravity="top" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Jenis tindakan"
+                android:textStyle="bold"
+                android:textColor="#292438"
+                android:layout_marginTop="16dp" />
+
+            <EditText
+                android:id="@+id/etActionType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Masukkan jenis tindakan"
+                android:inputType="textCapSentences" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Catatan"
+                android:textStyle="bold"
+                android:textColor="#292438"
+                android:layout_marginTop="16dp" />
+
+            <EditText
+                android:id="@+id/etNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Tambahkan catatan"
+                android:inputType="textMultiLine"
+                android:minLines="3"
+                android:gravity="top" />
+
+            <Button
+                android:id="@+id/btnSaveAction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Simpan Tindak Lanjut"
+                android:layout_marginTop="24dp" />
+
+        </LinearLayout>
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Nama pihak terlapor"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/etRespondentName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Masukkan nama pihak terlapor"
-            android:inputType="textPersonName" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Hasil verifikasi"
+            android:text="Riwayat Tindak Lanjut"
+            android:textSize="19sp"
             android:textStyle="bold"
-            android:layout_marginTop="16dp" />
-
-        <EditText
-            android:id="@+id/etVerification"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Masukkan hasil verifikasi"
-            android:inputType="textMultiLine"
-            android:minLines="2"
-            android:gravity="top" />
+            android:textColor="#292438"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="10dp" />
 
         <TextView
+            android:id="@+id/tvActionHistory"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Jenis tindakan"
-            android:textStyle="bold"
-            android:layout_marginTop="16dp" />
-
-        <EditText
-            android:id="@+id/etActionType"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Masukkan jenis tindakan"
-            android:inputType="textCapSentences" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Catatan"
-            android:textStyle="bold"
-            android:layout_marginTop="16dp" />
-
-        <EditText
-            android:id="@+id/etNote"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Tambahkan catatan"
-            android:inputType="textMultiLine"
-            android:minLines="3"
-            android:gravity="top" />
-
-        <Button
-            android:id="@+id/btnSaveAction"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Simpan Tindak Lanjut"
-            android:layout_marginTop="24dp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnBack"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingStart="0dp"
-            android:text="← Kembali ke Detail" />
+            android:text="Memuat riwayat tindak lanjut..."
+            android:textSize="14sp"
+            android:textColor="#777184"
+            android:padding="16dp"
+            android:background="#FFFFFF" />
 
     </LinearLayout>
-</ScrollView>
+
+</androidx.core.widget.NestedScrollView>
