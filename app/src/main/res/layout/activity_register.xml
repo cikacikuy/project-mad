@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true">
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    android:background="#F8F7FC">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -12,18 +16,21 @@
         android:padding="24dp">
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Buat Akun"
             android:textSize="28sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:textColor="#292438" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="6dp"
             android:layout_marginBottom="24dp"
-            android:text="Daftar dulu supaya kamu bisa melapor dengan aman." />
+            android:text="Daftar dulu supaya kamu bisa melapor dengan aman."
+            android:textColor="#777184"
+            android:textSize="14sp" />
 
         <com.google.android.material.textfield.TextInputLayout
             style="?attr/textInputOutlinedStyle"
@@ -71,7 +78,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Kelas" />
+            android:text="Kelas"
+            android:textStyle="bold"
+            android:textColor="#292438" />
 
         <Spinner
             android:id="@+id/spKelas"
@@ -80,16 +89,17 @@
 
         <CheckBox
             android:id="@+id/cbSetuju"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Saya mengerti bahwa laporan saya bisa dilihat oleh Guru BK" />
+            android:text="Saya mengerti bahwa laporan saya bisa dilihat oleh Guru BK"
+            android:textColor="#555064" />
 
         <Button
             android:id="@+id/btnDaftar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="20dp"
             android:text="Daftar" />
 
         <com.google.android.material.button.MaterialButton
@@ -98,7 +108,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:paddingStart="0dp"
-            android:text="← Kembali ke Login" />
+            android:text="← Kembali ke Login"
+            android:textColor="#7656A5" />
 
         <ProgressBar
             android:id="@+id/progress"
@@ -115,6 +126,9 @@
             android:layout_marginTop="16dp"
             android:gravity="center"
             android:padding="8dp"
-            android:text="Sudah punya akun? Masuk" />
+            android:text="Sudah punya akun? Masuk"
+            android:textColor="#7656A5" />
+
     </LinearLayout>
-</ScrollView>
+
+</androidx.core.widget.NestedScrollView>

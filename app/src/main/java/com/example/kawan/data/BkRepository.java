@@ -20,8 +20,14 @@ public class BkRepository {
 
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
 
+    private String normalizeTicket(String ticket) {
+        return ticket == null ? "" : ticket.trim().toUpperCase();
+    }
+
     public void getAllReports(Callback<List<Report>> callback) {
-        db.collection("reports").orderBy("createdAt", Query.Direction.DESCENDING).get()
+        db.collection("reports")
+                .orderBy("createdAt", Query.Direction.DESCENDING)
+                .get()
                 .addOnSuccessListener(snap -> {
                     List<Report> out = new ArrayList<>();
                     for (QueryDocumentSnapshot d : snap) {
@@ -31,44 +37,79 @@ public class BkRepository {
                     }
                     callback.onSuccess(out);
                 })
-                .addOnFailureListener(e -> callback.onError("Gagal memuat laporan: " + e.getMessage()));
+                .addOnFailureListener(e ->
+                        callback.onError("Gagal memuat laporan: " + e.getMessage()));
     }
 
-    public void updateStatus(String ticket, String newStatus, String message, Callback<Void> callback) {
+    public void updateStatus(String ticket, String newStatus,
+                             String message, Callback<Void> callback) {
         FirebaseUser bk = FirebaseAuth.getInstance().getCurrentUser();
-        if (bk == null) { callback.onError("Kamu belum login."); return; }
 
-        DocumentReference ref = db.collection("reports").document(ticket);
+        if (bk == null) {
+            callback.onError("Kamu belum login.");
+            return;
+        }
+
+        String id = normalizeTicket(ticket);
+        if (id.isEmpty()) {
+            callback.onError("Kode tiket tidak valid.");
+            return;
+        }
+
+        long now = System.currentTimeMillis();
+        DocumentReference ref = db.collection("reports").document(id);
+
         Map<String, Object> upd = new HashMap<>();
         upd.put("status", newStatus);
         upd.put("message", message == null ? "" : message);
         upd.put("byUid", bk.getUid());
-        upd.put("createdAt", System.currentTimeMillis());
+        upd.put("createdAt", now);
 
         WriteBatch b = db.batch();
         b.update(ref, "status", newStatus);
         b.set(ref.collection("updates").document(), upd);
+
         b.commit()
                 .addOnSuccessListener(v -> callback.onSuccess(null))
-                .addOnFailureListener(e -> callback.onError("Gagal mengubah status: " + e.getMessage()));
+                .addOnFailureListener(e ->
+                        callback.onError("Gagal mengubah status: " + e.getMessage()));
     }
 
     public void addNote(String ticket, String text, Callback<Void> callback) {
         FirebaseUser bk = FirebaseAuth.getInstance().getCurrentUser();
-        if (bk == null) { callback.onError("Kamu belum login."); return; }
+
+        if (bk == null) {
+            callback.onError("Kamu belum login.");
+            return;
+        }
+
+        String id = normalizeTicket(ticket);
+        if (id.isEmpty()) {
+            callback.onError("Kode tiket tidak valid.");
+            return;
+        }
 
         Map<String, Object> n = new HashMap<>();
         n.put("text", text);
         n.put("byUid", bk.getUid());
         n.put("createdAt", System.currentTimeMillis());
 
-        db.collection("reports").document(ticket).collection("notes").add(n)
+        db.collection("reports").document(id).collection("notes").add(n)
                 .addOnSuccessListener(r -> callback.onSuccess(null))
-                .addOnFailureListener(e -> callback.onError("Gagal menyimpan catatan: " + e.getMessage()));
+                .addOnFailureListener(e ->
+                        callback.onError("Gagal menyimpan catatan: " + e.getMessage()));
     }
 
     public void getNotes(String ticket, Callback<List<Note>> callback) {
-        db.collection("reports").document(ticket).collection("notes").orderBy("createdAt").get()
+        String id = normalizeTicket(ticket);
+
+        if (id.isEmpty()) {
+            callback.onError("Kode tiket tidak valid.");
+            return;
+        }
+
+        db.collection("reports").document(id).collection("notes")
+                .orderBy("createdAt").get()
                 .addOnSuccessListener(snap -> {
                     List<Note> out = new ArrayList<>();
                     for (QueryDocumentSnapshot d : snap) {
@@ -78,11 +119,20 @@ public class BkRepository {
                     }
                     callback.onSuccess(out);
                 })
-                .addOnFailureListener(e -> callback.onError("Gagal memuat catatan: " + e.getMessage()));
+                .addOnFailureListener(e ->
+                        callback.onError("Gagal memuat catatan: " + e.getMessage()));
     }
 
     public void getEvidence(String ticket, Callback<List<Evidence>> callback) {
-        db.collection("reports").document(ticket).collection("evidence").orderBy("createdAt").get()
+        String id = normalizeTicket(ticket);
+
+        if (id.isEmpty()) {
+            callback.onError("Kode tiket tidak valid.");
+            return;
+        }
+
+        db.collection("reports").document(id).collection("evidence")
+                .orderBy("createdAt").get()
                 .addOnSuccessListener(snap -> {
                     List<Evidence> out = new ArrayList<>();
                     for (QueryDocumentSnapshot d : snap) {
@@ -92,6 +142,7 @@ public class BkRepository {
                     }
                     callback.onSuccess(out);
                 })
-                .addOnFailureListener(e -> callback.onError("Gagal memuat foto: " + e.getMessage()));
+                .addOnFailureListener(e ->
+                        callback.onError("Gagal memuat foto: " + e.getMessage()));
     }
 }
