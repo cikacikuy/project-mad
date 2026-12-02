@@ -33,6 +33,14 @@ public class ReportRepository {
         if (imagesBase64 != null && imagesBase64.size() > 3) {
             callback.onError("Maksimal 3 foto."); return;
         }
+        if (imagesBase64 != null) {
+            for (String img : imagesBase64) {
+                if (img.length() > 400000) {
+                    callback.onError("Foto terlalu besar. Pilih foto lain.");
+                    return;
+                }
+            }
+        }
 
         final long now = System.currentTimeMillis();
         final String ticket = TicketGenerator.generate();
@@ -50,13 +58,6 @@ public class ReportRepository {
         owner.put("uid", user.getUid());
         owner.put("createdAt", now);
         batch.set(db.collection("report_owners").document(ticket), owner);
-
-        StatusUpdate first = new StatusUpdate();
-        first.status = Konstanta.Status.DITERIMA;
-        first.message = "Laporanmu sudah kami terima.";
-        first.byUid = "";
-        first.createdAt = now;
-        batch.set(reportRef.collection("updates").document(), first);
 
         if (imagesBase64 != null) {
             for (String img : imagesBase64) {
