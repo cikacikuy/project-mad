@@ -126,8 +126,8 @@ public class ReportFormActivity extends AppCompatActivity {
     private void kirim() {
         String lokasi = String.valueOf(etLokasi.getText()).trim();
         String deskripsi = String.valueOf(etDeskripsi.getText()).trim();
-        if (lokasi.isEmpty()) { etLokasi.setError("Isi lokasi dulu ya"); return; }
-        if (deskripsi.isEmpty()) { etDeskripsi.setError("Ceritakan apa yang terjadi"); return; }
+        if (lokasi.isEmpty()) { etLokasi.setError("Isi lokasi kejadiannya dulu ya"); return; }
+        if (deskripsi.isEmpty()) { etDeskripsi.setError("Ceritakan dulu apa yang terjadi ya"); return; }
 
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user == null) { toast("Kamu belum login."); return; }

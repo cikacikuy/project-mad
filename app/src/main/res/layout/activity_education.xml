@@ -35,7 +35,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:layout_marginBottom="16dp"
-            android:text="Kenali jenis perundungan, dampaknya, dan langkah aman melindungi diri maupun teman."
+            android:text="Biar makin paham batas antara bercanda dan bullying, serta cara jaga diri maupun temanmu."
             android:textColor="@color/kawan_text_soft"
             android:textSize="14sp" />
 
@@ -73,7 +73,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Sekolah adalah Ruang Aman"
+                        android:text="Sekolah itu Ruang Amanmu"
                         android:textColor="@color/kawan_dark_green"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -82,7 +82,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Perundungan bukan candaan biasa. Kamu berhak merasa aman, didengar, dan dilindungi."
+                        android:text="Kalau sudah bikin sakit hati atau takut, itu bukan lagi bercanda. Kamu berhak merasa aman dan didengar."
                         android:textColor="@color/kawan_text"
                         android:textSize="13sp" />
                 </LinearLayout>
@@ -124,7 +124,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
                         android:layout_weight="1"
-                        android:text="1. Apa saja 4 jenis perundungan (bullying)?"
+                        android:text="1. Apa saja bentuk bullying yang sering terjadi?"
                         android:textColor="@color/kawan_text"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -144,7 +144,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:lineSpacingExtra="3dp"
-                    android:text="• Fisik: Memukul, mendorong, menendang, meludahi, atau merusak barang milik orang lain.\n• Verbal: Mengejek, memberi julukan buruk, menghina fisik/keluarga, mengancam, atau mempermalukan di depan umum.\n• Sosial: Sengaja mengucilkan, menyebarkan gosip bohong, atau menghasut teman lain agar menjauhi seseorang.\n• Cyberbullying: Menghina, menyebar foto/video tanpa izin, atau meneror lewat media sosial dan grup chat."
+                    android:text="• Fisik: Memukul, mendorong, menjegal, atau sengaja merusak barang milikmu.\n• Verbal: Mengejek, memberi julukan yang merendahkan, body shaming, mengancam, atau mempermalukan di depan umum.\n• Sosial: Sengaja mengucilkan, menyebar gosip bohong, atau menghasut circle teman supaya menjauhi seseorang.\n• Cyberbullying: Menghina, menyebar foto/video tanpa izin, atau meneror lewat media sosial dan grup chat."
                     android:textColor="@color/kawan_text"
                     android:textSize="13sp"
                     android:visibility="gone" />
@@ -186,7 +186,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
                         android:layout_weight="1"
-                        android:text="2. Mengapa perundungan berdampak serius?"
+                        android:text="2. Kenapa bullying nggak boleh dianggap sepele?"
                         android:textColor="@color/kawan_text"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -206,7 +206,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:lineSpacingExtra="3dp"
-                    android:text="Perundungan bukan sekadar 'masalah sepele' atau 'bercanda'. Dampaknya bisa membuat korban mengalami:\n• Rasa cemas berlebihan, takut masuk sekolah, dan menarik diri dari pergaulan.\n• Penurunan konsentrasi belajar dan prestasi akademik.\n• Gangguan tidur, stres berkepanjangan, hingga hilangnya rasa percaya diri.\n• Luka fisik maupun trauma emosional yang bertahan lama jika tidak segera ditangani."
+                    android:text="Bullying bukan sekadar 'candaan biasa'. Dampaknya nyata dan bisa bikin seseorang:\n• Sering merasa cemas, takut berangkat sekolah, dan menarik diri dari lingkungan.\n• Susah fokus belajar sehingga nilai dan semangat ikut turun.\n• Mengalami gangguan tidur, stres berkepanjangan, sampai kehilangan rasa percaya diri.\n• Menyimpan trauma emosional maupun luka fisik yang bertahan lama kalau dibiarkan."
                     android:textColor="@color/kawan_text"
                     android:textSize="13sp"
                     android:visibility="gone" />
@@ -248,7 +248,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
                         android:layout_weight="1"
-                        android:text="3. Apa yang harus dilakukan jika menjadi korban?"
+                        android:text="3. Harus ngapain kalau kamu mengalami bullying?"
                         android:textColor="@color/kawan_text"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -268,7 +268,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:lineSpacingExtra="3dp"
-                    android:text="1. Ingat bahwa ini BUKAN salahmu. Jangan menyalahkan diri sendiri.\n2. Simpan bukti: ambil tangkapan layar (screenshot) chat/komentar, catat tanggal, lokasi, dan siapa saja yang terlibat.\n3. Ceritakan kepada orang dewasa tepercaya (Guru BK, wali kelas, atau orang tua).\n4. Gunakan fitur Buat Laporan di aplikasi ini (bisa secara anonim) agar segera ditangani sekolah."
+                    android:text="1. Ingat, ini BUKAN salahmu. Jangan menyalahkan diri sendiri.\n2. Simpan buktinya: screenshot chat atau komentar, catat waktu, tempat, dan siapa yang terlibat.\n3. Cerita ke orang dewasa yang kamu percaya (Guru BK, wali kelas, atau orang tua).\n4. Gunakan menu Buat Laporan di aplikasi ini (bisa anonim) supaya sekolah bisa segera bantu."
                     android:textColor="@color/kawan_text"
                     android:textSize="13sp"
                     android:visibility="gone" />
@@ -310,7 +310,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
                         android:layout_weight="1"
-                        android:text="4. Bagaimana jika melihat teman dirundung (Saksi)?"
+                        android:text="4. Gimana kalau lihat teman di-bully?"
                         android:textColor="@color/kawan_text"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -330,7 +330,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:lineSpacingExtra="3dp"
-                    android:text="• Jangan ikut menertawakan, merekam untuk disebarkan, atau membiarkan kejadian berlanjut.\n• Dampingi korban menjauh dari situasi berbahaya jika kondisi memungkinkan.\n• Bantu laporkan kejadian tersebut sebagai 'Saksi' lewat aplikasi ini tanpa takut namamu ketahuan pelaku."
+                    android:text="• Jangan ikut menertawakan, merekam buat konten, atau diam saja.\n• Temani temanmu menjauh dari lokasi kejadian kalau situasinya aman.\n• Bantu laporkan kejadiannya sebagai 'Saksi' lewat aplikasi ini—identitasmu aman dan bisa disembunyikan."
                     android:textColor="@color/kawan_text"
                     android:textSize="13sp"
                     android:visibility="gone" />

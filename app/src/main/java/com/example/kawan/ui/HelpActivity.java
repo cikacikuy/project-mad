@@ -11,67 +11,54 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.kawan.R;
-import com.google.android.material.button.MaterialButton;
 
 public class HelpActivity extends AppCompatActivity {
 
-    // Nomor kontak simulasi sekolah & kontak resmi SAPA 129
-    private static final String NOMOR_BK_TELP = "081234567890";
-    private static final String NOMOR_BK_WA = "6281234567890";
+    private static final String NOMOR_BK = "6281234567890";
     private static final String NOMOR_SAPA_TELP = "129";
     private static final String NOMOR_SAPA_WA = "628111129129";
-
-    private static final String TEMPLATE_BK =
-            "Halo Bapak/Ibu Guru BK SMA XYZ, saya ingin berkonsultasi mengenai kejadian perundungan yang saya alami/saksikan. Kapan kiranya saya bisa menemui Bapak/Ibu secara aman?";
-
-    private static final String TEMPLATE_SAPA =
-            "Halo Layanan SAPA 129, saya siswa SMA ingin mengadukan/berkonsultasi terkait kasus perundungan (bullying).";
+    private static final String TEMPLATE_PESAN =
+            "Halo Bapak/Ibu Guru BK, saya ingin berkonsultasi mengenai kejadian perundungan yang saya alami/saksikan. Kapan kiranya saya bisa menemui Bapak/Ibu secara aman?";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_help);
 
-        MaterialButton btnBack = findViewById(R.id.btnBack);
-        MaterialButton btnWaBk = findViewById(R.id.btnWaBk);
-        MaterialButton btnCallBk = findViewById(R.id.btnCallBk);
-        MaterialButton btnCopyTemplate = findViewById(R.id.btnCopyTemplate);
-        MaterialButton btnCallSapa = findViewById(R.id.btnCallSapa);
-        MaterialButton btnWaSapa = findViewById(R.id.btnWaSapa);
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
-        btnBack.setOnClickListener(v -> finish());
+        findViewById(R.id.btnWaBk).setOnClickListener(v ->
+                openUrl("https://wa.me/" + NOMOR_BK + "?text=" + Uri.encode(TEMPLATE_PESAN)));
 
-        btnWaBk.setOnClickListener(v -> bukaWhatsApp(NOMOR_BK_WA, TEMPLATE_BK));
-        btnCallBk.setOnClickListener(v -> bukaTelepon(NOMOR_BK_TELP));
+        findViewById(R.id.btnCallBk).setOnClickListener(v ->
+                dialNumber("081234567890"));
 
-        btnCopyTemplate.setOnClickListener(v -> {
-            ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            if (cm != null) {
-                cm.setPrimaryClip(ClipData.newPlainText("Template Guru BK", TEMPLATE_BK));
-                Toast.makeText(this, "Template pesan disalin ke clipboard!", Toast.LENGTH_SHORT).show();
-            }
+        findViewById(R.id.btnCopyTemplate).setOnClickListener(v -> {
+            ClipboardManager cb = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            cb.setPrimaryClip(ClipData.newPlainText("Template Pesan BK", TEMPLATE_PESAN));
+            Toast.makeText(this, "Contoh pesan berhasil disalin", Toast.LENGTH_SHORT).show();
         });
 
-        btnCallSapa.setOnClickListener(v -> bukaTelepon(NOMOR_SAPA_TELP));
-        btnWaSapa.setOnClickListener(v -> bukaWhatsApp(NOMOR_SAPA_WA, TEMPLATE_SAPA));
+        findViewById(R.id.btnCallSapa).setOnClickListener(v ->
+                dialNumber(NOMOR_SAPA_TELP));
+
+        findViewById(R.id.btnWaSapa).setOnClickListener(v ->
+                openUrl("https://wa.me/" + NOMOR_SAPA_WA + "?text=" + Uri.encode("Halo SAPA 129, saya membutuhkan bantuan terkait kasus perundungan di sekolah.")));
     }
 
-    private void bukaTelepon(String nomor) {
+    private void openUrl(String url) {
         try {
-            Intent intent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + nomor));
-            startActivity(intent);
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
         } catch (Exception e) {
-            Toast.makeText(this, "Tidak dapat membuka aplikasi telepon.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Tidak ada aplikasi untuk membuka tautan ini", Toast.LENGTH_SHORT).show();
         }
     }
 
-    private void bukaWhatsApp(String nomorInternasional, String pesan) {
+    private void dialNumber(String phone) {
         try {
-            String url = "https://wa.me/" + nomorInternasional + "?text=" + Uri.encode(pesan);
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-            startActivity(intent);
+            startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + phone)));
         } catch (Exception e) {
-            Toast.makeText(this, "WhatsApp tidak terpasang di perangkat ini.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Aplikasi telepon tidak tersedia", Toast.LENGTH_SHORT).show();
         }
     }
 }

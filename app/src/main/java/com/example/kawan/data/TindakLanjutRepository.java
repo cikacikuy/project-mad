@@ -32,46 +32,47 @@ public class TindakLanjutRepository {
             return;
         }
 
-        String ticket = reportId.trim().toUpperCase();
-
-        long now = System.currentTimeMillis();
+        final String ticket = reportId.trim().toUpperCase();
+        final long now = System.currentTimeMillis();
         data.createdAt = now;
 
-        DocumentReference reportRef = db.collection("reports")
-                .document(ticket);
+        final DocumentReference reportRef = db.collection("reports").document(ticket);
 
-        DocumentReference actionRef = reportRef
-                .collection("actions")
-                .document();
+        // Baca status sekarang dulu, baru putuskan apakah status boleh diubah
+        reportRef.get()
+                .addOnSuccessListener(doc -> {
+                    if (!doc.exists()) {
+                        callback.onError("Laporan tidak ditemukan.");
+                        return;
+                    }
 
-        DocumentReference updateRef = reportRef
-                .collection("updates")
-                .document();
+                    String statusSekarang = doc.getString("status");
+                    boolean bolehUbahStatus =
+                            Konstanta.Status.DITERIMA.equals(statusSekarang)
+                                    || Konstanta.Status.DIPROSES.equals(statusSekarang);
 
-        StatusUpdate statusUpdate = new StatusUpdate();
-        statusUpdate.status = Konstanta.Status.DITINDAKLANJUTI;
-        statusUpdate.message =
-                "Laporan telah ditindaklanjuti oleh guru BK.";
-        statusUpdate.byUid = data.byUid;
-        statusUpdate.createdAt = now;
+                    WriteBatch batch = db.batch();
 
-        WriteBatch batch = db.batch();
+                    // Tindakan selalu dicatat
+                    batch.set(reportRef.collection("actions").document(), data);
 
-        batch.set(actionRef, data);
+                    // Status hanya naik ke "Ditindaklanjuti" kalau belum sampai sana
+                    if (bolehUbahStatus) {
+                        StatusUpdate statusUpdate = new StatusUpdate();
+                        statusUpdate.status = Konstanta.Status.DITINDAKLANJUTI;
+                        statusUpdate.message = "Laporan telah ditindaklanjuti oleh guru BK.";
+                        statusUpdate.byUid = data.byUid;
+                        statusUpdate.createdAt = now;
 
-        batch.update(
-                reportRef,
-                "status",
-                Konstanta.Status.DITINDAKLANJUTI
-        );
+                        batch.update(reportRef, "status", Konstanta.Status.DITINDAKLANJUTI);
+                        batch.set(reportRef.collection("updates").document(), statusUpdate);
+                    }
 
-        batch.set(updateRef, statusUpdate);
-
-        batch.commit()
-                .addOnSuccessListener(unused ->
-                        callback.onSuccess(null))
-                .addOnFailureListener(e ->
-                        callback.onError(e.getMessage()));
+                    batch.commit()
+                            .addOnSuccessListener(unused -> callback.onSuccess(null))
+                            .addOnFailureListener(e -> callback.onError(e.getMessage()));
+                })
+                .addOnFailureListener(e -> callback.onError(e.getMessage()));
     }
 
     public void ambilRiwayatTindakLanjut(

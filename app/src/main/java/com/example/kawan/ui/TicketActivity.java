@@ -1,4 +1,3 @@
-
 package com.example.kawan.ui;
 
 import android.content.ClipData;
@@ -21,56 +20,26 @@ public class TicketActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ticket);
 
-        final String ticket =
-                getIntent().getStringExtra(Konstanta.Extras.TICKET);
+        String ticketCode = getIntent().getStringExtra(Konstanta.Extras.TICKET);
+        if (ticketCode == null) ticketCode = "-";
 
-        TextView tvKode = findViewById(R.id.tvKode);
+        TextView tvTicketCode = findViewById(R.id.tvTicketCode);
+        tvTicketCode.setText(ticketCode);
 
-        if (ticket == null || ticket.trim().isEmpty()) {
-            Toast.makeText(this,
-                    "Kode tiket tidak ditemukan.",
-                    Toast.LENGTH_SHORT).show();
-            finish();
-            return;
-        }
-
-        tvKode.setText(ticket);
-
+        final String finalCode = ticketCode;
         findViewById(R.id.btnSalin).setOnClickListener(v -> {
-            ClipboardManager cm = (ClipboardManager)
-                    getSystemService(Context.CLIPBOARD_SERVICE);
-
-            cm.setPrimaryClip(
-                    ClipData.newPlainText("Kode tiket", ticket));
-
-            Toast.makeText(this,
-                    "Kode disalin",
-                    Toast.LENGTH_SHORT).show();
+            ClipboardManager cb = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            cb.setPrimaryClip(ClipData.newPlainText("Kode Tiket KAWAN", finalCode));
+            Toast.makeText(this, "Kode tiket berhasil disalin", Toast.LENGTH_SHORT).show();
         });
 
         findViewById(R.id.btnBagikan).setOnClickListener(v -> {
-            Intent send = new Intent(Intent.ACTION_SEND);
-            send.setType("text/plain");
-
-            send.putExtra(
-                    Intent.EXTRA_TEXT,
-                    "Kode tiket laporan KAWAN-ku: " + ticket
-            );
-
-            startActivity(
-                    Intent.createChooser(send, "Bagikan kode"));
+            Intent sendIntent = new Intent(Intent.ACTION_SEND);
+            sendIntent.setType("text/plain");
+            sendIntent.putExtra(Intent.EXTRA_TEXT, "Kode tiket laporan KAWAN-ku: " + finalCode);
+            startActivity(Intent.createChooser(sendIntent, "Bagikan kode tiket"));
         });
 
-        findViewById(R.id.btnBeranda).setOnClickListener(v -> {
-            Intent home = new Intent(
-                    this, SiswaHomeActivity.class);
-
-            home.addFlags(
-                    Intent.FLAG_ACTIVITY_CLEAR_TOP
-                            | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-
-            startActivity(home);
-            finish();
-        });
+        findViewById(R.id.btnSelesai).setOnClickListener(v -> finish());
     }
 }

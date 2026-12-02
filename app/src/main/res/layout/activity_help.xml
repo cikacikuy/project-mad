@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="20dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnBack"
@@ -27,7 +27,7 @@
             android:layout_height="wrap_content"
             android:text="Pusat Bantuan"
             android:textColor="@color/kawan_text"
-            android:textSize="24sp"
+            android:textSize="26sp"
             android:textStyle="bold" />
 
         <TextView
@@ -35,7 +35,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:layout_marginBottom="16dp"
-            android:text="Kamu tidak sendirian. Jika butuh bicara langsung atau dalam keadaan mendesak, hubungi kontak resmi di bawah ini."
+            android:text="Kamu nggak sendirian. Kalau butuh ngobrol langsung atau dalam kondisi mendesak, hubungi kontak resmi di bawah ini."
             android:textColor="@color/kawan_text_soft"
             android:textSize="14sp" />
 
@@ -67,7 +67,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Ruang BK SMA XYZ (Lantai 1, Sebelah Ruang UKS)\nJam Layanan: Senin–Jumat, 07.00–15.30 WIB"
+                    android:text="Ruang BK Sekolah (Lantai 1, Sebelah Ruang UKS)\nJam Layanan: Senin–Jumat, 07.00–15.30 WIB"
                     android:textColor="@color/kawan_text_soft"
                     android:textSize="13sp" />
 
@@ -76,8 +76,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:background="@color/kawan_background"
-                    android:padding="10dp"
-                    android:text="Template Pesan ke Guru BK:\n&quot;Halo Bapak/Ibu Guru BK SMA XYZ, saya ingin berkonsultasi mengenai kejadian perundungan yang saya alami/saksikan. Kapan kiranya saya bisa menemui Bapak/Ibu secara aman?&quot;"
+                    android:padding="12dp"
+                    android:text="Contoh pesan ke Guru BK:\n&quot;Halo Bapak/Ibu Guru BK, saya ingin berkonsultasi mengenai kejadian perundungan yang saya alami/saksikan. Kapan kiranya saya bisa menemui Bapak/Ibu secara aman?&quot;"
                     android:textColor="@color/kawan_text"
                     android:textSize="12sp" />
 
@@ -116,7 +116,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="end"
-                    android:text="Salin Template Pesan"
+                    android:text="Salin Contoh Pesan"
                     android:textColor="@color/kawan_sage" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -150,7 +150,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Layanan sahabat perempuan dan anak resmi dari pemerintah (gratis, 24 jam) jika kamu membutuhkan perlindungan segera atau pendampingan di luar sekolah."
+                    android:text="Layanan pendampingan resmi dari pemerintah (gratis, 24 jam) kalau kamu butuh perlindungan cepat atau bantuan di luar sekolah."
                     android:textColor="@color/kawan_text"
                     android:textSize="13sp" />
 
@@ -185,12 +185,11 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- INFO TAMBAHAN -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="32dp"
-            android:text="Catatan: Aplikasi ini tidak memiliki notifikasi otomatis. Setelah melapor di aplikasi, periksa menu Cek Status secara berkala untuk melihat balasan dari Guru BK."
+            android:text="Catatan: Aplikasi ini belum memiliki notifikasi otomatis. Setelah melapor, cek menu Cek Status secara berkala untuk melihat balasan dari Guru BK ya."
             android:textColor="@color/kawan_text_soft"
             android:textSize="12sp" />
 

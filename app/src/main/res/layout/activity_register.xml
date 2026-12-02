@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:fitsSystemWindows="true"
-    android:background="#F8F7FC">
+    android:background="@color/kawan_background"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -15,42 +12,63 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <TextView
-            android:layout_width="match_parent"
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Buat Akun"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:textColor="#292438" />
+            android:paddingStart="0dp"
+            android:text="← Kembali"
+            android:textColor="@color/kawan_dark_green" />
 
         <TextView
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:layout_marginBottom="24dp"
-            android:text="Daftar dulu supaya kamu bisa melapor dengan aman."
-            android:textColor="#777184"
+            android:layout_marginTop="4dp"
+            android:text="Buat Akun Baru"
+            android:textColor="@color/kawan_text"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="20dp"
+            android:text="Tenang, saat melapor nanti kamu tetap bisa memilih mode anonim."
+            android:textColor="@color/kawan_text_soft"
             android:textSize="14sp" />
 
         <com.google.android.material.textfield.TextInputLayout
-            style="?attr/textInputOutlinedStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Nama lengkap">
+            android:hint="Nama lengkapmu">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etNama"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textPersonName" />
+                android:inputType="textPersonName|textCapWords" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Pilih kelasmu"
+            android:textColor="@color/kawan_text"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spKelas"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
         <com.google.android.material.textfield.TextInputLayout
-            style="?attr/textInputOutlinedStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="Email">
+            android:layout_marginTop="10dp"
+            android:hint="Email aktif">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etEmail"
@@ -60,11 +78,10 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
-            style="?attr/textInputOutlinedStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="Password (minimal 6 karakter)"
+            android:hint="Kata sandi (minimal 6 karakter)"
             app:endIconMode="password_toggle">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -74,61 +91,38 @@
                 android:inputType="textPassword" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Kelas"
-            android:textStyle="bold"
-            android:textColor="#292438" />
-
-        <Spinner
-            android:id="@+id/spKelas"
-            android:layout_width="match_parent"
-            android:layout_height="48dp" />
-
         <CheckBox
             android:id="@+id/cbSetuju"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Saya mengerti bahwa laporan saya bisa dilihat oleh Guru BK"
-            android:textColor="#555064" />
-
-        <Button
-            android:id="@+id/btnDaftar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Daftar" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnBack"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingStart="0dp"
-            android:text="← Kembali ke Login"
-            android:textColor="#7656A5" />
+            android:text="Saya berkomitmen menyampaikan laporan secara jujur dan bertanggung jawab." />
 
         <ProgressBar
             android:id="@+id/progress"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
             android:visibility="gone" />
 
-        <TextView
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDaftar"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="18dp"
+            android:text="Daftar Sekarang"
+            app:backgroundTint="@color/kawan_rose"
+            app:cornerRadius="16dp" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/tvKeLogin"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center"
-            android:padding="8dp"
-            android:text="Sudah punya akun? Masuk"
-            android:textColor="#7656A5" />
+            android:layout_marginTop="8dp"
+            android:text="Sudah punya akun? Masuk di sini"
+            android:textColor="@color/kawan_dark_green" />
 
     </LinearLayout>
-
 </androidx.core.widget.NestedScrollView>

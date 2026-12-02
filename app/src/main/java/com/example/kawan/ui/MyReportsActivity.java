@@ -45,7 +45,7 @@ public class MyReportsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_my_reports);
 
         MaterialButton btnBack = findViewById(R.id.btnBack);
-        rvReports = findViewById(R.id.rvReports);
+        rvReports = findViewById(R.id.rvLaporan);
         progress = findViewById(R.id.progress);
         tvEmpty = findViewById(R.id.tvEmpty);
 

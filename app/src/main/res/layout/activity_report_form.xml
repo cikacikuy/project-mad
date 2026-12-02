@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="20dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnBack"
@@ -26,21 +26,24 @@
             android:layout_height="wrap_content"
             android:text="Buat Laporan"
             android:textColor="@color/kawan_text"
-            android:textSize="24sp"
+            android:textSize="26sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:text="Ceritakan dengan aman. Identitasmu bisa disembunyikan dari Guru BK."
-            android:textColor="@color/kawan_text_soft" />
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:text="Ceritakan yang terjadi dengan tenang. Kamu bisa sembunyikan identitasmu dari Guru BK."
+            android:textColor="@color/kawan_text_soft"
+            android:textSize="14sp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Kamu sebagai:"
-            android:textColor="@color/kawan_text" />
+            android:text="Posisi kamu dalam kejadian ini:"
+            android:textColor="@color/kawan_text"
+            android:textStyle="bold" />
 
         <RadioGroup
             android:id="@+id/rgPeran"
@@ -53,21 +56,23 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="Korban" />
+                android:text="Saya yang mengalami (Korban)" />
 
             <RadioButton
                 android:id="@+id/rbSaksi"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Saksi" />
+                android:layout_marginStart="8dp"
+                android:text="Saya melihatnya (Saksi)" />
         </RadioGroup>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Jenis perundungan"
-            android:textColor="@color/kawan_text" />
+            android:layout_marginTop="10dp"
+            android:text="Bentuk perundungan yang terjadi"
+            android:textColor="@color/kawan_text"
+            android:textStyle="bold" />
 
         <Spinner
             android:id="@+id/spKategori"
@@ -77,8 +82,8 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:hint="Lokasi kejadian">
+            android:layout_marginTop="10dp"
+            android:hint="Di mana kejadiannya? (contoh: Kantin, Kelas, Grup WA)">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etLokasi"
@@ -90,8 +95,8 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:hint="Tanggal kejadian">
+            android:layout_marginTop="10dp"
+            android:hint="Kapan kejadiannya?">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etTanggal"
@@ -105,8 +110,8 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:hint="Ceritakan apa yang terjadi">
+            android:layout_marginTop="10dp"
+            android:hint="Ceritakan yang terjadi secara jelas">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etDeskripsi"
@@ -120,8 +125,8 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:hint="Nama / ciri-ciri terlapor (boleh kosong)">
+            android:layout_marginTop="10dp"
+            android:hint="Siapa pelakunya / ciri-cirinya? (opsional)">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etTerlapor"
@@ -133,9 +138,10 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Tingkat urgensi"
-            android:textColor="@color/kawan_text" />
+            android:layout_marginTop="10dp"
+            android:text="Seberapa mendesak kondisi ini?"
+            android:textColor="@color/kawan_text"
+            android:textStyle="bold" />
 
         <Spinner
             android:id="@+id/spUrgensi"
@@ -146,25 +152,29 @@
             android:id="@+id/tvDarurat"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="8dp"
-            android:text="Kalau kamu dalam bahaya sekarang, jangan menunggu aplikasi. Segera cari orang dewasa yang kamu percaya atau hubungi SAPA 129 (telepon 129 / WhatsApp 08111-129-129)."
+            android:layout_marginTop="6dp"
+            android:background="@color/kawan_rose_soft"
+            android:padding="12dp"
+            android:text="Kalau kamu dalam bahaya sekarang, jangan tunggu aplikasi. Segera temui guru/orang dewasa terdekat atau hubungi SAPA 129 (Telepon 129 / WA 08111-129-129)."
             android:textColor="@color/kawan_emergency"
+            android:textSize="13sp"
             android:visibility="gone" />
 
         <CheckBox
             android:id="@+id/cbAnonim"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:checked="true"
-            android:text="Lapor anonim (identitasmu disembunyikan dari Guru BK)" />
+            android:text="Kirim sebagai anonim (namamu disembunyikan dari Guru BK)" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnFoto"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Lampirkan foto bukti (maks 3, opsional)"
+            android:layout_marginTop="10dp"
+            android:text="Lampirkan foto/screenshot bukti (maks 3, opsional)"
             android:textColor="@color/kawan_dark_green"
             app:cornerRadius="16dp"
             app:strokeColor="@color/kawan_dark_green" />
@@ -173,22 +183,24 @@
             android:id="@+id/tvFotoInfo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Belum ada foto"
-            android:textColor="@color/kawan_text_soft" />
+            android:layout_marginTop="4dp"
+            android:text="Belum ada foto yang dipilih"
+            android:textColor="@color/kawan_text_soft"
+            android:textSize="12sp" />
 
         <ProgressBar
             android:id="@+id/progress"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
             android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnKirim"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="16dp"
             android:layout_marginBottom="32dp"
             android:text="Kirim Laporan"
             app:backgroundTint="@color/kawan_rose"
