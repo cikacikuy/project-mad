@@ -20,6 +20,8 @@
         <item name="android:windowLightStatusBar">false</item>
         <item name="shapeAppearanceSmallComponent">@style/KawanShapeSmall</item>
         <item name="shapeAppearanceMediumComponent">@style/KawanShapeMedium</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
     </style>
 
     <style name="KawanShapeSmall" parent="ShapeAppearance.Material3.SmallComponent">
