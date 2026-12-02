@@ -37,6 +37,8 @@ public class TindakLanjutActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_tindak_lanjut);
 
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+
         ViewCompat.setOnApplyWindowInsetsListener(
                 findViewById(R.id.main), (v, insets) -> {
                     Insets systemBars = insets.getInsets(

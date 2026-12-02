@@ -37,6 +37,8 @@ public class CheckStatusActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_check_status);
+        
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main),
                 (v, insets) -> {
@@ -53,6 +55,12 @@ public class CheckStatusActivity extends AppCompatActivity {
         tvHistory = findViewById(R.id.tvHistory);
 
         btnCheck.setOnClickListener(v -> checkStatus());
+
+        String extraTicket = getIntent().getStringExtra(com.example.kawan.model.Konstanta.Extras.TICKET);
+        if (extraTicket != null && !extraTicket.trim().isEmpty()) {
+            etTicket.setText(extraTicket);
+            checkStatus();
+        }
     }
 
     private void checkStatus() {

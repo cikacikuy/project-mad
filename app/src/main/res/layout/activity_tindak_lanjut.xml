@@ -95,5 +95,13 @@
             android:text="Simpan Tindak Lanjut"
             android:layout_marginTop="24dp" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="0dp"
+            android:text="← Kembali ke Detail" />
+
     </LinearLayout>
 </ScrollView>

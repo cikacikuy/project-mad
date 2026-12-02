@@ -2,20 +2,28 @@ package com.example.kawan.ui;
 
 import android.content.Intent;
 import android.content.res.ColorStateList;
-import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.text.format.DateFormat;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.kawan.R;
 import com.example.kawan.data.AuthRepository;
+import com.example.kawan.data.BkRepository;
+import com.example.kawan.data.Callback;
+import com.example.kawan.model.Konstanta;
+import com.example.kawan.model.Report;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
@@ -27,13 +35,14 @@ import java.util.List;
 public class BkDashboardActivity extends AppCompatActivity {
 
     private static final String ALL = "Semua";
-    private static final int ROSE = Color.parseColor("#E8645A");
 
-    private final List<ReportItem> allReports = new ArrayList<>();
-    private final List<ReportItem> visibleReports = new ArrayList<>();
+    private final BkRepository bkRepo = new BkRepository();
+    private final List<Report> allReports = new ArrayList<>();
+    private final List<Report> visibleReports = new ArrayList<>();
 
     private ReportAdapter adapter;
     private TextView tvSummary, tvEmpty;
+    private ProgressBar progress;
 
     private String selectedStatus = ALL;
     private String selectedCategory = ALL;
@@ -45,19 +54,41 @@ public class BkDashboardActivity extends AppCompatActivity {
 
         tvSummary = findViewById(R.id.tvSummary);
         tvEmpty = findViewById(R.id.tvEmpty);
+        progress = findViewById(R.id.progress);
         RecyclerView rv = findViewById(R.id.rvLaporan);
         ChipGroup chipStatus = findViewById(R.id.chipGroupStatus);
         ChipGroup chipCategory = findViewById(R.id.chipGroupKategori);
         MaterialButton btnKeluar = findViewById(R.id.btnKeluar);
+        MaterialButton btnStats = findViewById(R.id.btnStats);
 
-        adapter = new ReportAdapter(visibleReports);
+        adapter = new ReportAdapter(visibleReports, report -> {
+            Intent intent = new Intent(BkDashboardActivity.this, ReportDetailActivity.class);
+            intent.putExtra(Konstanta.Extras.TICKET, report.id);
+            startActivity(intent);
+        });
         rv.setLayoutManager(new LinearLayoutManager(this));
         rv.setAdapter(adapter);
 
-        setupChips(chipStatus, new String[]{ALL, "Baru", "Diproses", "Selesai"}, true);
-        setupChips(chipCategory, new String[]{ALL, "Akademik", "Pribadi", "Sosial", "Perundungan"}, false);
+        String[] statusOptions = new String[]{
+                ALL,
+                Konstanta.Status.DITERIMA,
+                Konstanta.Status.DIPROSES,
+                Konstanta.Status.DITINDAKLANJUTI,
+                Konstanta.Status.SELESAI
+        };
+        String[] categoryOptions = new String[]{
+                ALL,
+                Konstanta.Category.FISIK,
+                Konstanta.Category.VERBAL,
+                Konstanta.Category.SOSIAL,
+                Konstanta.Category.SIBER
+        };
 
-        loadReports();
+        setupChips(chipStatus, statusOptions, true);
+        setupChips(chipCategory, categoryOptions, false);
+
+        btnStats.setOnClickListener(v ->
+                startActivity(new Intent(BkDashboardActivity.this, StatsActivity.class)));
 
         btnKeluar.setOnClickListener(v -> {
             new AuthRepository().logout();
@@ -67,13 +98,23 @@ public class BkDashboardActivity extends AppCompatActivity {
         });
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadReports();
+    }
+
     private void setupChips(ChipGroup group, String[] labels, boolean isStatus) {
+        int rose = ContextCompat.getColor(this, R.color.kawan_rose);
+        int white = ContextCompat.getColor(this, R.color.kawan_white);
+        int textSoft = ContextCompat.getColor(this, R.color.kawan_text_soft);
+
         ColorStateList bg = new ColorStateList(
                 new int[][]{{android.R.attr.state_checked}, {}},
-                new int[]{ROSE, Color.WHITE});
+                new int[]{rose, white});
         ColorStateList text = new ColorStateList(
                 new int[][]{{android.R.attr.state_checked}, {}},
-                new int[]{Color.WHITE, Color.parseColor("#6B5B57")});
+                new int[]{white, textSoft});
 
         for (int i = 0; i < labels.length; i++) {
             Chip chip = new Chip(this);
@@ -98,50 +139,61 @@ public class BkDashboardActivity extends AppCompatActivity {
     }
 
     private void loadReports() {
-        // TODO: ganti dengan data asli dari BkRepository / ReportRepository
-        // Argumen terakhir = nama pelapor. Kosong ("") berarti ditampilkan sebagai Anonim.
-        allReports.clear();
-        allReports.add(new ReportItem("Teman sering diejek di kelas", "Perundungan", "Baru", true, "Rina Putri"));
-        allReports.add(new ReportItem("Nilai turun terus", "Akademik", "Diproses", false, "Dimas Aditya"));
-        allReports.add(new ReportItem("Sulit bergaul di sekolah", "Sosial", "Selesai", false, ""));
-        allReports.add(new ReportItem("Merasa tertekan karena keluarga", "Pribadi", "Baru", true, "Salsa Nur"));
-        applyFilter();
+        progress.setVisibility(View.VISIBLE);
+        tvEmpty.setVisibility(View.GONE);
+        bkRepo.getAllReports(new Callback<List<Report>>() {
+            @Override
+            public void onSuccess(List<Report> data) {
+                progress.setVisibility(View.GONE);
+                allReports.clear();
+                allReports.addAll(data);
+                applyFilter();
+            }
+
+            @Override
+            public void onError(String message) {
+                progress.setVisibility(View.GONE);
+                Toast.makeText(BkDashboardActivity.this, message, Toast.LENGTH_LONG).show();
+            }
+        });
     }
 
     private void applyFilter() {
         visibleReports.clear();
-        for (ReportItem r : allReports) {
-            boolean statusOk = ALL.equals(selectedStatus) || r.status.equals(selectedStatus);
-            boolean categoryOk = ALL.equals(selectedCategory) || r.category.equals(selectedCategory);
+        for (Report r : allReports) {
+            boolean statusOk = ALL.equals(selectedStatus) || selectedStatus.equals(r.status);
+            boolean categoryOk = ALL.equals(selectedCategory) || selectedCategory.equals(r.category);
             if (statusOk && categoryOk) visibleReports.add(r);
         }
-        Collections.sort(visibleReports, (a, b) -> Boolean.compare(b.urgent, a.urgent));
+
+        Collections.sort(visibleReports, (a, b) -> {
+            boolean aUrgent = Konstanta.Urgency.MENDESAK.equals(a.urgency);
+            boolean bUrgent = Konstanta.Urgency.MENDESAK.equals(b.urgency);
+            if (aUrgent != bUrgent) return Boolean.compare(bUrgent, aUrgent);
+            return Long.compare(b.createdAt, a.createdAt);
+        });
+
         adapter.notifyDataSetChanged();
 
         int urgentCount = 0;
-        for (ReportItem r : visibleReports) if (r.urgent) urgentCount++;
+        for (Report r : visibleReports) {
+            if (Konstanta.Urgency.MENDESAK.equals(r.urgency)) urgentCount++;
+        }
         tvSummary.setText(visibleReports.size() + " laporan • " + urgentCount + " mendesak");
         tvEmpty.setVisibility(visibleReports.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
-    static class ReportItem {
-        final String title, category, status, reporter;
-        final boolean urgent;
-
-        ReportItem(String title, String category, String status, boolean urgent, String reporter) {
-            this.title = title;
-            this.category = category;
-            this.status = status;
-            this.urgent = urgent;
-            this.reporter = reporter;
-        }
+    interface OnReportClickListener {
+        void onReportClick(Report report);
     }
 
     static class ReportAdapter extends RecyclerView.Adapter<ReportAdapter.VH> {
-        private final List<ReportItem> data;
+        private final List<Report> data;
+        private final OnReportClickListener listener;
 
-        ReportAdapter(List<ReportItem> data) {
+        ReportAdapter(List<Report> data, OnReportClickListener listener) {
             this.data = data;
+            this.listener = listener;
         }
 
         @NonNull
@@ -154,23 +206,40 @@ public class BkDashboardActivity extends AppCompatActivity {
 
         @Override
         public void onBindViewHolder(@NonNull VH h, int position) {
-            ReportItem r = data.get(position);
-            h.title.setText(r.title);
-            h.category.setText(r.category);
-            boolean anonim = r.reporter == null || r.reporter.isEmpty();
-            h.reporter.setText("Pelapor: " + (anonim ? "Anonim" : r.reporter));
-            h.status.setText(r.status);
-            h.urgent.setVisibility(r.urgent ? View.VISIBLE : View.GONE);
-            h.accent.setBackgroundColor(Color.parseColor(r.urgent ? "#C62828" : "#E6DCD9"));
+            Report r = data.get(position);
+            boolean urgent = Konstanta.Urgency.MENDESAK.equals(r.urgency);
+            String tanggal = DateFormat.format("dd MMM yyyy", r.createdAt).toString();
 
-            String color;
-            switch (r.status) {
-                case "Diproses": color = "#F2A33A"; break;
-                case "Selesai":  color = "#4CAF7D"; break;
-                default:         color = "#E8645A"; break;
+            h.title.setText(r.id + " • " + r.location);
+            h.category.setText(r.category + " (" + tanggal + ")");
+
+            boolean anonim = r.isAnonymous || r.reporterName == null || r.reporterName.trim().isEmpty();
+            String peran = Konstanta.ReporterRole.SAKSI.equals(r.reporterRole) ? "Saksi" : "Korban";
+            h.reporter.setText("Pelapor (" + peran + "): " + (anonim ? "Anonim" : r.reporterName));
+
+            h.status.setText(r.status);
+            h.urgent.setVisibility(urgent ? View.VISIBLE : View.GONE);
+
+            int accentRes = urgent ? R.color.urgensi_mendesak : R.color.kawan_sage_soft;
+            h.accent.setBackgroundColor(ContextCompat.getColor(h.itemView.getContext(), accentRes));
+
+            int badgeColorRes;
+            if (Konstanta.Status.DIPROSES.equals(r.status)) {
+                badgeColorRes = R.color.status_diproses;
+            } else if (Konstanta.Status.DITINDAKLANJUTI.equals(r.status)) {
+                badgeColorRes = R.color.status_tindaklanjut;
+            } else if (Konstanta.Status.SELESAI.equals(r.status)) {
+                badgeColorRes = R.color.status_selesai;
+            } else {
+                badgeColorRes = R.color.status_diterima;
             }
-            h.status.setBackgroundResource(R.drawable.bg_badge);
-            h.status.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor(color)));
+
+            GradientDrawable bg = new GradientDrawable();
+            bg.setCornerRadius(24f);
+            bg.setColor(ContextCompat.getColor(h.itemView.getContext(), badgeColorRes));
+            h.status.setBackground(bg);
+
+            h.itemView.setOnClickListener(v -> listener.onReportClick(r));
         }
 
         @Override

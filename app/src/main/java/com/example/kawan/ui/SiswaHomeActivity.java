@@ -48,29 +48,5 @@ public class SiswaHomeActivity extends AppCompatActivity {
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
         });
-
-        findViewById(R.id.btnLapor).setOnClickListener(v -> {
-            com.example.kawan.model.Report r = new com.example.kawan.model.Report();
-            r.category = "Verbal";
-            r.location = "Kantin";
-            r.description = "tes dari kode";
-            r.isAnonymous = true;
-
-            new com.example.kawan.data.ReportRepository().submitReport(
-                    r,
-                    new java.util.ArrayList<>(),
-                    new com.example.kawan.data.Callback<String>() {
-                        @Override
-                        public void onSuccess(String ticket) {
-                            android.widget.Toast.makeText(SiswaHomeActivity.this,
-                                    "Tiket: " + ticket, android.widget.Toast.LENGTH_LONG).show();
-                        }
-                        @Override
-                        public void onError(String message) {
-                            android.widget.Toast.makeText(SiswaHomeActivity.this,
-                                    "GAGAL: " + message, android.widget.Toast.LENGTH_LONG).show();
-                        }
-                    });
-        });
     }
 }

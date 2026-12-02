@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:background="@color/kawan_background"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -11,10 +12,20 @@
         android:orientation="vertical"
         android:padding="16dp">
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="0dp"
+            android:text="← Kembali"
+            android:textColor="@color/kawan_dark_green" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Buat Laporan"
+            android:textColor="@color/kawan_text"
             android:textSize="24sp"
             android:textStyle="bold" />
 
@@ -22,47 +33,114 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:text="Ceritakan dengan aman. Identitasmu bisa disembunyikan dari Guru BK." />
+            android:text="Ceritakan dengan aman. Identitasmu bisa disembunyikan dari Guru BK."
+            android:textColor="@color/kawan_text_soft" />
 
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kamu sebagai:" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Kamu sebagai:"
+            android:textColor="@color/kawan_text" />
+
         <RadioGroup
             android:id="@+id/rgPeran"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
-            <RadioButton android:id="@+id/rbKorban" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="Korban" />
-            <RadioButton android:id="@+id/rbSaksi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Saksi" />
+
+            <RadioButton
+                android:id="@+id/rbKorban"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Korban" />
+
+            <RadioButton
+                android:id="@+id/rbSaksi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Saksi" />
         </RadioGroup>
 
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Jenis perundungan" />
-        <Spinner android:id="@+id/spKategori" android:layout_width="match_parent" android:layout_height="48dp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Jenis perundungan"
+            android:textColor="@color/kawan_text" />
+
+        <Spinner
+            android:id="@+id/spKategori"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
 
         <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:hint="Lokasi kejadian">
-            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etLokasi" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences" />
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etLokasi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:hint="Tanggal kejadian">
-            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etTanggal" android:layout_width="match_parent" android:layout_height="wrap_content" android:focusable="false" android:clickable="true" android:inputType="none" />
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etTanggal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="false"
+                android:inputType="none" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:hint="Ceritakan apa yang terjadi">
-            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etDeskripsi" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="top" android:inputType="textMultiLine|textCapSentences" android:minLines="4" />
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etDeskripsi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minLines="4" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:hint="Nama / ciri-ciri terlapor (boleh kosong)">
-            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etTerlapor" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences" />
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etTerlapor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Tingkat urgensi" />
-        <Spinner android:id="@+id/spUrgensi" android:layout_width="match_parent" android:layout_height="48dp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Tingkat urgensi"
+            android:textColor="@color/kawan_text" />
+
+        <Spinner
+            android:id="@+id/spUrgensi"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
 
         <TextView
             android:id="@+id/tvDarurat"
@@ -70,7 +148,7 @@
             android:layout_height="wrap_content"
             android:padding="8dp"
             android:text="Kalau kamu dalam bahaya sekarang, jangan menunggu aplikasi. Segera cari orang dewasa yang kamu percaya atau hubungi SAPA 129 (telepon 129 / WhatsApp 08111-129-129)."
-            android:textColor="?attr/colorError"
+            android:textColor="@color/kawan_emergency"
             android:visibility="gone" />
 
         <CheckBox
@@ -82,17 +160,21 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnFoto"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Lampirkan foto bukti (maks 3)" />
+            android:text="Lampirkan foto bukti (maks 3, opsional)"
+            android:textColor="@color/kawan_dark_green"
+            app:cornerRadius="16dp"
+            app:strokeColor="@color/kawan_dark_green" />
 
         <TextView
             android:id="@+id/tvFotoInfo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Belum ada foto" />
+            android:text="Belum ada foto"
+            android:textColor="@color/kawan_text_soft" />
 
         <ProgressBar
             android:id="@+id/progress"
@@ -107,6 +189,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Kirim Laporan" />
+            android:layout_marginBottom="32dp"
+            android:text="Kirim Laporan"
+            app:backgroundTint="@color/kawan_rose"
+            app:cornerRadius="16dp" />
     </LinearLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>

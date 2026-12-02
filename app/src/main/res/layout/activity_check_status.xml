@@ -59,6 +59,13 @@
                 android:paddingTop="16dp"
                 android:textSize="15sp"/>
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBack"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="0dp"
+                android:text="← Kembali" />
         </LinearLayout>
     </ScrollView>
 

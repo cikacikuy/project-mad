@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    app:cardBackgroundColor="#FFFFFF"
+    app:cardBackgroundColor="@color/kawan_surface"
     app:cardCornerRadius="16dp"
     app:cardElevation="2dp"
     app:strokeWidth="0dp">
@@ -33,7 +33,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
                 android:text="MENDESAK"
-                android:textColor="#C62828"
+                android:textColor="@color/urgensi_mendesak"
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
@@ -41,7 +41,7 @@
                 android:id="@+id/tvTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="#2B2220"
+                android:textColor="@color/kawan_text"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -50,7 +50,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="#8A7A76"
+                android:textColor="@color/kawan_text_soft"
                 android:textSize="13sp" />
 
             <TextView
@@ -58,7 +58,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:textColor="#8A7A76"
+                android:textColor="@color/kawan_text_soft"
                 android:textSize="13sp" />
 
             <TextView
@@ -70,7 +70,7 @@
                 android:paddingTop="4dp"
                 android:paddingEnd="12dp"
                 android:paddingBottom="4dp"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/kawan_white"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>

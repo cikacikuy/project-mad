@@ -49,6 +49,7 @@ public class RegisterActivity extends AppCompatActivity {
 
         btnDaftar.setOnClickListener(v -> daftar());
         tvKeLogin.setOnClickListener(v -> finish());   // kembali ke layar login
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
     }
 
     private void daftar() {
