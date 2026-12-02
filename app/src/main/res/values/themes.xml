@@ -1,8 +1,34 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.KAWAN" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.KAWAN" parent="Theme.Material3.Light.NoActionBar">
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/kawan_rose</item>
+        <item name="colorOnPrimary">@color/kawan_white</item>
+        <item name="colorPrimaryContainer">@color/kawan_rose_soft</item>
+        <item name="colorOnPrimaryContainer">@color/kawan_dark_green</item>
+        <item name="colorSecondary">@color/kawan_dark_green</item>
+        <item name="colorOnSecondary">@color/kawan_white</item>
+        <item name="colorSecondaryContainer">@color/kawan_sage_soft</item>
+        <item name="colorOnSecondaryContainer">@color/kawan_dark_green</item>
+        <item name="android:colorBackground">@color/kawan_background</item>
+        <item name="colorSurface">@color/kawan_surface</item>
+        <item name="colorOnSurface">@color/kawan_text</item>
+        <item name="colorOnSurfaceVariant">@color/kawan_text_soft</item>
+        <item name="colorError">@color/kawan_emergency</item>
+        <item name="android:statusBarColor">@color/kawan_dark_green</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="shapeAppearanceSmallComponent">@style/KawanShapeSmall</item>
+        <item name="shapeAppearanceMediumComponent">@style/KawanShapeMedium</item>
+    </style>
+
+    <style name="KawanShapeSmall" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+    <style name="KawanShapeMedium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
     </style>
 
     <style name="Theme.KAWAN" parent="Base.Theme.KAWAN" />
