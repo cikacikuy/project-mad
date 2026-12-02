@@ -35,7 +35,7 @@ public class ReportRepository {
         }
         if (imagesBase64 != null) {
             for (String img : imagesBase64) {
-                if (img.length() > 400000) {
+                if (img.length() > 440000) {
                     callback.onError("Foto terlalu besar. Pilih foto lain.");
                     return;
                 }
