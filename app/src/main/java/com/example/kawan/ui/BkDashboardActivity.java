@@ -59,6 +59,13 @@ public class BkDashboardActivity extends AppCompatActivity {
 
         loadReports();
 
+        findViewById(R.id.btnStats).setOnClickListener(v ->
+                startActivity(new Intent(this, StatsActivity.class)));
+        findViewById(R.id.btnBantuan).setOnClickListener(v ->
+                startActivity(new Intent(this, HelpActivity.class)));
+        findViewById(R.id.btnEdukasi).setOnClickListener(v ->
+                startActivity(new Intent(this, EducationActivity.class)));
+
         btnKeluar.setOnClickListener(v -> {
             new AuthRepository().logout();
             Intent intent = new Intent(BkDashboardActivity.this, LoginActivity.class);
