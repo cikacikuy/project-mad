@@ -3,7 +3,7 @@ package com.example.kawan.model;
 public final class Konstanta {
     private Konstanta() {}
 
-    public static final String SCHOOL_ID = "sma-xyz";
+    public static final String SCHOOL_ID = "sma-bintang-utama";
     public static final String[] KELAS = {"Pilih kelas", "X", "XI", "XII"};
 
     public static final class Role {
