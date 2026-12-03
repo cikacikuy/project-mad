@@ -1,145 +1,176 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:fitsSystemWindows="true"
-    android:background="#F8F7FC">
+    android:background="@color/kawan_background"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="20dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="0dp"
+            android:text="← Kembali"
+            android:textColor="@color/kawan_dark_green" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="← Kembali ke Detail"
-            android:textColor="#7656A5"
-            android:textSize="14sp"
-            android:padding="8dp"
-            android:id="@+id/btnBack" />
+            android:text="Tindak Lanjut &amp; Catatan"
+            android:textColor="@color/kawan_text"
+            android:textSize="26sp"
+            android:textStyle="bold" />
 
         <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:text="Catat progres penanganan atau dokumentasi hasil konseling siswa."
+            android:textColor="@color/kawan_text_soft"
+            android:textSize="14sp" />
+
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Tindak Lanjut Laporan"
-            android:textSize="25sp"
-            android:textStyle="bold"
-            android:textColor="#292438"
-            android:layout_marginTop="16dp" />
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="@color/kawan_surface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="0dp">
 
-        <TextView
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Form Catatan Penanganan"
+                    android:textColor="@color/kawan_dark_green"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Cukup isi catatan utama jika hanya ingin mencatat progres sementara."
+                    android:textColor="@color/kawan_text_soft"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:hint="Catatan / Progres Penanganan (wajib)">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etNote"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="top"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:minLines="3" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:hint="Jenis tindakan (misal: Konseling, Mediasi) — opsional">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etActionType"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapSentences" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:hint="Nama pihak terlapor (opsional)">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etRespondentName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPersonName|textCapWords" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:hint="Hasil verifikasi / klarifikasi (opsional)">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etVerification"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapSentences" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSaveAction"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="18dp"
+                    android:text="Simpan Catatan"
+                    app:backgroundTint="@color/kawan_dark_green"
+                    app:cornerRadius="16dp" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Catat hasil verifikasi dan tindakan yang dilakukan oleh guru BK."
-            android:textSize="14sp"
-            android:textColor="#777184"
-            android:layout_marginTop="6dp"
-            android:layout_marginBottom="20dp" />
+            android:layout_marginBottom="32dp"
+            app:cardBackgroundColor="@color/kawan_surface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="0dp">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="18dp"
-            android:background="#FFFFFF">
-
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Nama pihak terlapor"
-                android:textStyle="bold"
-                android:textColor="#292438" />
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <EditText
-                android:id="@+id/etRespondentName"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Masukkan nama pihak terlapor"
-                android:inputType="textPersonName" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Riwayat Tindak Lanjut"
+                    android:textColor="@color/kawan_dark_green"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Hasil verifikasi"
-                android:textStyle="bold"
-                android:textColor="#292438"
-                android:layout_marginTop="16dp" />
+                <TextView
+                    android:id="@+id/tvActionHistory"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="Memuat riwayat..."
+                    android:textColor="@color/kawan_text"
+                    android:textSize="13sp" />
 
-            <EditText
-                android:id="@+id/etVerification"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Masukkan hasil verifikasi"
-                android:inputType="textMultiLine"
-                android:minLines="2"
-                android:gravity="top" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Jenis tindakan"
-                android:textStyle="bold"
-                android:textColor="#292438"
-                android:layout_marginTop="16dp" />
-
-            <EditText
-                android:id="@+id/etActionType"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Masukkan jenis tindakan"
-                android:inputType="textCapSentences" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Catatan"
-                android:textStyle="bold"
-                android:textColor="#292438"
-                android:layout_marginTop="16dp" />
-
-            <EditText
-                android:id="@+id/etNote"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Tambahkan catatan"
-                android:inputType="textMultiLine"
-                android:minLines="3"
-                android:gravity="top" />
-
-            <Button
-                android:id="@+id/btnSaveAction"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Simpan Tindak Lanjut"
-                android:layout_marginTop="24dp" />
-
-        </LinearLayout>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Riwayat Tindak Lanjut"
-            android:textSize="19sp"
-            android:textStyle="bold"
-            android:textColor="#292438"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="10dp" />
-
-        <TextView
-            android:id="@+id/tvActionHistory"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Memuat riwayat tindak lanjut..."
-            android:textSize="14sp"
-            android:textColor="#777184"
-            android:padding="16dp"
-            android:background="#FFFFFF" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
     </LinearLayout>
-
 </androidx.core.widget.NestedScrollView>

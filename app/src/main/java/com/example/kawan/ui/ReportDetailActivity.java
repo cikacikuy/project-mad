@@ -88,8 +88,14 @@ public class ReportDetailActivity extends AppCompatActivity {
             intent.putExtra(Konstanta.Extras.TICKET, ticket);
             startActivity(intent);
         });
+    }
 
-        loadAllData();
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (ticket != null && !ticket.trim().isEmpty()) {
+            loadAllData();
+        }
     }
 
     private void loadAllData() {
@@ -131,7 +137,6 @@ public class ReportDetailActivity extends AppCompatActivity {
     }
 
     private void tampilkanDetail(Report r) {
-        boolean urgent = Konstanta.Urgency.MENDESAK.equals(r.urgency);
         tvBadgeUrgency.setText("Urgensi: " + r.urgency.toUpperCase() + " • Status saat ini: " + r.status);
 
         String tglKejadian = DateFormat.format("dd MMM yyyy", r.incidentDate).toString();
@@ -161,6 +166,13 @@ public class ReportDetailActivity extends AppCompatActivity {
                 spStatus.setSelection(i);
                 break;
             }
+        }
+
+        // Sembunyikan tombol Tindak Lanjut jika kasus sudah Selesai
+        if (Konstanta.Status.SELESAI.equals(r.status)) {
+            btnTindakLanjut.setVisibility(View.GONE);
+        } else {
+            btnTindakLanjut.setVisibility(View.VISIBLE);
         }
     }
 

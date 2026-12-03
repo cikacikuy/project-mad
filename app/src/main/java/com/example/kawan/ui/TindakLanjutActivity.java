@@ -6,11 +6,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.example.kawan.R;
 import com.example.kawan.data.AuthRepository;
@@ -32,36 +28,17 @@ public class TindakLanjutActivity extends AppCompatActivity {
     private Button btnSaveAction;
     private TextView tvActionHistory;
 
-    private final AuthRepository authRepository =
-            new AuthRepository();
-
-    private final TindakLanjutRepository repository =
-            new TindakLanjutRepository();
+    private final AuthRepository authRepository = new AuthRepository();
+    private final TindakLanjutRepository repository = new TindakLanjutRepository();
 
     private String reportId = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_tindak_lanjut);
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
-
-        ViewCompat.setOnApplyWindowInsetsListener(
-                findViewById(R.id.main), (v, insets) -> {
-                    Insets systemBars = insets.getInsets(
-                            WindowInsetsCompat.Type.systemBars());
-
-                    v.setPadding(
-                            systemBars.left,
-                            systemBars.top,
-                            systemBars.right,
-                            systemBars.bottom
-                    );
-
-                    return insets;
-                });
 
         etRespondentName = findViewById(R.id.etRespondentName);
         etVerification = findViewById(R.id.etVerification);
@@ -71,73 +48,49 @@ public class TindakLanjutActivity extends AppCompatActivity {
         btnSaveAction = findViewById(R.id.btnSaveAction);
         tvActionHistory = findViewById(R.id.tvActionHistory);
 
-        reportId = getIntent().getStringExtra(
-                Konstanta.Extras.TICKET);
+        reportId = getIntent().getStringExtra(Konstanta.Extras.TICKET);
 
-        btnSaveAction.setOnClickListener(
-                v -> simpanTindakLanjut());
+        btnSaveAction.setOnClickListener(v -> simpanTindakLanjut());
 
         muatRiwayatTindakLanjut();
     }
 
     private void simpanTindakLanjut() {
-
-        String respondentName =
-                etRespondentName.getText().toString().trim();
-
-        String verification =
-                etVerification.getText().toString().trim();
-
-        String actionType =
-                etActionType.getText().toString().trim();
-
-        String note =
-                etNote.getText().toString().trim();
+        String respondentName = etRespondentName.getText().toString().trim();
+        String verification = etVerification.getText().toString().trim();
+        String actionType = etActionType.getText().toString().trim();
+        String note = etNote.getText().toString().trim();
 
         if (reportId == null || reportId.trim().isEmpty()) {
-            Toast.makeText(this,
-                    "Kode laporan tidak ditemukan.",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Kode laporan tidak ditemukan.", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        if (respondentName.isEmpty()
-                || verification.isEmpty()
-                || actionType.isEmpty()
-                || note.isEmpty()) {
-
-            Toast.makeText(this,
-                    "Semua kolom harus diisi.",
-                    Toast.LENGTH_SHORT).show();
+        // Cukup catatan utama yang wajib diisi agar Guru BK bisa "catat progres saja"
+        if (note.isEmpty()) {
+            etNote.setError("Isi catatan penanganan terlebih dahulu");
             return;
         }
 
         btnSaveAction.setEnabled(false);
 
         authRepository.getCurrentUser(new Callback<AppUser>() {
-
             @Override
             public void onSuccess(AppUser user) {
-
-                if (user == null
-                        || !Konstanta.Role.BK.equals(user.role)) {
-
+                if (user == null || !Konstanta.Role.BK.equals(user.role)) {
                     btnSaveAction.setEnabled(true);
-
                     Toast.makeText(
                             TindakLanjutActivity.this,
                             "Hanya guru BK yang dapat menyimpan tindak lanjut.",
                             Toast.LENGTH_LONG
                     ).show();
-
                     return;
                 }
 
                 TindakLanjut data = new TindakLanjut();
-
-                data.respondentName = respondentName;
-                data.verificationResult = verification;
-                data.actionType = actionType;
+                data.respondentName = respondentName.isEmpty() ? "-" : respondentName;
+                data.verificationResult = verification.isEmpty() ? "-" : verification;
+                data.actionType = actionType.isEmpty() ? "Catatan Progres" : actionType;
                 data.note = note;
                 data.byUid = user.uid;
 
@@ -145,15 +98,12 @@ public class TindakLanjutActivity extends AppCompatActivity {
                         reportId,
                         data,
                         new Callback<Void>() {
-
                             @Override
                             public void onSuccess(Void result) {
-
                                 btnSaveAction.setEnabled(true);
-
                                 Toast.makeText(
                                         TindakLanjutActivity.this,
-                                        "Tindak lanjut berhasil disimpan.",
+                                        "Catatan berhasil disimpan.",
                                         Toast.LENGTH_SHORT
                                 ).show();
 
@@ -167,9 +117,7 @@ public class TindakLanjutActivity extends AppCompatActivity {
 
                             @Override
                             public void onError(String message) {
-
                                 btnSaveAction.setEnabled(true);
-
                                 Toast.makeText(
                                         TindakLanjutActivity.this,
                                         message,
@@ -181,9 +129,7 @@ public class TindakLanjutActivity extends AppCompatActivity {
 
             @Override
             public void onError(String message) {
-
                 btnSaveAction.setEnabled(true);
-
                 Toast.makeText(
                         TindakLanjutActivity.this,
                         message,
@@ -194,10 +140,8 @@ public class TindakLanjutActivity extends AppCompatActivity {
     }
 
     private void muatRiwayatTindakLanjut() {
-
         if (reportId == null || reportId.trim().isEmpty()) {
-            tvActionHistory.setText(
-                    "Kode laporan tidak ditemukan.");
+            tvActionHistory.setText("Kode laporan tidak ditemukan.");
             return;
         }
 
@@ -206,34 +150,21 @@ public class TindakLanjutActivity extends AppCompatActivity {
         repository.ambilRiwayatTindakLanjut(
                 reportId,
                 new Callback<List<TindakLanjut>>() {
-
                     @Override
                     public void onSuccess(List<TindakLanjut> riwayat) {
-
                         if (riwayat.isEmpty()) {
-                            tvActionHistory.setText(
-                                    "Belum ada riwayat tindak lanjut.");
+                            tvActionHistory.setText("Belum ada riwayat tindak lanjut.");
                             return;
                         }
 
                         StringBuilder history = new StringBuilder();
-
-                        SimpleDateFormat dateFormat =
-                                new SimpleDateFormat(
-                                        "dd MMM yyyy, HH:mm",
-                                        Locale.getDefault());
+                        SimpleDateFormat dateFormat = new SimpleDateFormat(
+                                "dd MMM yyyy, HH:mm", Locale.getDefault());
 
                         for (TindakLanjut item : riwayat) {
-
-                            history.append("Nama terlapor: ")
-                                    .append(item.respondentName)
-                                    .append("\n");
-
-                            history.append("Hasil verifikasi: ")
-                                    .append(item.verificationResult)
-                                    .append("\n");
-
-                            history.append("Jenis tindakan: ")
+                            history.append("• [")
+                                    .append(dateFormat.format(new Date(item.createdAt)))
+                                    .append("] ")
                                     .append(item.actionType)
                                     .append("\n");
 
@@ -241,22 +172,27 @@ public class TindakLanjutActivity extends AppCompatActivity {
                                     .append(item.note)
                                     .append("\n");
 
-                            history.append("Tanggal: ")
-                                    .append(dateFormat.format(
-                                            new Date(item.createdAt)))
-                                    .append("\n");
+                            if (item.respondentName != null && !item.respondentName.equals("-") && !item.respondentName.isEmpty()) {
+                                history.append("Terlapor: ")
+                                        .append(item.respondentName)
+                                        .append("\n");
+                            }
 
-                            history.append("------------------------")
-                                    .append("\n\n");
+                            if (item.verificationResult != null && !item.verificationResult.equals("-") && !item.verificationResult.isEmpty()) {
+                                history.append("Verifikasi: ")
+                                        .append(item.verificationResult)
+                                        .append("\n");
+                            }
+
+                            history.append("\n");
                         }
 
-                        tvActionHistory.setText(history.toString());
+                        tvActionHistory.setText(history.toString().trim());
                     }
 
                     @Override
                     public void onError(String message) {
-                        tvActionHistory.setText(
-                                "Gagal memuat riwayat: " + message);
+                        tvActionHistory.setText("Gagal memuat riwayat: " + message);
                     }
                 });
     }

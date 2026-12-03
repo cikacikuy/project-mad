@@ -38,7 +38,6 @@ public class TindakLanjutRepository {
 
         final DocumentReference reportRef = db.collection("reports").document(ticket);
 
-        // Baca status sekarang dulu, baru putuskan apakah status boleh diubah
         reportRef.get()
                 .addOnSuccessListener(doc -> {
                     if (!doc.exists()) {
@@ -53,10 +52,9 @@ public class TindakLanjutRepository {
 
                     WriteBatch batch = db.batch();
 
-                    // Tindakan selalu dicatat
+                    // Catatan tindakan selalu tersimpan tanpa memaksa ubah status jika sudah Ditindaklanjuti/Selesai
                     batch.set(reportRef.collection("actions").document(), data);
 
-                    // Status hanya naik ke "Ditindaklanjuti" kalau belum sampai sana
                     if (bolehUbahStatus) {
                         StatusUpdate statusUpdate = new StatusUpdate();
                         statusUpdate.status = Konstanta.Status.DITINDAKLANJUTI;
@@ -92,24 +90,15 @@ public class TindakLanjutRepository {
                 .orderBy("createdAt", Query.Direction.DESCENDING)
                 .get()
                 .addOnSuccessListener(snapshot -> {
-
-                    List<TindakLanjut> riwayat =
-                            new ArrayList<>();
-
-                    for (DocumentSnapshot doc :
-                            snapshot.getDocuments()) {
-
-                        TindakLanjut data =
-                                doc.toObject(TindakLanjut.class);
-
+                    List<TindakLanjut> riwayat = new ArrayList<>();
+                    for (DocumentSnapshot doc : snapshot.getDocuments()) {
+                        TindakLanjut data = doc.toObject(TindakLanjut.class);
                         if (data != null) {
                             riwayat.add(data);
                         }
                     }
-
                     callback.onSuccess(riwayat);
                 })
-                .addOnFailureListener(e ->
-                        callback.onError(e.getMessage()));
+                .addOnFailureListener(e -> callback.onError(e.getMessage()));
     }
 }

@@ -14,7 +14,7 @@ import com.example.kawan.R;
 
 public class HelpActivity extends AppCompatActivity {
 
-    private static final String NOMOR_BK = "6281234567890";
+    private static final String NOMOR_BK = "6285892457299";
     private static final String NOMOR_SAPA_TELP = "129";
     private static final String NOMOR_SAPA_WA = "628111129129";
     private static final String TEMPLATE_PESAN =
@@ -31,7 +31,7 @@ public class HelpActivity extends AppCompatActivity {
                 openUrl("https://wa.me/" + NOMOR_BK + "?text=" + Uri.encode(TEMPLATE_PESAN)));
 
         findViewById(R.id.btnCallBk).setOnClickListener(v ->
-                dialNumber("081234567890"));
+                dialNumber("085892457299"));
 
         findViewById(R.id.btnCopyTemplate).setOnClickListener(v -> {
             ClipboardManager cb = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
