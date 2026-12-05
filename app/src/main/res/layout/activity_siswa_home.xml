@@ -32,6 +32,115 @@
             android:textColor="@color/kawan_text_soft"
             android:textSize="14sp" />
 
+
+        <!-- MOOD CHECK-IN -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardMoodCheckIn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            app:cardBackgroundColor="@color/kawan_sage_soft"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="💚 Mood Check-in"
+                    android:textColor="@color/kawan_dark_green"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvMoodStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Apa kabar kamu hari ini?"
+                    android:textColor="@color/kawan_text"
+                    android:textSize="14sp" />
+
+                <RadioGroup
+                    android:id="@+id/rgMood"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical">
+
+                    <RadioButton
+                        android:id="@+id/rbMood1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="😊 Senang"
+                        android:textColor="@color/kawan_text" />
+
+                    <RadioButton
+                        android:id="@+id/rbMood2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="😌 Tenang"
+                        android:textColor="@color/kawan_text" />
+
+                    <RadioButton
+                        android:id="@+id/rbMood3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="😐 Biasa saja"
+                        android:textColor="@color/kawan_text" />
+
+                    <RadioButton
+                        android:id="@+id/rbMood4"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="😟 Cemas"
+                        android:textColor="@color/kawan_text" />
+
+                    <RadioButton
+                        android:id="@+id/rbMood5"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="😢 Sedih"
+                        android:textColor="@color/kawan_text" />
+
+                </RadioGroup>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMoodSubmit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Check-in Sekarang"
+                    android:textAllCaps="false"
+                    app:backgroundTint="@color/kawan_dark_green"
+                    app:cornerRadius="12dp" />
+
+                <TextView
+                    android:id="@+id/tvMoodFeedback"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="@color/kawan_dark_green"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Check-in bersifat pribadi. Pilihan mood tidak dikirim ke database sekolah."
+                    android:textColor="@color/kawan_text_soft"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+
         <!-- MENU UTAMA: BUAT LAPORAN -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLapor"

@@ -1,7 +1,6 @@
 package com.example.kawan.ui;
 
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.text.format.DateFormat;
@@ -25,8 +24,9 @@ import com.example.kawan.data.Callback;
 import com.example.kawan.model.Konstanta;
 import com.example.kawan.model.Report;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.chip.Chip;
-import com.google.android.material.chip.ChipGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -56,8 +56,8 @@ public class BkDashboardActivity extends AppCompatActivity {
         tvEmpty = findViewById(R.id.tvEmpty);
         progress = findViewById(R.id.progress);
         RecyclerView rv = findViewById(R.id.rvLaporan);
-        ChipGroup chipStatus = findViewById(R.id.chipGroupStatus);
-        ChipGroup chipCategory = findViewById(R.id.chipGroupKategori);
+        Spinner spinnerStatus = findViewById(R.id.spinnerStatus);
+        Spinner spinnerCategory = findViewById(R.id.spinnerKategori);
         MaterialButton btnKeluar = findViewById(R.id.btnKeluar);
         MaterialButton btnStats = findViewById(R.id.btnStats);
 
@@ -84,8 +84,8 @@ public class BkDashboardActivity extends AppCompatActivity {
                 Konstanta.Category.SIBER
         };
 
-        setupChips(chipStatus, statusOptions, true);
-        setupChips(chipCategory, categoryOptions, false);
+        setupSpinner(spinnerStatus, statusOptions, true);
+        setupSpinner(spinnerCategory, categoryOptions, false);
 
         btnStats.setOnClickListener(v ->
                 startActivity(new Intent(BkDashboardActivity.this, StatsActivity.class)));
@@ -104,37 +104,43 @@ public class BkDashboardActivity extends AppCompatActivity {
         loadReports();
     }
 
-    private void setupChips(ChipGroup group, String[] labels, boolean isStatus) {
-        int rose = ContextCompat.getColor(this, R.color.kawan_rose);
-        int white = ContextCompat.getColor(this, R.color.kawan_white);
-        int textSoft = ContextCompat.getColor(this, R.color.kawan_text_soft);
+    private void setupSpinner(Spinner spinner, String[] labels, boolean isStatus) {
 
-        ColorStateList bg = new ColorStateList(
-                new int[][]{{android.R.attr.state_checked}, {}},
-                new int[]{rose, white});
-        ColorStateList text = new ColorStateList(
-                new int[][]{{android.R.attr.state_checked}, {}},
-                new int[]{white, textSoft});
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                labels
+        );
 
-        for (int i = 0; i < labels.length; i++) {
-            Chip chip = new Chip(this);
-            chip.setId(View.generateViewId());
-            chip.setText(labels[i]);
-            chip.setCheckable(true);
-            chip.setCheckedIconVisible(false);
-            chip.setChipBackgroundColor(bg);
-            chip.setTextColor(text);
-            chip.setChecked(i == 0);
-            group.addView(chip);
-        }
-        group.setSelectionRequired(true);
+        adapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+        );
 
-        group.setOnCheckedChangeListener((g, checkedId) -> {
-            Chip chip = g.findViewById(checkedId);
-            if (chip == null) return;
-            if (isStatus) selectedStatus = chip.getText().toString();
-            else selectedCategory = chip.getText().toString();
-            applyFilter();
+        spinner.setAdapter(adapter);
+
+        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(
+                    AdapterView<?> parent,
+                    View view,
+                    int position,
+                    long id
+            ) {
+                String selected = parent.getItemAtPosition(position).toString();
+
+                if (isStatus) {
+                    selectedStatus = selected;
+                } else {
+                    selectedCategory = selected;
+                }
+
+                applyFilter();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                // Tidak melakukan apa-apa
+            }
         });
     }
 

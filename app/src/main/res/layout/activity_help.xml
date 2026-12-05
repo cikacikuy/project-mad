@@ -67,7 +67,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Ruang BK Sekolah (Lantai 1, Sebelah Ruang UKS)\nJam Layanan: Senin–Jumat, 07.00–15.30 WIB"
+                    android:text="Lokasi dan jam layanan Guru BK akan diinformasikan oleh pihak sekolah."
                     android:textColor="@color/kawan_text_soft"
                     android:textSize="13sp" />
 
@@ -93,7 +93,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
-                        android:text="Chat WA Guru BK"
+                        android:text="Kontak BK belum tersedia"
                         app:backgroundTint="@color/kawan_dark_green"
                         app:cornerRadius="16dp" />
 
@@ -104,11 +104,21 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
-                        android:text="Telepon BK"
+                        android:text="Telepon BK belum tersedia"
                         android:textColor="@color/kawan_dark_green"
                         app:cornerRadius="16dp"
                         app:strokeColor="@color/kawan_dark_green" />
                 </LinearLayout>
+
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Catatan Privasi: Komunikasi melalui WhatsApp tidak bersifat anonim. Nomor telepon dan profil WhatsApp kamu dapat terlihat oleh Guru BK. Jika ingin melaporkan secara anonim, gunakan fitur Laporkan di aplikasi KAWAN."
+                    android:textColor="@color/kawan_text_soft"
+                    android:textSize="12sp" />
+
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnCopyTemplate"
