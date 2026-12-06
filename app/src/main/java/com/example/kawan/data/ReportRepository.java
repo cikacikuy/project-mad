@@ -3,6 +3,8 @@ package com.example.kawan.data;
 import com.example.kawan.model.Konstanta;
 import com.example.kawan.model.Report;
 import com.example.kawan.model.StatusUpdate;
+import com.example.kawan.model.AppNotification;
+
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.auth.FirebaseAuth;
@@ -69,8 +71,43 @@ public class ReportRepository {
         }
 
         batch.commit()
-                .addOnSuccessListener(v -> callback.onSuccess(ticket))
-                .addOnFailureListener(e -> callback.onError("Gagal mengirim laporan: " + e.getMessage()));
+                .addOnSuccessListener(v -> {
+
+                    AppNotification notification = new AppNotification();
+
+                    notification.title = "Laporan Bullying Baru";
+                    notification.message =
+                            "Ada laporan bullying baru yang perlu ditinjau.";
+
+                    notification.recipientUid = "";
+                    notification.recipientRole = "bk";
+                    notification.senderUid = user.getUid();
+                    notification.schoolId = report.schoolId;
+                    notification.type = "report";
+                    notification.relatedId = ticket;
+                    notification.isRead = false;
+
+                    new NotificationRepository().createNotification(
+                            notification,
+                            new Callback<Void>() {
+                                @Override
+                                public void onSuccess(Void result) {
+                                    callback.onSuccess(ticket);
+                                }
+
+                                @Override
+                                public void onError(String error) {
+                                    // Laporan sudah tersimpan.
+                                    // Kegagalan notifikasi tidak membatalkan laporan.
+                                    callback.onSuccess(ticket);
+                                }
+                            }
+                    );
+                })
+                .addOnFailureListener(e ->
+                        callback.onError(
+                                "Gagal mengirim laporan: " + e.getMessage()
+                        ));
     }
 
     /** Ambil satu laporan dari kode tiket (dipakai juga oleh D untuk Cek Status). */

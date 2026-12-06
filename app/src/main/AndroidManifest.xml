@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -13,6 +14,16 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.KAWAN">
+        <service
+            android:name=".KawanMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <activity
+            android:name=".ui.NotificationActivity"
+            android:exported="false" />
         <activity
             android:name=".ui.LoginActivity"
             android:exported="true"
@@ -23,6 +34,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ui.AdminDashboardActivity"
+            android:exported="false" />
         <activity
             android:name=".ui.RegisterActivity"
             android:exported="false"
@@ -43,6 +57,15 @@
             android:name=".ui.MyReportsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.CounselingBookingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.CounselingRequestsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.MyCounselingActivity"
+            android:exported="false" />
         <activity
             android:name=".ui.BkDashboardActivity"
             android:exported="false"

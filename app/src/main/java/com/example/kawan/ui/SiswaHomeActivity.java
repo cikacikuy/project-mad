@@ -1,4 +1,3 @@
-
 package com.example.kawan.ui;
 
 import android.content.Intent;
@@ -9,6 +8,9 @@ import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.view.View;
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
 
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
@@ -17,6 +19,8 @@ import com.example.kawan.R;
 import com.example.kawan.data.AuthRepository;
 import com.example.kawan.data.Callback;
 import com.example.kawan.model.AppUser;
+import com.example.kawan.data.FcmTokenManager;
+
 import com.google.android.material.button.MaterialButton;
 
 import java.text.SimpleDateFormat;
@@ -41,6 +45,16 @@ public class SiswaHomeActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_siswa_home);
+        findViewById(R.id.btnNotifikasi).setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    SiswaHomeActivity.this,
+                    NotificationActivity.class
+            );
+            startActivity(intent);
+        });
+
+        // Daftarkan perangkat untuk menerima notifikasi
+        new FcmTokenManager().registerToken();
 
         // Sapaan pengguna
         TextView tvSapaan = findViewById(R.id.tvSapaan);
@@ -61,6 +75,12 @@ public class SiswaHomeActivity extends AppCompatActivity {
         // Navigasi menu utama
         findViewById(R.id.btnLapor).setOnClickListener(v ->
                 startActivity(new Intent(this, ReportFormActivity.class)));
+
+        findViewById(R.id.btnKonseling).setOnClickListener(v ->
+                startActivity(new Intent(this, CounselingBookingActivity.class)));
+
+        findViewById(R.id.btnRiwayatKonseling).setOnClickListener(v ->
+                startActivity(new Intent(this, MyCounselingActivity.class)));
 
         findViewById(R.id.btnCekStatus).setOnClickListener(v ->
                 startActivity(new Intent(this, CheckStatusActivity.class)));
@@ -90,6 +110,24 @@ public class SiswaHomeActivity extends AppCompatActivity {
 
         // Mood Check-in
         setupMoodCheckIn();
+        requestNotificationPermission();
+    }
+
+    private void requestNotificationPermission() {
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+
+            if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+
+                requestPermissions(
+                        new String[]{
+                                Manifest.permission.POST_NOTIFICATIONS
+                        },
+                        100
+                );
+            }
+        }
     }
 
     @Override

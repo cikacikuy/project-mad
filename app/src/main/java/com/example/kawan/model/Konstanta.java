@@ -9,6 +9,7 @@ public final class Konstanta {
     public static final class Role {
         public static final String SISWA = "siswa";
         public static final String BK = "bk";
+        public static final String ADMIN = "admin";
     }
 
     public static final class Status {

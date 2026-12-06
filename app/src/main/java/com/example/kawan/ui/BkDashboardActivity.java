@@ -10,6 +10,12 @@ import android.view.ViewGroup;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -23,10 +29,9 @@ import com.example.kawan.data.BkRepository;
 import com.example.kawan.data.Callback;
 import com.example.kawan.model.Konstanta;
 import com.example.kawan.model.Report;
+import com.example.kawan.data.FcmTokenManager;
+
 import com.google.android.material.button.MaterialButton;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.Spinner;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -51,6 +56,16 @@ public class BkDashboardActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_bk_dashboard);
+        new FcmTokenManager().registerToken();
+        requestNotificationPermission();
+
+        findViewById(R.id.btnNotifikasi).setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    BkDashboardActivity.this,
+                    NotificationActivity.class
+            );
+            startActivity(intent);
+        });
 
         tvSummary = findViewById(R.id.tvSummary);
         tvEmpty = findViewById(R.id.tvEmpty);
@@ -60,6 +75,7 @@ public class BkDashboardActivity extends AppCompatActivity {
         Spinner spinnerCategory = findViewById(R.id.spinnerKategori);
         MaterialButton btnKeluar = findViewById(R.id.btnKeluar);
         MaterialButton btnStats = findViewById(R.id.btnStats);
+        MaterialButton btnKonseling = findViewById(R.id.btnKonseling);
 
         adapter = new ReportAdapter(visibleReports, report -> {
             Intent intent = new Intent(BkDashboardActivity.this, ReportDetailActivity.class);
@@ -89,6 +105,12 @@ public class BkDashboardActivity extends AppCompatActivity {
 
         btnStats.setOnClickListener(v ->
                 startActivity(new Intent(BkDashboardActivity.this, StatsActivity.class)));
+
+        btnKonseling.setOnClickListener(v ->
+                startActivity(new Intent(
+                        BkDashboardActivity.this,
+                        CounselingRequestsActivity.class
+                )));
 
         btnKeluar.setOnClickListener(v -> {
             new AuthRepository().logout();
@@ -265,6 +287,18 @@ public class BkDashboardActivity extends AppCompatActivity {
                 status = v.findViewById(R.id.tvStatus);
                 urgent = v.findViewById(R.id.tvUrgent);
                 accent = v.findViewById(R.id.viewAccent);
+            }
+        }
+    }
+
+    private void requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(
+                        new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                        100
+                );
             }
         }
     }

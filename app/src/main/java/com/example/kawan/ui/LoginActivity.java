@@ -88,14 +88,43 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
+
     private void arahkanSesuaiRole(AppUser user) {
-        Class<?> tujuan = Konstanta.Role.BK.equals(user.role)
-                ? BkDashboardActivity.class
-                : SiswaHomeActivity.class;
+
+        Class<?> tujuan;
+
+        if (Konstanta.Role.ADMIN.equals(user.role)) {
+            tujuan = AdminDashboardActivity.class;
+
+        } else if (Konstanta.Role.BK.equals(user.role)) {
+            tujuan = BkDashboardActivity.class;
+
+        } else if (Konstanta.Role.SISWA.equals(user.role)) {
+            tujuan = SiswaHomeActivity.class;
+
+        } else {
+            authRepo.logout();
+            setLoading(false);
+
+            Toast.makeText(
+                    this,
+                    "Role akun tidak dikenali.",
+                    Toast.LENGTH_LONG
+            ).show();
+
+            return;
+        }
+
         Intent intent = new Intent(this, tujuan);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
+        intent.setFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK |
+                        Intent.FLAG_ACTIVITY_CLEAR_TASK
+        );
+
         startActivity(intent);
     }
+
 
     private void setLoading(boolean loading) {
         progress.setVisibility(loading ? View.VISIBLE : View.GONE);

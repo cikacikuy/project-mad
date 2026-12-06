@@ -32,6 +32,22 @@
             android:textColor="@color/kawan_text_soft"
             android:textSize="14sp" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNotifikasi"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginBottom="20dp"
+            android:text="🔔  Notifikasi"
+            android:textAllCaps="false"
+            android:textColor="@color/kawan_text"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:gravity="start|center_vertical"
+            app:backgroundTint="@color/kawan_surface"
+            app:cornerRadius="16dp"
+            app:strokeColor="@color/kawan_sage"
+            app:strokeWidth="1dp" />
+
 
         <!-- MOOD CHECK-IN -->
         <com.google.android.material.card.MaterialCardView
@@ -162,6 +178,33 @@
             app:iconPadding="14dp"
             app:iconSize="26dp"
             app:iconTint="@color/kawan_white" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnKonseling"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginBottom="14dp"
+            android:gravity="center"
+            android:text="Booking Konseling"
+            android:textAllCaps="false"
+            android:textColor="@color/kawan_white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/kawan_dark_green"
+            app:cornerRadius="18dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRiwayatKonseling"
+            style="@style/Widget.Material3.Button"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="20dp"
+            android:text="Riwayat Konseling"
+            android:textColor="@color/kawan_white"
+            app:backgroundTint="@color/kawan_dark_green"
+            app:cornerRadius="16dp" />
 
         <!-- BARIS 1: 2 KOLOM (CEK STATUS & LAPORAN SAYA) -->
         <LinearLayout
