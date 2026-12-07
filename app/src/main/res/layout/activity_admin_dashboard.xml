@@ -34,11 +34,19 @@
         android:layout_marginTop="8dp"/>
 
     <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnTambahBk"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tambah Akun Guru BK"
+        android:layout_marginTop="32dp"
+        app:cornerRadius="12dp"/>
+
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnLogout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Logout"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="12dp"
         app:cornerRadius="12dp"/>
 
 </LinearLayout>

@@ -81,7 +81,7 @@ public class ReportRepository {
 
                     notification.recipientUid = "";
                     notification.recipientRole = "bk";
-                    notification.senderUid = user.getUid();
+                    notification.senderUid = "";
                     notification.schoolId = report.schoolId;
                     notification.type = "report";
                     notification.relatedId = ticket;

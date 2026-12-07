@@ -1,9 +1,7 @@
-
 package com.example.kawan.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -20,7 +18,16 @@ public class AdminDashboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin_dashboard);
 
+        MaterialButton btnTambahBk = findViewById(R.id.btnTambahBk);
         MaterialButton btnLogout = findViewById(R.id.btnLogout);
+
+        btnTambahBk.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    AdminDashboardActivity.this,
+                    AddBkAccountActivity.class
+            );
+            startActivity(intent);
+        });
 
         btnLogout.setOnClickListener(v -> {
             authRepo.logout();

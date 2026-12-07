@@ -68,65 +68,14 @@ public class TindakLanjutRepository {
                         batch.set(reportRef.collection("updates").document(), statusUpdate);
                     }
 
+
                     batch.commit()
                             .addOnSuccessListener(unused -> {
-
-                                db.collection("report_owners")
-                                        .document(ticket)
-                                        .get()
-                                        .addOnSuccessListener(ownerDoc -> {
-
-                                            if (!ownerDoc.exists()) {
-                                                callback.onSuccess(null);
-                                                return;
-                                            }
-
-                                            String studentUid = ownerDoc.getString("uid");
-
-                                            if (studentUid == null || studentUid.isEmpty()) {
-                                                callback.onSuccess(null);
-                                                return;
-                                            }
-
-                                            AppNotification notification =
-                                                    new AppNotification();
-
-                                            notification.title = "Pembaruan Laporan";
-                                            notification.message =
-                                                    "Ada pembaruan tindak lanjut untuk laporan "
-                                                            + ticket + ".";
-
-                                            notification.recipientUid = studentUid;
-                                            notification.recipientRole = "siswa";
-                                            notification.senderUid = data.byUid;
-                                            notification.schoolId = Konstanta.SCHOOL_ID;
-                                            notification.type = "report";
-                                            notification.relatedId = ticket;
-                                            notification.isRead = false;
-
-                                            new NotificationRepository().createNotification(
-                                                    notification,
-                                                    new Callback<Void>() {
-                                                        @Override
-                                                        public void onSuccess(Void result) {
-                                                            callback.onSuccess(null);
-                                                        }
-
-                                                        @Override
-                                                        public void onError(String error) {
-                                                            // Tindak lanjut sudah tersimpan.
-                                                            callback.onSuccess(null);
-                                                        }
-                                                    }
-                                            );
-                                        })
-                                        .addOnFailureListener(e -> {
-                                            // Tindak lanjut sudah tersimpan.
-                                            callback.onSuccess(null);
-                                        });
+                                callback.onSuccess(null);
                             })
                             .addOnFailureListener(e ->
                                     callback.onError(e.getMessage()));
+
                 })
                 .addOnFailureListener(e -> callback.onError(e.getMessage()));
     }

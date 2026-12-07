@@ -10,6 +10,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.WriteBatch;
+import com.example.kawan.model.Konstanta;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -24,17 +25,25 @@ public class BkRepository {
         return ticket == null ? "" : ticket.trim().toUpperCase();
     }
 
+
+
     public void getAllReports(Callback<List<Report>> callback) {
         db.collection("reports")
-                .orderBy("createdAt", Query.Direction.DESCENDING)
+                .whereEqualTo("schoolId", Konstanta.SCHOOL_ID)
                 .get()
                 .addOnSuccessListener(snap -> {
                     List<Report> out = new ArrayList<>();
+
                     for (QueryDocumentSnapshot d : snap) {
                         Report r = d.toObject(Report.class);
                         r.id = d.getId();
                         out.add(r);
                     }
+
+                    // Urutkan laporan terbaru di Java.
+                    out.sort((a, b) ->
+                            Long.compare(b.createdAt, a.createdAt));
+
                     callback.onSuccess(out);
                 })
                 .addOnFailureListener(e ->

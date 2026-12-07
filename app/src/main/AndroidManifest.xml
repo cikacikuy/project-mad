@@ -35,6 +35,9 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".ui.AddBkAccountActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.AdminDashboardActivity"
             android:exported="false" />
         <activity

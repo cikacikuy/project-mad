@@ -1,3 +1,4 @@
+
 package com.example.kawan.ui;
 
 import android.content.Intent;
@@ -34,19 +35,22 @@ public class LoginActivity extends AppCompatActivity {
         etPassword = findViewById(R.id.etPassword);
         btnMasuk = findViewById(R.id.btnMasuk);
         progress = findViewById(R.id.progress);
+
         TextView tvKeRegister = findViewById(R.id.tvKeRegister);
 
         btnMasuk.setOnClickListener(v -> masuk());
+
         tvKeRegister.setOnClickListener(v ->
                 startActivity(new Intent(this, RegisterActivity.class)));
 
-        // Kalau masih login dari sebelumnya, langsung arahkan ke beranda
+        // Cek apakah masih ada sesi login sebelumnya.
         setLoading(true);
+
         authRepo.getCurrentUser(new Callback<AppUser>() {
             @Override
             public void onSuccess(AppUser user) {
                 if (user == null) {
-                    setLoading(false);       // belum login, tampilkan form
+                    setLoading(false);
                 } else {
                     arahkanSesuaiRole(user);
                 }
@@ -68,12 +72,14 @@ public class LoginActivity extends AppCompatActivity {
             etEmail.setError("Format email belum benar");
             return;
         }
+
         if (password.isEmpty()) {
             etPassword.setError("Password wajib diisi");
             return;
         }
 
         setLoading(true);
+
         authRepo.login(email, password, new Callback<AppUser>() {
             @Override
             public void onSuccess(AppUser user) {
@@ -88,20 +94,15 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
-
     private void arahkanSesuaiRole(AppUser user) {
-
         Class<?> tujuan;
 
         if (Konstanta.Role.ADMIN.equals(user.role)) {
             tujuan = AdminDashboardActivity.class;
-
         } else if (Konstanta.Role.BK.equals(user.role)) {
             tujuan = BkDashboardActivity.class;
-
         } else if (Konstanta.Role.SISWA.equals(user.role)) {
             tujuan = SiswaHomeActivity.class;
-
         } else {
             authRepo.logout();
             setLoading(false);
@@ -116,7 +117,6 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         Intent intent = new Intent(this, tujuan);
-
         intent.setFlags(
                 Intent.FLAG_ACTIVITY_NEW_TASK |
                         Intent.FLAG_ACTIVITY_CLEAR_TASK
@@ -124,7 +124,6 @@ public class LoginActivity extends AppCompatActivity {
 
         startActivity(intent);
     }
-
 
     private void setLoading(boolean loading) {
         progress.setVisibility(loading ? View.VISIBLE : View.GONE);

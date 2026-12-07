@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/kawan_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="KAWAN"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="@color/kawan_dark_green"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tambah Akun Guru BK"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/kawan_text"
+            android:layout_marginTop="24dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Masukkan informasi akun Guru BK yang akan didaftarkan."
+            android:textSize="14sp"
+            android:textColor="@color/kawan_text_soft"
+            android:layout_marginTop="8dp"/>
+
+        <EditText
+            android:id="@+id/etNamaBk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Name Lengkap"
+            android:inputType="textPersonName"
+            android:layout_marginTop="24dp"/>
+
+        <EditText
+            android:id="@+id/etEmailBk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Alamat Email"
+            android:inputType="textEmailAddress"
+            android:layout_marginTop="12dp"/>
+
+        <EditText
+            android:id="@+id/etPasswordBk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Password (minimal 6 karakter)"
+            android:inputType="textPassword"
+            android:layout_marginTop="12dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBuatAkunBk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Buat Akun Guru BK"
+            android:layout_marginTop="28dp"
+            app:cornerRadius="12dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnKembali"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Kembali"
+            android:layout_marginTop="8dp"
+            app:cornerRadius="12dp"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+
+    </LinearLayout>
+
+</ScrollView>

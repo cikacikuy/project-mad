@@ -28,7 +28,8 @@ public class AuthRepository {
                     db.collection("users").document(user.uid).set(user)
                             .addOnSuccessListener(v -> callback.onSuccess(user))
                             .addOnFailureListener(e -> {
-                                fu.delete();  // batalkan akun setengah jadi supaya bisa daftar ulang
+                                auth.signOut();
+                                fu.delete();
                                 callback.onError("Gagal menyimpan data akun. Coba lagi.");
                             });
                 })
