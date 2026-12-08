@@ -1,325 +1,447 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/kawan_background"
+    android:orientation="vertical"
+    android:background="@drawable/bg_home_gradient"
     android:fitsSystemWindows="true">
 
-    <LinearLayout
+    <!-- GARIS PELANGI DI PALING ATAS -->
+    <View
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:layout_height="5dp"
+        android:background="@drawable/bg_rainbow_bar" />
 
-        <!-- HEADER SAPAAN -->
-        <TextView
-            android:id="@+id/tvSapaan"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Halo!"
-            android:textColor="@color/kawan_text"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="20dp"
-            android:text="Kamu aman di sini. Apa yang bisa kami bantu hari ini?"
-            android:textColor="@color/kawan_text_soft"
-            android:textSize="14sp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnNotifikasi"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginBottom="20dp"
-            android:text="🔔  Notifikasi"
-            android:textAllCaps="false"
-            android:textColor="@color/kawan_text"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:gravity="start|center_vertical"
-            app:backgroundTint="@color/kawan_surface"
-            app:cornerRadius="16dp"
-            app:strokeColor="@color/kawan_sage"
-            app:strokeWidth="1dp" />
-
-
-        <!-- MOOD CHECK-IN -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardMoodCheckIn"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
-            app:cardBackgroundColor="@color/kawan_sage_soft"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="0dp">
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- HEADER -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvSapaan"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Halo!"
+                        android:textColor="#14532D"
+                        android:textSize="25sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Tenang~ kamu aman di sini."
+                        android:textColor="#4B6B58"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnNotifikasi"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="Notifikasi"
+                    android:insetLeft="0dp"
+                    android:insetTop="0dp"
+                    android:insetRight="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:padding="0dp"
+                    android:text=""
+                    app:backgroundTint="#FFFFFF"
+                    app:cornerRadius="24dp"
+                    app:strokeColor="#BFE3CC"
+                    app:icon="@drawable/ic_nav_notification"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="22dp"
+                    app:iconTint="#14532D" />
+            </LinearLayout>
+
+            <!-- MOOD CHECK-IN -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardMoodCheckIn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#BFE3CC"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Mood Check-in"
+                        android:textColor="#14532D"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvMoodStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Gimana hari ini kabarnya?"
+                        android:textColor="#4B6B58"
+                        android:textSize="13sp" />
+
+                    <RadioGroup
+                        android:id="@+id/rgMood"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rbMood1"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_marginHorizontal="4dp"
+                            android:background="@drawable/bg_mood_circle"
+                            android:backgroundTint="@color/mood_happy_selector"
+                            android:button="@null"
+                            android:contentDescription="Senang"
+                            android:foreground="@drawable/ic_mood_happy"
+                            android:foregroundGravity="center"
+                            android:foregroundTint="#E99A24"
+                            android:text="" />
+
+                        <RadioButton
+                            android:id="@+id/rbMood2"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_marginHorizontal="4dp"
+                            android:background="@drawable/bg_mood_circle"
+                            android:backgroundTint="@color/mood_calm_selector"
+                            android:button="@null"
+                            android:contentDescription="Tenang"
+                            android:foreground="@drawable/ic_mood_calm"
+                            android:foregroundGravity="center"
+                            android:foregroundTint="#29966B"
+                            android:text="" />
+
+                        <RadioButton
+                            android:id="@+id/rbMood3"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_marginHorizontal="4dp"
+                            android:background="@drawable/bg_mood_circle"
+                            android:backgroundTint="@color/mood_neutral_selector"
+                            android:button="@null"
+                            android:contentDescription="Biasa aja"
+                            android:foreground="@drawable/ic_mood_neutral"
+                            android:foregroundGravity="center"
+                            android:foregroundTint="#6479C7"
+                            android:text="" />
+
+                        <RadioButton
+                            android:id="@+id/rbMood4"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_marginHorizontal="4dp"
+                            android:background="@drawable/bg_mood_circle"
+                            android:backgroundTint="@color/mood_anxious_selector"
+                            android:button="@null"
+                            android:contentDescription="Cemas"
+                            android:foreground="@drawable/ic_mood_anxious"
+                            android:foregroundGravity="center"
+                            android:foregroundTint="#9560C7"
+                            android:text="" />
+
+                        <RadioButton
+                            android:id="@+id/rbMood5"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_marginHorizontal="4dp"
+                            android:background="@drawable/bg_mood_circle"
+                            android:backgroundTint="@color/mood_sad_selector"
+                            android:button="@null"
+                            android:contentDescription="Sedih"
+                            android:foreground="@drawable/ic_mood_sad"
+                            android:foregroundGravity="center"
+                            android:foregroundTint="#D96A7A"
+                            android:text="" />
+                    </RadioGroup>
+
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMoodSubmit"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="10dp"
+                        android:text="Check-in"
+                        android:textAllCaps="false"
+                        android:textSize="13sp"
+                        app:backgroundTint="#1F7A45"
+                        app:cornerRadius="14dp" />
+
+                    <TextView
+                        android:id="@+id/tvMoodFeedback"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="#14532D"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Private and safe. Pilihan mood kamu nggak dikirim ke sistem sekolah kok."
+                        android:textColor="#789084"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- COUNSELING BANNER -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                app:cardBackgroundColor="#14532D"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Butuh teman cerita?"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Yuk, book sesi ngobrol sama Guru BK kapan pun kamu siap."
+                        android:textColor="#D4EEDD"
+                        android:textSize="12sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnKonseling"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="12dp"
+                        android:text="Booking Konseling"
+                        android:textAllCaps="false"
+                        android:textColor="#2B1200"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="#FF9A35"
+                        app:cornerRadius="22dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- MAIN REPORT BUTTON -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLapor"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="14dp"
+                android:text="Buat Laporan"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:backgroundTint="#B93632"
+                app:cornerRadius="18dp" />
+
+            <!-- QUICK ACCESS -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="10dp"
+                android:text="Menu Lainnya"
+                android:textColor="#14532D"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="💚 Mood Check-in"
-                    android:textColor="@color/kawan_dark_green"
-                    android:textSize="19sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvMoodStatus"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="Apa kabar kamu hari ini?"
-                    android:textColor="@color/kawan_text"
-                    android:textSize="14sp" />
-
-                <RadioGroup
-                    android:id="@+id/rgMood"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:orientation="vertical">
-
-                    <RadioButton
-                        android:id="@+id/rbMood1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="😊 Senang"
-                        android:textColor="@color/kawan_text" />
-
-                    <RadioButton
-                        android:id="@+id/rbMood2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="😌 Tenang"
-                        android:textColor="@color/kawan_text" />
-
-                    <RadioButton
-                        android:id="@+id/rbMood3"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="😐 Biasa saja"
-                        android:textColor="@color/kawan_text" />
-
-                    <RadioButton
-                        android:id="@+id/rbMood4"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="😟 Cemas"
-                        android:textColor="@color/kawan_text" />
-
-                    <RadioButton
-                        android:id="@+id/rbMood5"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="😢 Sedih"
-                        android:textColor="@color/kawan_text" />
-
-                </RadioGroup>
+                android:orientation="horizontal"
+                android:baselineAligned="false">
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnMoodSubmit"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Check-in Sekarang"
+                    android:id="@+id/btnLaporanSaya"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="96dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="8dp"
+                    android:text="Laporan Saya"
                     android:textAllCaps="false"
-                    app:backgroundTint="@color/kawan_dark_green"
-                    app:cornerRadius="12dp" />
+                    android:textColor="#14532D"
+                    android:textSize="12sp"
+                    app:backgroundTint="#FFFFFF"
+                    app:cornerRadius="20dp"
+                    app:icon="@drawable/ic_report_add"
+                    app:iconGravity="textTop"
+                    app:iconPadding="4dp"
+                    app:iconSize="24dp"
+                    app:iconTint="#B3261E"
+                    app:strokeColor="#BFE3CC"
+                    app:strokeWidth="1dp" />
 
-                <TextView
-                    android:id="@+id/tvMoodFeedback"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:textColor="@color/kawan_dark_green"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Check-in bersifat pribadi. Pilihan mood tidak dikirim ke database sekolah."
-                    android:textColor="@color/kawan_text_soft"
-                    android:textSize="12sp" />
-
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCekStatus"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="96dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="8dp"
+                    android:text="Cek Status"
+                    android:textAllCaps="false"
+                    android:textColor="#14532D"
+                    android:textSize="12sp"
+                    app:backgroundTint="#FFFFFF"
+                    app:cornerRadius="20dp"
+                    app:icon="@drawable/ic_search_status"
+                    app:iconGravity="textTop"
+                    app:iconPadding="4dp"
+                    app:iconSize="24dp"
+                    app:iconTint="#1B6B2E"
+                    app:strokeColor="#BFE3CC"
+                    app:strokeWidth="1dp" />
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal"
+                android:baselineAligned="false">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRiwayatKonseling"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="96dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="8dp"
+                    android:text="Riwayat Konseling"
+                    android:textAllCaps="false"
+                    android:textColor="#14532D"
+                    android:textSize="12sp"
+                    app:backgroundTint="#FFFFFF"
+                    app:cornerRadius="20dp"
+                    app:icon="@drawable/ic_folder_history"
+                    app:iconGravity="textTop"
+                    app:iconPadding="4dp"
+                    app:iconSize="24dp"
+                    app:iconTint="#1B6B2E"
+                    app:strokeColor="#BFE3CC"
+                    app:strokeWidth="1dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnBantuan"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="96dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="8dp"
+                    android:text="Pusat Bantuan"
+                    android:textAllCaps="false"
+                    android:textColor="#14532D"
+                    android:textSize="12sp"
+                    app:backgroundTint="#FFFFFF"
+                    app:cornerRadius="20dp"
+                    app:icon="@drawable/ic_support_help"
+                    app:iconGravity="textTop"
+                    app:iconPadding="4dp"
+                    app:iconSize="24dp"
+                    app:iconTint="#B3261E"
+                    app:strokeColor="#BFE3CC"
+                    app:strokeWidth="1dp" />
+            </LinearLayout>
 
 
-        <!-- MENU UTAMA: BUAT LAPORAN -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnLapor"
-            android:layout_width="match_parent"
-            android:layout_height="76dp"
-            android:layout_marginBottom="14dp"
-            android:gravity="start|center_vertical"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:text="Buat Laporan"
-            android:textAllCaps="false"
-            android:textColor="@color/kawan_white"
-            android:textSize="17sp"
-            android:textStyle="bold"
-            app:backgroundTint="@color/kawan_rose"
-            app:cornerRadius="20dp"
-            app:icon="@drawable/ic_report_add"
-            app:iconGravity="textStart"
-            app:iconPadding="14dp"
-            app:iconSize="26dp"
-            app:iconTint="@color/kawan_white" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnKonseling"
-            android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:layout_marginBottom="14dp"
-            android:gravity="center"
-            android:text="Booking Konseling"
-            android:textAllCaps="false"
-            android:textColor="@color/kawan_white"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:backgroundTint="@color/kawan_dark_green"
-            app:cornerRadius="18dp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnRiwayatKonseling"
-            style="@style/Widget.Material3.Button"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginEnd="20dp"
-            android:text="Riwayat Konseling"
-            android:textColor="@color/kawan_white"
-            app:backgroundTint="@color/kawan_dark_green"
-            app:cornerRadius="16dp" />
-
-        <!-- BARIS 1: 2 KOLOM (CEK STATUS & LAPORAN SAYA) -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="14dp"
-            android:orientation="horizontal">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnCekStatus"
-                style="@style/Widget.Material3.Button.ElevatedButton"
-                android:layout_width="0dp"
-                android:layout_height="120dp"
-                android:layout_marginEnd="7dp"
-                android:layout_weight="1"
-                android:padding="16dp"
-                android:text="Cek Status\nLaporan"
-                android:textAllCaps="false"
-                android:textColor="@color/kawan_text"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                app:backgroundTint="@color/kawan_surface"
-                app:cornerRadius="20dp"
-                app:elevation="2dp"
-                app:icon="@drawable/ic_search_status"
-                app:iconGravity="top"
-                app:iconPadding="10dp"
-                app:iconSize="28dp"
-                app:iconTint="@color/kawan_dark_green" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnLaporanSaya"
-                style="@style/Widget.Material3.Button.ElevatedButton"
-                android:layout_width="0dp"
-                android:layout_height="120dp"
-                android:layout_marginStart="7dp"
-                android:layout_weight="1"
-                android:padding="16dp"
-                android:text="Laporan\nSaya"
-                android:textAllCaps="false"
-                android:textColor="@color/kawan_text"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                app:backgroundTint="@color/kawan_surface"
-                app:cornerRadius="20dp"
-                app:elevation="2dp"
-                app:icon="@drawable/ic_folder_history"
-                app:iconGravity="top"
-                app:iconPadding="10dp"
-                app:iconSize="28dp"
-                app:iconTint="@color/kawan_dark_green" />
-        </LinearLayout>
-
-        <!-- BARIS 2: 2 KOLOM (PUSAT BANTUAN & EDUKASI) -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:orientation="horizontal">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnBantuan"
-                style="@style/Widget.Material3.Button.ElevatedButton"
-                android:layout_width="0dp"
-                android:layout_height="120dp"
-                android:layout_marginEnd="7dp"
-                android:layout_weight="1"
-                android:padding="16dp"
-                android:text="Pusat\nBantuan"
-                android:textAllCaps="false"
-                android:textColor="@color/kawan_text"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                app:backgroundTint="@color/kawan_surface"
-                app:cornerRadius="20dp"
-                app:elevation="2dp"
-                app:icon="@drawable/ic_support_help"
-                app:iconGravity="top"
-                app:iconPadding="10dp"
-                app:iconSize="28dp"
-                app:iconTint="@color/kawan_sage" />
-
+            <!-- EDUCATION -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnEdukasi"
-                style="@style/Widget.Material3.Button.ElevatedButton"
-                android:layout_width="0dp"
-                android:layout_height="120dp"
-                android:layout_marginStart="7dp"
-                android:layout_weight="1"
-                android:padding="16dp"
-                android:text="Pojok\nEdukasi"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="10dp"
+                android:text="Pojok Edukasi"
                 android:textAllCaps="false"
-                android:textColor="@color/kawan_text"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                app:backgroundTint="@color/kawan_surface"
-                app:cornerRadius="20dp"
-                app:elevation="2dp"
+                android:textColor="#14532D"
+                android:textSize="13sp"
+                app:backgroundTint="#FFFFFF"
+                app:cornerRadius="16dp"
                 app:icon="@drawable/ic_education_book"
-                app:iconGravity="top"
-                app:iconPadding="10dp"
-                app:iconSize="28dp"
-                app:iconTint="@color/kawan_sage" />
+                app:iconGravity="textStart"
+                app:iconTint="#1B6B2E"
+                app:strokeColor="#BFE3CC" />
+
+            <!-- LOGOUT -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKeluar"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="12dp"
+                android:text="Keluar"
+                android:textAllCaps="false"
+                android:textColor="#C62828"
+                app:cornerRadius="16dp"
+                app:strokeColor="#C62828" />
+
         </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
-        <!-- TOMBOL KELUAR -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnKeluar"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:text="Keluar"
-            android:textColor="@color/kawan_rose"
-            app:cornerRadius="16dp"
-            app:strokeColor="@color/kawan_rose" />
-
-    </LinearLayout>
-</androidx.core.widget.NestedScrollView>
+</LinearLayout>

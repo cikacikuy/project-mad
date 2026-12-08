@@ -44,8 +44,10 @@ public class RegisterActivity extends AppCompatActivity {
         progress = findViewById(R.id.progress);
         TextView tvKeLogin = findViewById(R.id.tvKeLogin);
 
-        spKelas.setAdapter(new ArrayAdapter<>(this,
-                android.R.layout.simple_spinner_dropdown_item, Konstanta.KELAS));
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                R.layout.item_spinner_kawan, Konstanta.KELAS);
+        adapter.setDropDownViewResource(R.layout.item_spinner_kawan);
+        spKelas.setAdapter(adapter);
 
         btnDaftar.setOnClickListener(v -> daftar());
         tvKeLogin.setOnClickListener(v -> finish());   // kembali ke layar login

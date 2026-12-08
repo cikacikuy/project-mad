@@ -174,7 +174,7 @@ public class SiswaHomeActivity extends AppCompatActivity {
         if (selectedId == -1) {
             Toast.makeText(
                     this,
-                    "Pilih perasaanmu terlebih dahulu ya!",
+                    "Pilih mood kamu dulu ya!",
                     Toast.LENGTH_SHORT
             ).show();
 
@@ -185,23 +185,23 @@ public class SiswaHomeActivity extends AppCompatActivity {
 
         if (selectedId == R.id.rbMood1) {
 
-            feedback = "Senang mendengarnya! Semoga hal baik hari ini terus menemanimu. 😊";
+            feedback = "Yay, ikut happy! Semoga harimu makin seru ke depannya.";
 
         } else if (selectedId == R.id.rbMood2) {
 
-            feedback = "Semoga kamu bisa menjalani hari dengan nyaman dan tenang. 😌";
+            feedback = "Seneng bacanya. Semoga rasa tenang ini terus nemenin aktivitasmu hari ini ya.";
 
         } else if (selectedId == R.id.rbMood3) {
 
-            feedback = "Tidak apa-apa jika hari ini terasa biasa saja. Tetap jaga dirimu ya! 💚";
+            feedback = "It's okay kalau hari ini biasa aja. Take care of yourself ya!";
 
         } else if (selectedId == R.id.rbMood4) {
 
-            feedback = "Tidak apa-apa merasa cemas. Kamu boleh beristirahat sejenak dan bercerita kepada orang yang kamu percaya.";
+            feedback = "Tarik napas bentar, kamu aman kok. Kalau butuh teman cerita, hubungi orang yang kamu percaya ya.";
 
         } else {
 
-            feedback = "Kamu tidak harus menghadapi semuanya sendirian. Jika membutuhkan bantuan, kamu boleh bercerita kepada orang yang kamu percaya atau Guru BK.";
+            feedback = "Lagi berat ya hari ini? Jangan dipendem sendiri. Coba cerita ke orang yang kamu percaya atau Guru BK, ya.";
 
         }
 
@@ -211,9 +211,12 @@ public class SiswaHomeActivity extends AppCompatActivity {
                 .putString(KEY_COMPLETED_DATE, getTodayDate())
                 .apply();
 
-        tvMoodFeedback.setText(
-                feedback + "\n\nTerima kasih sudah melakukan check-in hari ini! 💚"
-        );
+        int topSpacePx = (int) (18 * getResources().getDisplayMetrics().density);
+        tvMoodFeedback.setPadding(0, topSpacePx, 0, 0);
+        tvMoodFeedback.setVisibility(View.VISIBLE);
+        tvMoodFeedback.setText(feedback);
+        tvMoodFeedback.setTextColor(android.graphics.Color.parseColor("#9A3412"));
+
 
         refreshMoodCheckIn();
     }
@@ -226,7 +229,7 @@ public class SiswaHomeActivity extends AppCompatActivity {
 
         String completedDate = moodPreferences.getString(
                 KEY_COMPLETED_DATE,
-                ""
+                "Makasih udah check-in hari ini!"
         );
 
         String today = getTodayDate();
@@ -239,8 +242,12 @@ public class SiswaHomeActivity extends AppCompatActivity {
             btnMoodSubmit.setVisibility(View.GONE);
 
             tvMoodStatus.setText(
-                    "Kamu sudah check-in hari ini. Terima kasih sudah meluangkan waktu untuk dirimu! 💚"
+                    "Check-in hari ini selesai. See you besok!"
             );
+
+            int topSpacePx = (int) (18 * getResources().getDisplayMetrics().density);
+            tvMoodFeedback.setPadding(0, topSpacePx, 0, 0);
+            tvMoodFeedback.setVisibility(View.VISIBLE);
 
         } else {
 
@@ -250,10 +257,13 @@ public class SiswaHomeActivity extends AppCompatActivity {
             rgMood.clearCheck();
 
             tvMoodStatus.setText(
-                    "Apa kabar kamu hari ini? Pilih perasaan yang paling menggambarkan dirimu."
+                    "Gimana mood kamu hari ini? Pilih yang paling relate dulu yuk!"
             );
 
             tvMoodFeedback.setText("");
+            tvMoodFeedback.setVisibility(View.GONE);
+            tvMoodFeedback.setTextColor(android.graphics.Color.parseColor("#9A3412"));
+
         }
     }
 

@@ -3,62 +3,100 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/kawan_background"
-    android:padding="20dp">
+    android:background="@drawable/bg_home_gradient"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnBack"
-        style="@style/Widget.Material3.Button.TextButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="← Kembali"
-        android:textColor="@color/kawan_dark_green" />
-
-    <TextView
+    <!-- GARIS PELANGI DI PALING ATAS -->
+    <View
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Riwayat Konseling"
-        android:textColor="@color/kawan_text"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:layout_height="5dp"
+        android:background="@drawable/bg_rainbow_bar" />
 
-    <TextView
-        android:id="@+id/tvSummary"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:text="Pantau status permintaan konselingmu di sini."
-        android:textColor="@color/kawan_text_soft"
-        android:textSize="14sp" />
-
-    <ProgressBar
-        android:id="@+id/progress"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginTop="24dp"
-        android:visibility="gone" />
-
-    <TextView
-        android:id="@+id/tvEmpty"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:gravity="center"
-        android:text="Belum ada permintaan konseling."
-        android:textColor="@color/kawan_text_soft"
-        android:textSize="14sp"
-        android:visibility="gone" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvMyCounseling"
+    <!-- KONTEN UTAMA -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="16dp"
-        android:clipToPadding="false"
-        android:paddingBottom="16dp" />
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="16dp">
+
+        <!-- TOMBOL KEMBALI -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="14dp"
+            android:text="← Kembali"
+            android:textAllCaps="false"
+            android:textColor="#14532D"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:backgroundTint="#FFFFFF"
+            app:cornerRadius="20dp"
+            app:strokeColor="#BFE3CC"
+            app:strokeWidth="1dp" />
+
+        <!-- JUDUL HALAMAN -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Catatan sesimu"
+            android:textColor="#14532D"
+            android:textSize="25sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:lineSpacingExtra="2dp"
+            android:text="Kamu bisa lihat sampai mana prosesnya di sini."
+            android:textColor="#4B6B58"
+            android:textSize="13sp" />
+
+        <!-- LOADING -->
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="32dp"
+            android:indeterminateTint="#1F7A45"
+            android:visibility="gone" />
+
+        <!-- EMPTY STATE -->
+        <TextView
+            android:id="@+id/tvEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_spinner_dropdown"
+            android:gravity="center"
+            android:lineSpacingExtra="3dp"
+            android:padding="24dp"
+            android:text="Belum ada permintaan konseling nih.\nKapan pun kamu siap cerita, ajukan sesi lewat menu Booking Konseling ya! 💚"
+            android:textColor="#4B6B58"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <!-- DAFTAR RIWAYAT KONSELING -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvMyCounseling"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="14dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingTop="4dp"
+            android:paddingBottom="20dp" />
+
+    </LinearLayout>
 
 </LinearLayout>

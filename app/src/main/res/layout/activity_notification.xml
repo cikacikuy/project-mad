@@ -4,59 +4,102 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8F7FC">
+    android:background="@drawable/bg_home_gradient"
+    android:fitsSystemWindows="true">
 
-    <Button
+    <!-- GARIS PELANGI DI PALING ATAS -->
+    <View
+        android:id="@+id/viewRainbowTop"
+        android:layout_width="0dp"
+        android:layout_height="5dp"
+        android:background="@drawable/bg_rainbow_bar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- TOMBOL KEMBALI -->
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnBackNotification"
+        style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="wrap_content"
-        android:layout_height="44dp"
-        android:text="‹  Kembali"
+        android:layout_height="40dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="16dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:paddingHorizontal="14dp"
+        android:text="← Kembali"
         android:textAllCaps="false"
-        android:textColor="#34235F"
-        android:textSize="14sp"
-        android:backgroundTint="#EAE5F5"
-        android:layout_marginStart="12dp"
-        android:layout_marginTop="8dp"
-        app:cornerRadius="12dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        android:textColor="#14532D"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        app:backgroundTint="#FFFFFF"
+        app:cornerRadius="20dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/viewRainbowTop"
+        app:strokeColor="#BFE3CC"
+        app:strokeWidth="1dp" />
 
+    <!-- JUDUL HALAMAN -->
     <TextView
         android:id="@+id/tvNotificationTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:paddingHorizontal="20dp"
         android:text="Notifikasi"
-        android:textColor="#34235F"
-        android:textSize="24sp"
+        android:textColor="#14532D"
+        android:textSize="25sp"
         android:textStyle="bold"
-        android:padding="20dp"
-        app:layout_constraintTop_toBottomOf="@id/btnBackNotification"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/btnBackNotification" />
 
+    <TextView
+        android:id="@+id/tvNotificationSubtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:paddingHorizontal="20dp"
+        android:text="Jadwal konselingmu sudah diperbarui."
+        android:textColor="#4B6B58"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvNotificationTitle" />
+
+    <!-- EMPTY STATE -->
     <TextView
         android:id="@+id/tvEmptyNotification"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Belum ada notifikasi."
-        android:textColor="#777777"
-        android:textSize="15sp"
+        android:layout_marginHorizontal="32dp"
+        android:background="@drawable/bg_spinner_dropdown"
         android:gravity="center"
+        android:lineSpacingExtra="3dp"
+        android:padding="24dp"
+        android:text="Belum ada notifikasi masuk nih.\nTenang, kalau ada update bakal langsung muncul di sini!"
+        android:textColor="#4B6B58"
+        android:textSize="14sp"
         android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/tvNotificationTitle"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/tvNotificationSubtitle" />
 
+    <!-- DAFTAR NOTIFIKASI -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvNotifications"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:layout_marginTop="10dp"
         android:clipToPadding="false"
-        android:padding="16dp"
-        app:layout_constraintTop_toBottomOf="@id/tvNotificationTitle"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="20dp"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/tvNotificationSubtitle" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

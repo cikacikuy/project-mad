@@ -1,9 +1,12 @@
-
 package com.example.kawan.ui;
 
+import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -34,10 +37,19 @@ public class MyCounselingAdapter
     public RequestViewHolder onCreateViewHolder(
             @NonNull ViewGroup parent, int viewType) {
 
-        LinearLayout card = new LinearLayout(parent.getContext());
+        Context context = parent.getContext();
+
+        LinearLayout card = new LinearLayout(context);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(20, 18, 20, 18);
-        card.setBackgroundColor(Color.WHITE);
+        card.setPadding(dp(context, 18), dp(context, 16), dp(context, 18), dp(context, 16));
+
+        // Background kartu putih membulat 20dp + stroke #BFE3CC
+        GradientDrawable cardBg = new GradientDrawable();
+        cardBg.setShape(GradientDrawable.RECTANGLE);
+        cardBg.setColor(Color.WHITE);
+        cardBg.setCornerRadius(dp(context, 20));
+        cardBg.setStroke(dp(context, 1), Color.parseColor("#BFE3CC"));
+        card.setBackground(cardBg);
 
         RecyclerView.LayoutParams params =
                 new RecyclerView.LayoutParams(
@@ -45,7 +57,7 @@ public class MyCounselingAdapter
                         ViewGroup.LayoutParams.WRAP_CONTENT
                 );
 
-        params.bottomMargin = 16;
+        params.bottomMargin = dp(context, 12);
         card.setLayoutParams(params);
 
         return new RequestViewHolder(card);
@@ -55,68 +67,104 @@ public class MyCounselingAdapter
     public void onBindViewHolder(
             @NonNull RequestViewHolder holder, int position) {
 
+        Context context = holder.container.getContext();
         CounselingRequest request = requests.get(position);
 
         holder.container.removeAllViews();
 
-        addText(holder, "Topik: " + request.topic, true, 17);
+        // 1. HEADER: BADGE STATUS DI ATAS
+        String statusText = (request.status == null || request.status.trim().isEmpty())
+                ? "Menunggu Konfirmasi"
+                : request.status;
 
-        addText(holder, "Deskripsi: " + request.description, false, 14);
+        TextView badgeStatus = new TextView(context);
+        badgeStatus.setText(statusText);
+        badgeStatus.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+        badgeStatus.setTypeface(null, Typeface.BOLD);
+        badgeStatus.setTextColor(getStatusTextColor(statusText));
+        badgeStatus.setPadding(dp(context, 12), dp(context, 4), dp(context, 12), dp(context, 4));
 
-        addText(
-                holder,
-                "Tanggal pilihan: " + request.preferredDate,
-                false,
-                14
+        GradientDrawable badgeBg = new GradientDrawable();
+        badgeBg.setShape(GradientDrawable.RECTANGLE);
+        badgeBg.setColor(getStatusBgColor(statusText));
+        badgeBg.setCornerRadius(dp(context, 12));
+        badgeStatus.setBackground(badgeBg);
+
+        LinearLayout.LayoutParams badgeParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
         );
+        badgeParams.bottomMargin = dp(context, 10);
+        badgeStatus.setLayoutParams(badgeParams);
+        holder.container.addView(badgeStatus);
 
-        addText(
+        // 2. TOPIK KONSELING
+        TextView tvTopic = addText(
                 holder,
-                "Waktu pilihan: " + request.preferredTime,
-                false,
-                14
-        );
-
-        TextView status = addText(
-                holder,
-                "Status: " + request.status,
+                request.topic != null ? request.topic : "Konseling",
                 true,
-                15
+                16,
+                "#14532D"
         );
+        tvTopic.setPadding(0, 0, 0, dp(context, 4));
 
-        status.setTextColor(getStatusColor(request.status));
-
-        if (request.scheduledDate != null
-                && !request.scheduledDate.isEmpty()) {
-
-            addText(
-                    holder,
-                    "Tanggal jadwal: " + request.scheduledDate,
-                    true,
-                    14
-            );
+        // 3. DESKRIPSI
+        if (request.description != null && !request.description.trim().isEmpty()) {
+            TextView tvDesc = addText(holder, request.description, false, 13, "#4B6B58");
+            tvDesc.setLineSpacing(dp(context, 2), 1.0f);
+            tvDesc.setPadding(0, 0, 0, dp(context, 10));
         }
 
-        if (request.scheduledTime != null
-                && !request.scheduledTime.isEmpty()) {
+        // 4. PREFERENSI WAKTU SISWA
+        String prefInfo = "Preferensi: " + safeText(request.preferredDate) + " • " + safeText(request.preferredTime);
+        TextView tvPref = addText(holder, prefInfo, false, 12, "#789084");
+        tvPref.setPadding(0, 0, 0, dp(context, 4));
 
-            addText(
-                    holder,
-                    "Waktu jadwal: " + request.scheduledTime,
-                    true,
-                    14
+        // 5. KOTAK JADWAL TERKONFIRMASI & BALASAN BK (JIKA ADA)
+        boolean hasSchedule = (request.scheduledDate != null && !request.scheduledDate.isEmpty())
+                || (request.scheduledTime != null && !request.scheduledTime.isEmpty());
+        boolean hasResponse = request.bkResponse != null && !request.bkResponse.trim().isEmpty();
+
+        if (hasSchedule || hasResponse) {
+            LinearLayout infoBox = new LinearLayout(context);
+            infoBox.setOrientation(LinearLayout.VERTICAL);
+            infoBox.setPadding(dp(context, 12), dp(context, 10), dp(context, 12), dp(context, 10));
+
+            GradientDrawable boxBg = new GradientDrawable();
+            boxBg.setShape(GradientDrawable.RECTANGLE);
+            boxBg.setColor(Color.parseColor("#FFF8EE"));
+            boxBg.setCornerRadius(dp(context, 14));
+            boxBg.setStroke(dp(context, 1), Color.parseColor("#FCD9B6"));
+            infoBox.setBackground(boxBg);
+
+            LinearLayout.LayoutParams boxParams = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
             );
-        }
+            boxParams.topMargin = dp(context, 8);
+            infoBox.setLayoutParams(boxParams);
 
-        if (request.bkResponse != null
-                && !request.bkResponse.trim().isEmpty()) {
+            if (hasSchedule) {
+                TextView tvSched = new TextView(context);
+                tvSched.setText("Jadwal Konseling: " + safeText(request.scheduledDate) + " (" + safeText(request.scheduledTime) + ")");
+                tvSched.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+                tvSched.setTypeface(null, Typeface.BOLD);
+                tvSched.setTextColor(Color.parseColor("#7C3F00"));
+                infoBox.addView(tvSched);
+            }
 
-            addText(
-                    holder,
-                    "Balasan Guru BK: " + request.bkResponse,
-                    false,
-                    14
-            );
+            if (hasResponse) {
+                TextView tvReply = new TextView(context);
+                tvReply.setText("Catatan Guru BK: " + request.bkResponse.trim());
+                tvReply.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+                tvReply.setTextColor(Color.parseColor("#5C4033"));
+                if (hasSchedule) {
+                    tvReply.setPadding(0, dp(context, 4), 0, 0);
+                }
+                infoBox.addView(tvReply);
+            }
+
+            holder.container.addView(infoBox);
         }
     }
 
@@ -124,40 +172,58 @@ public class MyCounselingAdapter
             RequestViewHolder holder,
             String value,
             boolean bold,
-            int size) {
+            int sizeSp,
+            String hexColor) {
 
         TextView text = new TextView(holder.container.getContext());
-
         text.setText(value);
-        text.setTextSize(size);
-        text.setTextColor(Color.rgb(52, 35, 95));
+        text.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
+        text.setTextColor(Color.parseColor(hexColor));
 
         if (bold) {
             text.setTypeface(null, Typeface.BOLD);
         }
 
-        text.setPadding(0, 4, 0, 8);
-
         holder.container.addView(text);
-
         return text;
     }
 
-    private int getStatusColor(String status) {
-
-        if ("Disetujui".equals(status)) {
-            return Color.rgb(39, 128, 79);
+    private int getStatusTextColor(String status) {
+        if ("Disetujui".equalsIgnoreCase(status)) {
+            return Color.parseColor("#1F7A45");
         }
-
-        if ("Ditolak".equals(status)) {
-            return Color.rgb(190, 55, 55);
+        if ("Ditolak".equalsIgnoreCase(status)) {
+            return Color.parseColor("#B93632");
         }
-
-        if ("Dijadwalkan Ulang".equals(status)) {
-            return Color.rgb(190, 125, 25);
+        if ("Dijadwalkan Ulang".equalsIgnoreCase(status)) {
+            return Color.parseColor("#C26D18");
         }
+        return Color.parseColor("#4B6B58");
+    }
 
-        return Color.rgb(100, 100, 100);
+    private int getStatusBgColor(String status) {
+        if ("Disetujui".equalsIgnoreCase(status)) {
+            return Color.parseColor("#E6F4EC");
+        }
+        if ("Ditolak".equalsIgnoreCase(status)) {
+            return Color.parseColor("#FDECEC");
+        }
+        if ("Dijadwalkan Ulang".equalsIgnoreCase(status)) {
+            return Color.parseColor("#FFF4E5");
+        }
+        return Color.parseColor("#F0F4F2");
+    }
+
+    private String safeText(String val) {
+        return (val == null || val.trim().isEmpty()) ? "-" : val.trim();
+    }
+
+    private int dp(Context context, int value) {
+        return (int) TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP,
+                value,
+                context.getResources().getDisplayMetrics()
+        );
     }
 
     @Override

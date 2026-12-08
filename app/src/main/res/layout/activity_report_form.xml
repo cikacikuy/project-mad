@@ -1,209 +1,340 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/kawan_background"
-    android:fitsSystemWindows="true">
+    android:background="@drawable/bg_home_gradient"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <!-- GARIS PELANGI DI PALING ATAS -->
+    <View
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:layout_height="5dp"
+        android:background="@drawable/bg_rainbow_bar" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnBack"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingStart="0dp"
-            android:text="← Kembali"
-            android:textColor="@color/kawan_dark_green" />
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="16dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Buat Laporan"
-            android:textColor="@color/kawan_text"
-            android:textSize="26sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="16dp"
-            android:text="Ceritakan yang terjadi dengan tenang. Kamu bisa sembunyikan identitasmu dari Guru BK."
-            android:textColor="@color/kawan_text_soft"
-            android:textSize="14sp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Posisi kamu dalam kejadian ini:"
-            android:textColor="@color/kawan_text"
-            android:textStyle="bold" />
-
-        <RadioGroup
-            android:id="@+id/rgPeran"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:padding="20dp">
 
-            <RadioButton
-                android:id="@+id/rbKorban"
+            <!-- TOMBOL KEMBALI -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBack"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="14dp"
+                android:text="← Kembali"
+                android:textAllCaps="false"
+                android:textColor="#14532D"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:backgroundTint="#FFFFFF"
+                app:cornerRadius="20dp"
+                app:strokeColor="#BFE3CC"
+                app:strokeWidth="1dp" />
+
+            <!-- HEADER JUDUL -->
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:checked="true"
-                android:text="Saya yang mengalami (Korban)" />
+                android:layout_marginTop="16dp"
+                android:text="Mulai laporan"
+                android:textColor="#14532D"
+                android:textSize="26sp"
+                android:textStyle="bold" />
 
-            <RadioButton
-                android:id="@+id/rbSaksi"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="Saya melihatnya (Saksi)" />
-        </RadioGroup>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="Bentuk perundungan yang terjadi"
-            android:textColor="@color/kawan_text"
-            android:textStyle="bold" />
-
-        <Spinner
-            android:id="@+id/spKategori"
-            android:layout_width="match_parent"
-            android:layout_height="48dp" />
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:hint="Di mana kejadiannya? (contoh: Kantin, Kelas, Grup WA)">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etLokasi"
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textCapSentences" />
-        </com.google.android.material.textfield.TextInputLayout>
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="18dp"
+                android:lineSpacingExtra="2dp"
+                android:text="Tulis sebisamu, kamu ga harus buru-buru. Identitasmu bisa disembunyikan dari Guru BK."
+                android:textColor="#4B6B58"
+                android:textSize="13sp" />
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:hint="Kapan kejadiannya?">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etTanggal"
+            <!-- CARD FORMULIR LAPORAN -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:clickable="true"
-                android:focusable="false"
-                android:inputType="none" />
-        </com.google.android.material.textfield.TextInputLayout>
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#BFE3CC"
+                app:strokeWidth="1dp">
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:hint="Ceritakan yang terjadi secara jelas">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etDeskripsi"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="top"
-                android:inputType="textMultiLine|textCapSentences"
-                android:minLines="4" />
-        </com.google.android.material.textfield.TextInputLayout>
+                    <!-- POSISI / PERAN -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Posisimu dalam kejadian ini"
+                        android:textColor="#14532D"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:hint="Siapa pelakunya / ciri-cirinya? (opsional)">
+                    <RadioGroup
+                        android:id="@+id/rgPeran"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:orientation="vertical">
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etTerlapor"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textCapSentences" />
-        </com.google.android.material.textfield.TextInputLayout>
+                        <RadioButton
+                            android:id="@+id/rbKorban"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="36dp"
+                            android:paddingVertical="2dp"
+                            android:buttonTint="#1F7A45"
+                            android:checked="true"
+                            android:text="Saya yang mengalami (Korban)"
+                            android:textColor="#14532D"
+                            android:textSize="13sp" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="Seberapa mendesak kondisi ini?"
-            android:textColor="@color/kawan_text"
-            android:textStyle="bold" />
+                        <RadioButton
+                            android:id="@+id/rbSaksi"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="36dp"
+                            android:paddingVertical="2dp"
+                            android:buttonTint="#1F7A45"
+                            android:text="Saya melihatnya (Saksi)"
+                            android:textColor="#14532D"
+                            android:textSize="13sp" />
+                    </RadioGroup>
 
-        <Spinner
-            android:id="@+id/spUrgensi"
-            android:layout_width="match_parent"
-            android:layout_height="48dp" />
+                    <!-- KATEGORI PERUNDUNGAN -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="Jenis perundungan"
+                        android:textColor="#14532D"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/tvDarurat"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:background="@color/kawan_rose_soft"
-            android:padding="12dp"
-            android:text="Kalau kamu dalam bahaya sekarang, jangan tunggu aplikasi. Segera temui guru/orang dewasa terdekat atau hubungi SAPA 129 (Telepon 129 / WA 08111-129-129)."
-            android:textColor="@color/kawan_emergency"
-            android:textSize="13sp"
-            android:visibility="gone" />
+                    <Spinner
+                        android:id="@+id/spKategori"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="8dp"
+                        android:popupBackground="@drawable/bg_spinner_dropdown" />
 
-        <CheckBox
-            android:id="@+id/cbAnonim"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:checked="true"
-            android:text="Kirim sebagai anonim (namamu disembunyikan dari Guru BK)" />
+                    <!-- LOKASI -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:hint="Di mana kejadiannya? (contoh: Kantin, Kelas, Grup WA)"
+                        app:boxCornerRadiusBottomEnd="16dp"
+                        app:boxCornerRadiusBottomStart="16dp"
+                        app:boxCornerRadiusTopEnd="16dp"
+                        app:boxCornerRadiusTopStart="16dp"
+                        app:boxStrokeColor="#1F7A45"
+                        app:hintTextColor="#14532D">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnFoto"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="Lampirkan foto/screenshot bukti (maks 3, opsional)"
-            android:textColor="@color/kawan_dark_green"
-            app:cornerRadius="16dp"
-            app:strokeColor="@color/kawan_dark_green" />
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etLokasi"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textCapSentences"
+                            android:textColor="#14532D"
+                            android:textSize="14sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
 
-        <TextView
-            android:id="@+id/tvFotoInfo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Belum ada foto yang dipilih"
-            android:textColor="@color/kawan_text_soft"
-            android:textSize="12sp" />
+                    <!-- TANGGAL -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Kapan kejadiannya?"
+                        app:boxCornerRadiusBottomEnd="16dp"
+                        app:boxCornerRadiusBottomStart="16dp"
+                        app:boxCornerRadiusTopEnd="16dp"
+                        app:boxCornerRadiusTopStart="16dp"
+                        app:boxStrokeColor="#1F7A45"
+                        app:hintTextColor="#14532D">
 
-        <ProgressBar
-            android:id="@+id/progress"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="10dp"
-            android:visibility="gone" />
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etTanggal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:focusable="false"
+                            android:inputType="none"
+                            android:textColor="#14532D"
+                            android:textSize="14sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnKirim"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="32dp"
-            android:text="Kirim Laporan"
-            app:backgroundTint="@color/kawan_rose"
-            app:cornerRadius="16dp" />
-    </LinearLayout>
-</androidx.core.widget.NestedScrollView>
+                    <!-- DESKRIPSI -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Ceritakan yang terjadi sebisamu."
+                        app:boxCornerRadiusBottomEnd="16dp"
+                        app:boxCornerRadiusBottomStart="16dp"
+                        app:boxCornerRadiusTopEnd="16dp"
+                        app:boxCornerRadiusTopStart="16dp"
+                        app:boxStrokeColor="#1F7A45"
+                        app:hintTextColor="#14532D">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etDeskripsi"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="top"
+                            android:inputType="textMultiLine|textCapSentences"
+                            android:minLines="4"
+                            android:textColor="#14532D"
+                            android:textSize="14sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- TERLAPOR -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Siapa pelakunya / ciri-cirinya? (opsional)"
+                        app:boxCornerRadiusBottomEnd="16dp"
+                        app:boxCornerRadiusBottomStart="16dp"
+                        app:boxCornerRadiusTopEnd="16dp"
+                        app:boxCornerRadiusTopStart="16dp"
+                        app:boxStrokeColor="#1F7A45"
+                        app:hintTextColor="#14532D">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etTerlapor"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textCapSentences"
+                            android:textColor="#14532D"
+                            android:textSize="14sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- URGENSI -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="Seberapa cepat kamu butuh bantuan?"
+                        android:textColor="#14532D"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <Spinner
+                        android:id="@+id/spUrgensi"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="8dp"
+                        android:popupBackground="@drawable/bg_spinner_dropdown" />
+
+                    <!-- ALERT DARURAT SAPA 129 -->
+                    <TextView
+                        android:id="@+id/tvDarurat"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_badge_new"
+                        android:lineSpacingExtra="2dp"
+                        android:padding="12dp"
+                        android:text="⚠️ Kalau kamu merasa terancam saat ini, hubungi orang dewasa yang kamu percaya atau SAPA 129 dulu ya. Laporan di aplikasi ini mungkin tidak dibaca saat itu juga."
+                        android:textColor="#B93632"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <!-- CHECKBOX ANONIM -->
+                    <com.google.android.material.checkbox.MaterialCheckBox
+                        android:id="@+id/cbAnonim"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:checked="true"
+                        android:text="Kirim sebagai anonim (namamu disembunyikan dari Guru BK)"
+                        android:textColor="#14532D"
+                        android:textSize="13sp"
+                        app:buttonIconTint="#FFFFFF"
+                        app:buttonTint="#1F7A45" />
+
+                    <!-- LAMPIRKAN FOTO -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnFoto"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:minHeight="48dp"
+                        android:paddingVertical="10dp"
+                        android:text="Kirim foto/screenshot bukti (maks 3, opsional)"
+                        android:textAllCaps="false"
+                        android:textColor="#14532D"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="#F4FBF7"
+                        app:cornerRadius="16dp"
+                        app:strokeColor="#1F7A45"
+                        app:strokeWidth="1dp" />
+
+                    <TextView
+                        android:id="@+id/tvFotoInfo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Belum ada foto yang dipilih"
+                        android:textColor="#4B6B58"
+                        android:textSize="12sp" />
+
+                    <ProgressBar
+                        android:id="@+id/progress"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="14dp"
+                        android:indeterminateTint="#1F7A45"
+                        android:visibility="gone" />
+
+                    <!-- TOMBOL KIRIM LAPORAN -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnKirim"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="18dp"
+                        android:text="Kirim Laporan"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/kawan_rose"
+                        app:cornerRadius="16dp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>
