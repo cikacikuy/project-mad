@@ -104,11 +104,12 @@
                             android:layout_height="wrap_content"
                             android:minHeight="36dp"
                             android:paddingVertical="2dp"
-                            android:buttonTint="#1F7A45"
+                            app:buttonTint="@color/selector_radio_kawan"
                             android:checked="true"
                             android:text="Saya yang mengalami (Korban)"
                             android:textColor="#14532D"
-                            android:textSize="13sp" />
+                            android:textSize="13sp"
+                            app:useMaterialThemeColors="false" />
 
                         <RadioButton
                             android:id="@+id/rbSaksi"
@@ -116,10 +117,11 @@
                             android:layout_height="wrap_content"
                             android:minHeight="36dp"
                             android:paddingVertical="2dp"
-                            android:buttonTint="#1F7A45"
+                            app:buttonTint="@color/selector_radio_kawan"
                             android:text="Saya melihatnya (Saksi)"
                             android:textColor="#14532D"
-                            android:textSize="13sp" />
+                            android:textSize="13sp"
+                            app:useMaterialThemeColors="false" />
                     </RadioGroup>
 
                     <!-- KATEGORI PERUNDUNGAN -->
@@ -328,7 +330,7 @@
                         android:textColor="#FFFFFF"
                         android:textSize="15sp"
                         android:textStyle="bold"
-                        app:backgroundTint="@color/kawan_rose"
+                        app:backgroundTint="#C5392F"
                         app:cornerRadius="16dp" />
 
                 </LinearLayout>

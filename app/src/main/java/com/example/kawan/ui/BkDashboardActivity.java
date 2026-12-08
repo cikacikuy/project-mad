@@ -1,25 +1,26 @@
 package com.example.kawan.ui;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.format.DateFormat;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import android.widget.Toast;
-import android.Manifest;
-import android.content.pm.PackageManager;
-import android.os.Build;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.ProgressBar;
 import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -27,11 +28,13 @@ import com.example.kawan.R;
 import com.example.kawan.data.AuthRepository;
 import com.example.kawan.data.BkRepository;
 import com.example.kawan.data.Callback;
+import com.example.kawan.data.FcmTokenManager;
 import com.example.kawan.model.Konstanta;
 import com.example.kawan.model.Report;
-import com.example.kawan.data.FcmTokenManager;
-
 import com.google.android.material.button.MaterialButton;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -68,6 +71,8 @@ public class BkDashboardActivity extends AppCompatActivity {
         });
 
         tvSummary = findViewById(R.id.tvSummary);
+        TextView tvGreeting = findViewById(R.id.tvGreeting);
+        loadNamaGuru(tvGreeting);
         tvEmpty = findViewById(R.id.tvEmpty);
         progress = findViewById(R.id.progress);
         RecyclerView rv = findViewById(R.id.rvLaporan);
@@ -127,16 +132,78 @@ public class BkDashboardActivity extends AppCompatActivity {
     }
 
     private void setupSpinner(Spinner spinner, String[] labels, boolean isStatus) {
+        spinner.setPopupBackgroundResource(R.drawable.bg_popup_dropdown);
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(
                 this,
                 android.R.layout.simple_spinner_item,
                 labels
-        );
+        ) {
+            @NonNull
+            @Override
+            public View getView(int position, View convertView, @NonNull ViewGroup parent) {
+                View v = super.getView(position, convertView, parent);
+                if (v instanceof TextView) {
+                    TextView tv = (TextView) v;
+                    tv.setTextColor(Color.parseColor("#14532D"));
+                    tv.setTextSize(14);
+                    tv.setTypeface(tv.getTypeface(), Typeface.NORMAL);                }
+                return v;
+            }
 
-        adapter.setDropDownViewResource(
-                android.R.layout.simple_spinner_dropdown_item
-        );
+            @Override
+            public View getDropDownView(int position, View convertView, @NonNull ViewGroup parent) {
+                View v = getLayoutInflater().inflate(R.layout.item_spinner_dropdown, parent, false);
+                View dot = v.findViewById(R.id.viewDot);
+                TextView tv = v.findViewById(R.id.tvItemText);
+
+                String item = labels[position];
+                tv.setText(item);
+
+                String key = item == null ? "" : item.toLowerCase();
+                String hex;
+                if (key.equals("semua")) {
+                    hex = "#1F7A45"; // Hijau utama
+                } else if (isStatus) {
+                    if (key.contains("diterima")) {
+                        hex = "#0284C7"; // Biru
+                    } else if (key.contains("diproses")) {
+                        hex = "#D97706"; // Amber
+                    } else if (key.contains("ditindaklanjuti")) {
+                        hex = "#7C3AED"; // Ungu
+                    } else {
+                        hex = "#16A34A"; // Hijau (Selesai)
+                    }
+                } else {
+                    if (key.contains("fisik")) {
+                        hex = "#E11D48"; // Coral
+                    } else if (key.contains("verbal")) {
+                        hex = "#EA580C"; // Oranye
+                    } else if (key.contains("sosial")) {
+                        hex = "#0D9488"; // Toska
+                    } else if (key.contains("cyber") || key.contains("siber")) {
+                        hex = "#4F46E5"; // Indigo
+                    } else {
+                        hex = "#DB2777"; // Pink
+                    }
+                }
+
+                GradientDrawable circle = new GradientDrawable();
+                circle.setShape(GradientDrawable.OVAL);
+                circle.setColor(Color.parseColor(hex));
+                dot.setBackground(circle);
+
+                if (spinner.getSelectedItemPosition() == position) {
+                    v.setBackgroundColor(Color.parseColor("#ECFDF5"));
+                    tv.setTypeface(tv.getTypeface(), Typeface.BOLD);
+                } else {
+                    v.setBackgroundColor(Color.TRANSPARENT);
+                    tv.setTypeface(tv.getTypeface(), Typeface.NORMAL);
+                }
+
+                return v;
+            }
+        };
 
         spinner.setAdapter(adapter);
 
@@ -164,6 +231,31 @@ public class BkDashboardActivity extends AppCompatActivity {
                 // Tidak melakukan apa-apa
             }
         });
+    }
+
+    private void loadNamaGuru(TextView tvGreeting) {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) return;
+
+        if (user.getDisplayName() != null && !user.getDisplayName().trim().isEmpty()) {
+            tvGreeting.setText("Halo, " + user.getDisplayName().trim() + "!");
+        }
+
+        FirebaseFirestore.getInstance()
+                .collection("users")
+                .document(user.getUid())
+                .get()
+                .addOnSuccessListener(doc -> {
+                    if (doc.exists()) {
+                        String nama = doc.getString("name");
+                        if (nama == null || nama.trim().isEmpty()) {
+                            nama = doc.getString("nama");
+                        }
+                        if (nama != null && !nama.trim().isEmpty()) {
+                            tvGreeting.setText("Halo, " + nama.trim() + "!");
+                        }
+                    }
+                });
     }
 
     private void loadReports() {
@@ -235,7 +327,7 @@ public class BkDashboardActivity extends AppCompatActivity {
         @Override
         public void onBindViewHolder(@NonNull VH h, int position) {
             Report r = data.get(position);
-            boolean urgent = Konstanta.Urgency.MENDESAK.equals(r.urgency);
+            float density = h.itemView.getContext().getResources().getDisplayMetrics().density;
             String tanggal = DateFormat.format("dd MMM yyyy", r.createdAt).toString();
 
             h.title.setText(r.id + " • " + r.location);
@@ -245,27 +337,57 @@ public class BkDashboardActivity extends AppCompatActivity {
             String peran = Konstanta.ReporterRole.SAKSI.equals(r.reporterRole) ? "Saksi" : "Korban";
             h.reporter.setText("Pelapor (" + peran + "): " + (anonim ? "Anonim" : r.reporterName));
 
-            h.status.setText(r.status);
-            h.urgent.setVisibility(urgent ? View.VISIBLE : View.GONE);
+            String urgensi = (r.urgency != null && !r.urgency.trim().isEmpty())
+                    ? r.urgency.trim()
+                    : "Normal";
+            h.urgent.setVisibility(View.VISIBLE);
+            h.urgent.setText(urgensi.toUpperCase());
 
-            int accentRes = urgent ? R.color.urgensi_mendesak : R.color.kawan_sage_soft;
-            h.accent.setBackgroundColor(ContextCompat.getColor(h.itemView.getContext(), accentRes));
+            GradientDrawable urgentBg = new GradientDrawable();
+            urgentBg.setCornerRadius(10 * density);
 
-            int badgeColorRes;
-            if (Konstanta.Status.DIPROSES.equals(r.status)) {
-                badgeColorRes = R.color.status_diproses;
-            } else if (Konstanta.Status.DITINDAKLANJUTI.equals(r.status)) {
-                badgeColorRes = R.color.status_tindaklanjut;
-            } else if (Konstanta.Status.SELESAI.equals(r.status)) {
-                badgeColorRes = R.color.status_selesai;
+            if (Konstanta.Urgency.MENDESAK.equalsIgnoreCase(urgensi) || "Tinggi".equalsIgnoreCase(urgensi)) {
+                h.accent.setBackgroundColor(Color.parseColor("#DC2626"));
+                urgentBg.setColor(Color.parseColor("#FEE2E2"));
+                urgentBg.setStroke((int) (1 * density), Color.parseColor("#FCA5A5"));
+                h.urgent.setTextColor(Color.parseColor("#B91C1C"));
+            } else if ("Sedang".equalsIgnoreCase(urgensi)) {
+                h.accent.setBackgroundColor(Color.parseColor("#F59E0B"));
+                urgentBg.setColor(Color.parseColor("#FEF3C7"));
+                urgentBg.setStroke((int) (1 * density), Color.parseColor("#FCD34D"));
+                h.urgent.setTextColor(Color.parseColor("#B45309"));
             } else {
-                badgeColorRes = R.color.status_diterima;
+                h.accent.setBackgroundColor(Color.parseColor("#0284C7"));
+                urgentBg.setColor(Color.parseColor("#E0F2FE"));
+                urgentBg.setStroke((int) (1 * density), Color.parseColor("#93C5FD"));
+                h.urgent.setTextColor(Color.parseColor("#0369A1"));
             }
+            h.urgent.setBackground(urgentBg);
 
-            GradientDrawable bg = new GradientDrawable();
-            bg.setCornerRadius(24f);
-            bg.setColor(ContextCompat.getColor(h.itemView.getContext(), badgeColorRes));
-            h.status.setBackground(bg);
+            String statusText = (r.status != null) ? r.status : Konstanta.Status.DITERIMA;
+            h.status.setText(statusText);
+
+            GradientDrawable statusBg = new GradientDrawable();
+            statusBg.setCornerRadius(12 * density);
+
+            if (Konstanta.Status.DIPROSES.equals(statusText)) {
+                statusBg.setColor(Color.parseColor("#FEF3C7"));
+                statusBg.setStroke((int) (1 * density), Color.parseColor("#FCD34D"));
+                h.status.setTextColor(Color.parseColor("#B45309"));
+            } else if (Konstanta.Status.DITINDAKLANJUTI.equals(statusText)) {
+                statusBg.setColor(Color.parseColor("#EDE9FE"));
+                statusBg.setStroke((int) (1 * density), Color.parseColor("#C4B5FD"));
+                h.status.setTextColor(Color.parseColor("#6D28D9"));
+            } else if (Konstanta.Status.SELESAI.equals(statusText)) {
+                statusBg.setColor(Color.parseColor("#DCFCE7"));
+                statusBg.setStroke((int) (1 * density), Color.parseColor("#86EFAC"));
+                h.status.setTextColor(Color.parseColor("#15803D"));
+            } else {
+                statusBg.setColor(Color.parseColor("#E0F2FE"));
+                statusBg.setStroke((int) (1 * density), Color.parseColor("#7DD3FC"));
+                h.status.setTextColor(Color.parseColor("#0369A1"));
+            }
+            h.status.setBackground(statusBg);
 
             h.itemView.setOnClickListener(v -> listener.onReportClick(r));
         }

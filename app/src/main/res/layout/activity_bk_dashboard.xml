@@ -1,191 +1,305 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/kawan_background"
-    android:fillViewport="true"
-    android:fitsSystemWindows="true">
+    android:background="@drawable/bg_home_gradient"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <!-- GARIS PELANGI DI PALING ATAS -->
+    <View
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="5dp"
+        android:background="@drawable/bg_rainbow_bar" />
 
-        <!-- Header -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="16dp">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/kawan_dark_green"
             android:orientation="vertical"
-            android:paddingStart="20dp"
-            android:paddingTop="24dp"
-            android:paddingEnd="20dp"
-            android:paddingBottom="20dp">
+            android:padding="20dp">
 
+            <!-- BARIS ATAS: SAPAAN BESAR ALA SISWA HOME + IKON NOTIFIKASI BULAT -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:id="@+id/tvGreeting"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Dasbor BK"
-                        android:textColor="@color/kawan_text_on_dark"
-                        android:textSize="26sp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Halo, Guru BK!"
+                        android:textColor="#14532D"
+                        android:textSize="28sp"
                         android:textStyle="bold" />
 
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Ruang aman untuk mendampingi siswa."
+                        android:textColor="#4B6B58"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <!-- TOMBOL IKON NOTIFIKASI BULAT -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnNotifikasi"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:clickable="true"
+                    android:contentDescription="Notifikasi"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#FFFFFF"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#BFE3CC"
+                    app:strokeWidth="1.5dp">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Ikon Notifikasi"
+                        android:src="@drawable/ic_nav_notification"
+                        app:tint="#14532D" />
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- KARTU RINGKASAN & AKSI CEPAT (PEACH-AMBER HANGAT) -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#FFF6E8"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#F8B866"
+                app:strokeWidth="1.5dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <!-- MUATAN JUMLAH LAPORAN -->
                     <TextView
                         android:id="@+id/tvSummary"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
                         android:text="Memuat laporan..."
-                        android:textColor="@color/kawan_text_on_dark_soft"
-                        android:textSize="14sp" />
-                </LinearLayout>
+                        android:textColor="#9A3412"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
 
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnNotifikasi"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="wrap_content"
+                    <!-- KALIMAT PENJELAS -->
+                    <TextView
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Notifikasi"
-                        android:textColor="@color/kawan_white"
-                        android:textSize="11sp"
-                        android:minWidth="0dp"
-                        android:paddingStart="8dp"
-                        android:paddingEnd="8dp"
-                        app:cornerRadius="16dp"
-                        app:strokeColor="@color/kawan_sage_soft" />
+                        android:layout_marginTop="4dp"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Pantau laporan masuk, perbarui status penanganan, dan kelola jadwal konseling siswa."
+                        android:textColor="#B45309"
+                        android:textSize="13sp" />
 
+                    <!-- TOMBOL PERMINTAAN KONSELING (DI DALAM CARD) -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnKonseling"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="16dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="Permintaan Konseling"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="#1F7A45"
+                        app:cornerRadius="14dp" />
+
+                    <!-- TOMBOL STATISTIK (DI DALAM CARD) -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnStats"
                         style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="10dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="Lihat Statistik Laporan"
+                        android:textAllCaps="false"
+                        android:textColor="#6D28D9"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="#F5F3FF"
+                        app:cornerRadius="14dp"
+                        app:strokeColor="#C4B5FD"
+                        app:strokeWidth="1.5dp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- KARTU FILTER STATUS & KATEGORI -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#BFE3CC"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <!-- FILTER STATUS -->
+                    <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Statistik"
-                        android:textColor="@color/kawan_white"
-                        android:textSize="11sp"
-                        android:minWidth="0dp"
-                        android:paddingStart="8dp"
-                        android:paddingEnd="8dp"
-                        app:cornerRadius="16dp"
-                        app:strokeColor="@color/kawan_sage_soft" />
+                        android:text="Status"
+                        android:textColor="#14532D"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_spinner_dropdown">
+
+                        <Spinner
+                            android:id="@+id/spinnerStatus"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@android:color/transparent"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="36dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end|center_vertical"
+                            android:layout_marginEnd="14dp"
+                            android:importantForAccessibility="no"
+                            android:text="▼"
+                            android:textColor="#1F7A45"
+                            android:textSize="12sp" />
+                    </FrameLayout>
+
+                    <!-- FILTER KATEGORI -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="Kategori"
+                        android:textColor="#14532D"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_spinner_dropdown">
+
+                        <Spinner
+                            android:id="@+id/spinnerKategori"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@android:color/transparent"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="36dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end|center_vertical"
+                            android:layout_marginEnd="14dp"
+                            android:importantForAccessibility="no"
+                            android:text="▼"
+                            android:textColor="#1F7A45"
+                            android:textSize="12sp" />
+                    </FrameLayout>
                 </LinearLayout>
-            </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- LOADING -->
+            <ProgressBar
+                android:id="@+id/progress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="24dp"
+                android:indeterminateTint="#1F7A45"
+                android:visibility="gone" />
+
+            <!-- EMPTY STATE -->
+            <TextView
+                android:id="@+id/tvEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_spinner_dropdown"
+                android:gravity="center"
+                android:padding="20dp"
+                android:text="Tidak ada laporan yang cocok"
+                android:textColor="#4B6B58"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <!-- DAFTAR LAPORAN -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvLaporan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false" />
+
+            <!-- TOMBOL KELUAR -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKeluar"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="20dp"
+                android:text="Keluar"
+                android:textAllCaps="false"
+                android:textColor="#C5392F"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:backgroundTint="#FEF2F2"
+                app:cornerRadius="18dp"
+                app:strokeColor="#FCA5A5"
+                app:strokeWidth="1.5dp" />
+
         </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
-        <!-- Tombol Permintaan Konseling -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnKonseling"
-            style="@style/Widget.Material3.Button"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="20dp"
-            android:text="Permintaan Konseling"
-            android:textColor="@color/kawan_white"
-            app:backgroundTint="@color/kawan_dark_green"
-            app:cornerRadius="16dp" />
-
-        <!-- Status filter -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="16dp"
-            android:text="Filter Status"
-            android:textColor="@color/kawan_text_soft"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <Spinner
-            android:id="@+id/spinnerStatus"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="4dp"
-            android:layout_marginEnd="20dp"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp" />
-
-        <!-- Category filter -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="12dp"
-            android:text="Filter Kategori"
-            android:textColor="@color/kawan_text_soft"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <Spinner
-            android:id="@+id/spinnerKategori"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="4dp"
-            android:layout_marginEnd="20dp"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp" />
-
-        <ProgressBar
-            android:id="@+id/progress"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="24dp"
-            android:visibility="gone" />
-
-        <TextView
-            android:id="@+id/tvEmpty"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="24dp"
-            android:text="Tidak ada laporan yang cocok"
-            android:textColor="@color/kawan_text_soft"
-            android:textSize="15sp"
-            android:visibility="gone" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvLaporan"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:nestedScrollingEnabled="false"
-            android:padding="16dp" />
-
-        <!-- Logout -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnKeluar"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:layout_marginBottom="24dp"
-            android:text="Keluar"
-            android:textColor="@color/kawan_rose"
-            app:cornerRadius="16dp"
-            app:strokeColor="@color/kawan_rose" />
-
-    </LinearLayout>
-</androidx.core.widget.NestedScrollView>
+</LinearLayout>

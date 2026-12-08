@@ -78,7 +78,7 @@ public class MyCounselingActivity extends AppCompatActivity {
                 int total = requests == null ? 0 : requests.size();
 
                 tvSummary.setText(
-                        "Total permintaan konseling: " + total
+                        "Total permintaan sesi: " + total
                 );
 
                 tvEmpty.setVisibility(

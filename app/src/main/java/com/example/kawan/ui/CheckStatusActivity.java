@@ -111,7 +111,7 @@ public class CheckStatusActivity extends AppCompatActivity {
                 history.append("Riwayat Perubahan Status\n\n");
 
                 if (updates == null || updates.isEmpty()) {
-                    history.append("Belum ada perubahan status dari Guru BK.");
+                    history.append("Guru BK belum kasih perubahan status.");
                 } else {
                     SimpleDateFormat dateFormat =
                             new SimpleDateFormat("dd-MM-yyyy HH:mm", Locale.getDefault());

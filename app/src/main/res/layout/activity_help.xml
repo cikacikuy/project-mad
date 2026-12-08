@@ -1,207 +1,280 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/kawan_background"
-    android:fitsSystemWindows="true">
+    android:background="@drawable/bg_home_gradient"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <!-- GARIS PELANGI DI PALING ATAS -->
+    <View
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:layout_height="5dp"
+        android:background="@drawable/bg_rainbow_bar" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnBack"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingStart="0dp"
-            android:text="← Kembali"
-            android:textColor="@color/kawan_dark_green" />
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="16dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Pusat Bantuan"
-            android:textColor="@color/kawan_text"
-            android:textSize="26sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="16dp"
-            android:text="Kamu nggak sendirian. Kalau butuh ngobrol langsung atau dalam kondisi mendesak, hubungi kontak resmi di bawah ini."
-            android:textColor="@color/kawan_text_soft"
-            android:textSize="14sp" />
-
-        <!-- KARTU 1: GURU BK SEKOLAH -->
-        <com.google.android.material.card.MaterialCardView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            app:cardBackgroundColor="@color/kawan_surface"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="2dp"
-            app:strokeWidth="0dp">
+            android:orientation="vertical"
+            android:padding="20dp">
 
-            <LinearLayout
+            <!-- TOMBOL KEMBALI -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBack"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="14dp"
+                android:text="← Kembali"
+                android:textAllCaps="false"
+                android:textColor="#14532D"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:backgroundTint="#FFFFFF"
+                app:cornerRadius="20dp"
+                app:strokeColor="#BFE3CC"
+                app:strokeWidth="1dp" />
+
+            <!-- HEADER JUDUL -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Pusat Bantuan"
+                android:textColor="#14532D"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="18dp"
+                android:lineSpacingExtra="2dp"
+                android:text="Kalau lagi merasa berat atau nggak aman, jangan ditahan sendiri. Hubungi kontak di bawah ini ya."
+                android:textColor="#4B6B58"
+                android:textSize="13sp" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Guru Bimbingan Konseling (BK)"
-                    android:textColor="@color/kawan_dark_green"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Lokasi dan jam layanan Guru BK akan diinformasikan oleh pihak sekolah."
-                    android:textColor="@color/kawan_text_soft"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@color/kawan_background"
-                    android:padding="12dp"
-                    android:text="Contoh pesan ke Guru BK:\n&quot;Halo Bapak/Ibu Guru BK, saya ingin berkonsultasi mengenai kejadian perundungan yang saya alami/saksikan. Kapan kiranya saya bisa menemui Bapak/Ibu secara aman?&quot;"
-                    android:textColor="@color/kawan_text"
-                    android:textSize="12sp" />
+            <!-- KARTU 1: GURU BK SEKOLAH -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#BFE3CC"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:orientation="horizontal">
+                    android:orientation="vertical"
+                    android:padding="20dp">
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnWaBk"
-                        android:layout_width="0dp"
+                    <TextView
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="6dp"
-                        android:layout_weight="1"
-                        android:text="Kontak BK belum tersedia"
-                        app:backgroundTint="@color/kawan_dark_green"
-                        app:cornerRadius="16dp" />
+                        android:text="Guru Bimbingan Konseling (BK)"
+                        android:textColor="#14532D"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Info ruang BK dan jam layanannya belum tersedia di sini. Kamu bisa tanya ke pihak sekolah."
+                        android:textColor="#4B6B58"
+                        android:textSize="13sp" />
+
+                    <!-- KOTAK CONTOH PESAN -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_spinner_dropdown"
+                        android:lineSpacingExtra="3dp"
+                        android:padding="14dp"
+                        android:text="Contoh pesan ke Guru BK:\n&quot;Halo Bapak/Ibu Guru BK, saya ingin berkonsultasi mengenai kejadian perundungan yang saya alami/saksikan. Kapan kiranya saya bisa menemui Bapak/Ibu secara aman?&quot;"
+                        android:textColor="#14532D"
+                        android:textSize="12sp" />
+
+                    <!-- TOMBOL KONTAK BK -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnWaBk"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:minHeight="48dp"
+                            android:paddingVertical="8dp"
+                            android:text="Kontak BK belum tersedia"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#1F7A45"
+                            app:cornerRadius="16dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnCallBk"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:minHeight="48dp"
+                            android:paddingVertical="8dp"
+                            android:text="Telepon BK belum tersedia"
+                            android:textAllCaps="false"
+                            android:textColor="#14532D"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#F4FBF7"
+                            app:cornerRadius="16dp"
+                            app:strokeColor="#1F7A45"
+                            app:strokeWidth="1dp" />
+                    </LinearLayout>
+
+                    <!-- CATATAN PRIVASI -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Catatan: Komunikasi melalui WhatsApp tidak bersifat anonim. Nomor telepon dan profil WhatsApp kamu bisa dilihat Guru BK. Kalau kamu pengen lapor secara anonim, gunakan fitur Laporkan di aplikasi KAWAN."
+                        android:textColor="#4B6B58"
+                        android:textSize="12sp" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnCallBk"
+                        android:id="@+id/btnCopyTemplate"
                         style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
-                        android:layout_weight="1"
-                        android:text="Telepon BK belum tersedia"
-                        android:textColor="@color/kawan_dark_green"
-                        app:cornerRadius="16dp"
-                        app:strokeColor="@color/kawan_dark_green" />
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_gravity="end"
+                        android:layout_marginTop="8dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:paddingHorizontal="14dp"
+                        android:text="Salin Contoh Pesan"
+                        android:textAllCaps="false"
+                        android:textColor="#14532D"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="#F4FBF7"
+                        app:cornerRadius="14dp"
+                        app:strokeColor="#BFE3CC"
+                        app:strokeWidth="1dp" />
                 </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Catatan Privasi: Komunikasi melalui WhatsApp tidak bersifat anonim. Nomor telepon dan profil WhatsApp kamu dapat terlihat oleh Guru BK. Jika ingin melaporkan secara anonim, gunakan fitur Laporkan di aplikasi KAWAN."
-                    android:textColor="@color/kawan_text_soft"
-                    android:textSize="12sp" />
-
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnCopyTemplate"
-                    style="@style/Widget.Material3.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="end"
-                    android:text="Salin Contoh Pesan"
-                    android:textColor="@color/kawan_sage" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- KARTU 2: SAPA 129 KEMENPPPA -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            app:cardBackgroundColor="@color/kawan_surface"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="2dp"
-            app:strokeColor="@color/kawan_rose_soft"
-            app:strokeWidth="1dp">
-
-            <LinearLayout
+            <!-- KARTU 2: SAPA 129 KEMENPPPA -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Layanan Darurat SAPA 129 (KemenPPPA)"
-                    android:textColor="@color/kawan_emergency"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Layanan pendampingan resmi dari pemerintah (gratis, 24 jam) kalau kamu butuh perlindungan cepat atau bantuan di luar sekolah."
-                    android:textColor="@color/kawan_text"
-                    android:textSize="13sp" />
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#FCA5A5"
+                app:strokeWidth="1.5dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:orientation="horizontal">
+                    android:orientation="vertical"
+                    android:padding="20dp">
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnCallSapa"
-                        android:layout_width="0dp"
+                    <TextView
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="6dp"
-                        android:layout_weight="1"
-                        android:text="Telepon 129"
-                        app:backgroundTint="@color/kawan_emergency"
-                        app:cornerRadius="16dp" />
+                        android:text="Layanan Darurat SAPA 129 (KemenPPPA)"
+                        android:textColor="#B93632"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnWaSapa"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="0dp"
+                    <TextView
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
-                        android:layout_weight="1"
-                        android:text="WA SAPA 129"
-                        android:textColor="@color/kawan_rose"
-                        app:cornerRadius="16dp"
-                        app:strokeColor="@color/kawan_rose" />
+                        android:layout_marginTop="4dp"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Layanan pendampingan resmi dari pemerintah (gratis, 24 jam) kalau kamu butuh perlindungan cepat atau bantuan di luar sekolah."
+                        android:textColor="#14532D"
+                        android:textSize="13sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnCallSapa"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:text="Telepon 129"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#C5392F"
+                            app:cornerRadius="16dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnWaSapa"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:text="WA SAPA 129"
+                            android:textAllCaps="false"
+                            android:textColor="#C5392F"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            app:backgroundTint="#FEF2F2"
+                            app:cornerRadius="16dp"
+                            app:strokeColor="#C5392F"
+                            app:strokeWidth="1dp" />
+                    </LinearLayout>
                 </LinearLayout>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+            </com.google.android.material.card.MaterialCardView>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="32dp"
-            android:text="Catatan: Aplikasi ini belum memiliki notifikasi otomatis. Setelah melapor, cek menu Cek Status secara berkala untuk melihat balasan dari Guru BK ya."
-            android:textColor="@color/kawan_text_soft"
-            android:textSize="12sp" />
+            <!-- CATATAN KAKI -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:background="@drawable/bg_spinner_dropdown"
+                android:lineSpacingExtra="2dp"
+                android:padding="14dp"
+                android:text="Kamu masih perlu cek sendiri balasan di menu Cek Status, karena notifikasi otomatis di aplikasi ini belum tersedia."
+                android:textColor="#4B6B58"
+                android:textSize="12sp" />
 
-    </LinearLayout>
-</androidx.core.widget.NestedScrollView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Warna saat dipilih -->
+    <item android:color="#C5392F" android:state_checked="true" />
+    <!-- Warna saat belum dipilih -->
+    <item android:color="#64748B" />
+</selector>

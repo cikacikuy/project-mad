@@ -1,59 +1,98 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/kawan_background"
+    android:background="@drawable/bg_home_gradient"
     android:fitsSystemWindows="true"
-    android:orientation="vertical"
-    android:padding="20dp">
+    android:orientation="vertical">
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnBack"
-        style="@style/Widget.Material3.Button.TextButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:paddingStart="0dp"
-        android:text="← Kembali"
-        android:textColor="@color/kawan_dark_green" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Laporan Saya"
-        android:textColor="@color/kawan_text"
-        android:textSize="26sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:layout_marginBottom="16dp"
-        android:text="Ketuk salah satu laporanmu untuk cek status dan pesan dari Guru BK."
-        android:textColor="@color/kawan_text_soft"
-        android:textSize="14sp" />
-
-    <ProgressBar
-        android:id="@+id/progress"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:visibility="gone" />
-
-    <TextView
-        android:id="@+id/tvEmpty"
+    <!-- GARIS PELANGI DI PALING ATAS -->
+    <View
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:gravity="center"
-        android:text="Belum ada laporan, semoga harimu selalu aman ya."
-        android:textColor="@color/kawan_text_soft"
-        android:textSize="15sp"
-        android:visibility="gone" />
+        android:layout_height="5dp"
+        android:background="@drawable/bg_rainbow_bar" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvLaporan"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp">
+
+        <!-- TOMBOL KEMBALI -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="14dp"
+            android:text="← Kembali"
+            android:textAllCaps="false"
+            android:textColor="#14532D"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:backgroundTint="#FFFFFF"
+            app:cornerRadius="20dp"
+            app:strokeColor="#BFE3CC"
+            app:strokeWidth="1dp" />
+
+        <!-- HEADER JUDUL -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Laporanmu"
+            android:textColor="#14532D"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:lineSpacingExtra="2dp"
+            android:text="Ketuk laporanmu untuk lihat kabar terbaru dari Guru BK."
+            android:textColor="#4B6B58"
+            android:textSize="13sp" />
+
+        <!-- LOADING INDICATOR -->
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="24dp"
+            android:indeterminateTint="#1F7A45"
+            android:visibility="gone" />
+
+        <!-- EMPTY STATE -->
+        <TextView
+            android:id="@+id/tvEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_spinner_dropdown"
+            android:gravity="center"
+            android:lineSpacingExtra="3dp"
+            android:padding="24dp"
+            android:text="Kamu belum buat laporan, nih. Semoga harimu selalu aman ya."
+            android:textColor="#4B6B58"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <!-- DAFTAR LAPORAN -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvLaporan"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingBottom="24dp" />
+
+    </LinearLayout>
 
 </LinearLayout>

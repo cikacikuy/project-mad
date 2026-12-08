@@ -1,4 +1,3 @@
-
 package com.example.kawan.ui;
 
 import android.os.Bundle;
@@ -8,6 +7,7 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.text.Html;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -77,11 +77,11 @@ public class EducationActivity extends AppCompatActivity {
     private final int[] correctAnswers = {1, 2, 3, 1, 2};
 
     private final String[] explanations = {
-            "Benar! Mengejek dan menghina termasuk bullying verbal karena menggunakan kata-kata untuk menyakiti orang lain.",
-            "Benar! Korban berhak mendapatkan perlindungan. Mencari tempat aman dan meminta bantuan adalah langkah yang tepat.",
-            "Benar! Saksi dapat membantu dengan memberikan dukungan dan mencari bantuan dari orang dewasa yang dipercaya.",
-            "Benar! Laporan keliru dapat terjadi tanpa niat berbohong, sedangkan laporan palsu yang disengaja dibuat dengan sadar untuk memberikan informasi tidak benar.",
-            "Benar! Sampaikan apa yang benar-benar diketahui. Jika belum yakin, jelaskan bahwa informasinya belum pasti."
+            "Mengejek dan menghina termasuk bullying verbal karena menggunakan kata-kata untuk menyakiti orang lain.",
+            "Korban berhak mendapatkan perlindungan. Mencari tempat aman dan meminta bantuan adalah langkah yang tepat.",
+            "Saksi dapat membantu dengan memberikan dukungan dan mencari bantuan dari orang dewasa yang dipercaya.",
+            "Laporan keliru dapat terjadi tanpa niat berbohong, sedangkan laporan palsu yang disengaja dibuat dengan sadar untuk memberikan informasi tidak benar.",
+            "Sampaikan apa yang benar-benar diketahui. Jika belum yakin, jelaskan bahwa informasinya belum pasti."
     };
 
     @Override
@@ -239,25 +239,25 @@ public class EducationActivity extends AppCompatActivity {
         boolean isCorrect =
                 selectedIndex == correctAnswers[currentQuestion];
 
+        String feedbackHtml;
         if (isCorrect) {
 
             score++;
 
-            tvQuizFeedback.setText(
-                    "Benar! ✓\n" + explanations[currentQuestion]
-            );
+            feedbackHtml = "<font color='#1F7A45'><b>Benar!</b></font><br><br>"
+                    + "<font color='#334155'>" + explanations[currentQuestion] + "</font>";
 
         } else {
 
             int correctIndex = correctAnswers[currentQuestion];
+            String jawabanBenar = questions[currentQuestion][correctIndex + 1];
 
-            tvQuizFeedback.setText(
-                    "Belum tepat.\nJawaban yang benar: "
-                            + questions[currentQuestion][correctIndex + 1]
-                            + "\n\n"
-                            + explanations[currentQuestion]
-            );
+            feedbackHtml = "<font color='#C5392F'><b>Belum tepat.</b></font><br>"
+                    + "<font color='#14532D'><b>Jawaban yang benar: " + jawabanBenar + "</b></font><br><br>"
+                    + "<font color='#334155'><b>Penjelasan:</b> " + explanations[currentQuestion] + "</font>";
         }
+
+        tvQuizFeedback.setText(Html.fromHtml(feedbackHtml, Html.FROM_HTML_MODE_LEGACY));
 
         // Kunci pilihan setelah jawaban diperiksa
         for (RadioButton option : quizOptions) {

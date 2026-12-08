@@ -5,20 +5,23 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    app:cardBackgroundColor="@color/kawan_surface"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="2dp"
-    app:strokeWidth="0dp">
+    app:cardBackgroundColor="#FFFFFF"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="0dp"
+    app:strokeColor="#BFE3CC"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
+        <!-- GARIS AKSEN URGENSI DI SISI KIRI -->
         <View
             android:id="@+id/viewAccent"
             android:layout_width="6dp"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"
+            android:background="#1F7A45" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -27,52 +30,62 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <!-- BADGE MENDESAK -->
             <TextView
                 android:id="@+id/tvUrgent"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
+                android:background="@drawable/bg_badge_new"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="3dp"
                 android:text="MENDESAK"
-                android:textColor="@color/urgensi_mendesak"
-                android:textSize="11sp"
+                android:textColor="#B93632"
+                android:textSize="10sp"
                 android:textStyle="bold" />
 
+            <!-- JUDUL / DESKRIPSI SINGKAT LAPORAN -->
             <TextView
                 android:id="@+id/tvTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/kawan_text"
-                android:textSize="16sp"
+                android:ellipsize="end"
+                android:lineSpacingExtra="2dp"
+                android:maxLines="2"
+                android:textColor="#14532D"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
+            <!-- KATEGORI PERUNDUNGAN -->
             <TextView
                 android:id="@+id/tvCategory"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="@color/kawan_text_soft"
+                android:textColor="#4B6B58"
                 android:textSize="13sp" />
 
+            <!-- INFO PELAPOR (ANONIM / NAMA SISWA) -->
             <TextView
                 android:id="@+id/tvReporter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:textColor="@color/kawan_text_soft"
-                android:textSize="13sp" />
+                android:textColor="#4B6B58"
+                android:textSize="12sp" />
 
+            <!-- BADGE STATUS LAPORAN -->
             <TextView
                 android:id="@+id/tvStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:paddingStart="12dp"
-                android:paddingTop="4dp"
-                android:paddingEnd="12dp"
-                android:paddingBottom="4dp"
-                android:textColor="@color/kawan_white"
-                android:textSize="12sp"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="4dp"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
                 android:textStyle="bold" />
+
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

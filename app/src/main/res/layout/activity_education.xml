@@ -1,532 +1,650 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/kawan_background"
-    android:fillViewport="true">
+    android:background="@drawable/bg_home_gradient"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <!-- GARIS PELANGI DI PALING ATAS -->
+    <View
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:layout_height="5dp"
+        android:background="@drawable/bg_rainbow_bar" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnBack"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="← Kembali"
-            android:textColor="@color/kawan_dark_green"
-            app:backgroundTint="@color/kawan_sage_soft"
-            app:cornerRadius="12dp" />
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="16dp">
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Pojok Edukasi"
-            android:textColor="@color/kawan_text"
-            android:textSize="26sp"
-            android:textStyle="bold" />
+            android:orientation="vertical"
+            android:padding="20dp">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Kenali bullying, pahami hakmu, dan ciptakan lingkungan sekolah yang aman."
-            android:textColor="@color/kawan_text_soft"
-            android:textSize="14sp" />
+            <!-- TOMBOL KEMBALI -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBack"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="14dp"
+                android:text="← Kembali"
+                android:textAllCaps="false"
+                android:textColor="#14532D"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:backgroundTint="#FFFFFF"
+                app:cornerRadius="20dp"
+                app:strokeColor="#BFE3CC"
+                app:strokeWidth="1dp" />
 
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            app:cardBackgroundColor="@color/kawan_sage_soft"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="0dp">
-
-            <LinearLayout
+            <!-- HEADER JUDUL -->
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
+                android:layout_marginTop="16dp"
+                android:text="Yuk, Kenali Bullying"
+                android:textColor="#14532D"
+                android:textSize="26sp"
+                android:textStyle="bold" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Sekolah adalah ruang amanmu 💚"
-                    android:textColor="@color/kawan_dark_green"
-                    android:textSize="19sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="Setiap siswa berhak merasa aman, dihargai, dan didengarkan. Yuk, belajar saling menjaga!"
-                    android:textColor="@color/kawan_text"
-                    android:textSize="14sp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- MATERI 1 -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="1dp">
-
-            <LinearLayout
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:layout_marginTop="4dp"
+                android:lineSpacingExtra="2dp"
+                android:text="Biar kamu tahu apa itu bullying, apa hakmu, dan ke mana bisa minta bantuan."
+                android:textColor="#4B6B58"
+                android:textSize="13sp" />
+
+            <!-- BANNER RUANG AMAN -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                app:cardBackgroundColor="#FFF6E8"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#F8B866"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
-                    android:id="@+id/headerQ1"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="16dp">
+                    android:orientation="vertical"
+                    android:padding="20dp">
 
                     <TextView
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="1. Mengenal Bullying"
-                        android:textColor="@color/kawan_text"
-                        android:textSize="16sp"
+                        android:text="Sekolah adalah ruang amanmu."
+                        android:textColor="#9A3412"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
 
                     <TextView
-                        android:id="@+id/arrowQ1"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="▼"
-                        android:textColor="@color/kawan_dark_green" />
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:text="Setiap siswa berhak merasa aman, dihargai, dan didengarkan. Kita bisa saling menjaga, mulai dari hal kecil."
+                        android:textColor="#B45309"
+                        android:textSize="13sp" />
                 </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                <TextView
-                    android:id="@+id/bodyQ1"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="16dp"
-                    android:text="Bullying adalah perilaku menyakiti, merendahkan, atau mengintimidasi orang lain. Bentuknya dapat berupa:\n\n• Fisik: memukul, menendang, mendorong, atau merusak barang.\n\n• Verbal: mengejek, menghina, mengancam, atau memberikan julukan yang menyakitkan.\n\n• Sosial: mengucilkan, mempermalukan, atau mengajak orang lain menjauhi seseorang.\n\n• Cyberbullying: menghina, mengancam, atau menyebarkan konten yang menyakiti orang lain melalui internet.\n\nBullying dapat memengaruhi rasa percaya diri, kesehatan emosional, hubungan sosial, dan kenyamanan siswa dalam belajar."
-                    android:textColor="@color/kawan_text"
-                    android:textSize="14sp"
-                    android:visibility="gone" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- MATERI 2 -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="1dp">
-
-            <LinearLayout
+            <!-- MATERI 1 -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:layout_marginTop="18dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#BFE3CC"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
-                    android:id="@+id/headerQ2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="2. Cara Melaporkan Bullying"
-                        android:textColor="@color/kawan_text"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/arrowQ2"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="▼"
-                        android:textColor="@color/kawan_dark_green" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/bodyQ2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="16dp"
-                    android:text="Jika kamu mengalami atau menyaksikan bullying, kamu bisa melakukan langkah berikut:\n\n1. Buka menu Laporkan pada aplikasi KAWAN.\n2. Pilih kategori kejadian.\n3. Isi waktu, lokasi, dan deskripsi kejadian.\n4. Tambahkan bukti jika tersedia.\n5. Pilih opsi anonim jika ingin menyembunyikan identitas pada tampilan laporan.\n6. Kirim laporan dan simpan kode tiket untuk memeriksa perkembangannya.\n\nLaporan akan melalui tahapan:\n\nDiterima → Diproses → Ditindaklanjuti → Selesai.\n\nCatatan: Opsi anonim menyembunyikan identitas pelapor dari tampilan penanganan laporan. Sistem tetap menggunakan informasi akun secara internal untuk pengelolaan akses dan keamanan."
-                    android:textColor="@color/kawan_text"
-                    android:textSize="14sp"
-                    android:visibility="gone" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- MATERI 3 -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="1dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:id="@+id/headerQ3"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="3. Dukungan untuk Korban"
-                        android:textColor="@color/kawan_text"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/arrowQ3"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="▼"
-                        android:textColor="@color/kawan_dark_green" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/bodyQ3"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="16dp"
-                    android:text="Jika kamu menjadi korban bullying, ingat bahwa kamu tidak pantas diperlakukan dengan buruk dan kamu tidak harus menghadapinya sendirian.\n\n• Cari tempat yang aman.\n• Ceritakan kejadian kepada orang dewasa yang kamu percaya.\n• Simpan bukti jika bullying terjadi secara online.\n• Jangan ragu meminta bantuan Guru BK.\n• Gunakan KAWAN untuk menyampaikan laporan.\n\nMeminta bantuan bukanlah tanda kelemahan. Kamu berhak mendapatkan perlindungan dan dukungan."
-                    android:textColor="@color/kawan_text"
-                    android:textSize="14sp"
-                    android:visibility="gone" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- MATERI 4 -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="1dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:id="@+id/headerQ4"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="4. Jika Kamu Menjadi Saksi"
-                        android:textColor="@color/kawan_text"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/arrowQ4"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="▼"
-                        android:textColor="@color/kawan_dark_green" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/bodyQ4"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="16dp"
-                    android:text="Melihat bullying bukan berarti kamu harus diam.\n\n• Jangan ikut menertawakan atau menyebarkan kejadian.\n• Jangan merekam untuk dijadikan hiburan atau konten.\n• Berikan dukungan kepada teman yang menjadi korban.\n• Cari bantuan guru atau orang dewasa yang dipercaya.\n• Laporkan kejadian sebagai saksi jika diperlukan.\n\nJika situasinya berbahaya, jangan menghadapi pelaku sendirian. Utamakan keselamatan."
-                    android:textColor="@color/kawan_text"
-                    android:textSize="14sp"
-                    android:visibility="gone" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- MATERI 5 -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="1dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:id="@+id/headerQ5"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="5. Aturan Sekolah dan Konsekuensi"
-                        android:textColor="@color/kawan_text"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/arrowQ5"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="▼"
-                        android:textColor="@color/kawan_dark_green" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/bodyQ5"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="16dp"
-                    android:text="Setiap siswa memiliki tanggung jawab untuk menjaga lingkungan sekolah tetap aman dan saling menghormati.\n\nPerilaku seperti kekerasan, intimidasi, penghinaan, pengucilan, dan penyalahgunaan media digital dapat ditangani oleh pihak sekolah.\n\nJika terjadi dugaan bullying, sekolah dapat melakukan pemeriksaan informasi, meminta keterangan pihak terkait, memberikan pendampingan, melibatkan orang tua, dan mengambil tindakan sesuai tata tertib sekolah serta tingkat kejadian.\n\nJenis konsekuensi dan prosedur penanganan mengikuti kebijakan resmi sekolah. Setiap laporan perlu diperiksa secara objektif sebelum keputusan dibuat."
-                    android:textColor="@color/kawan_text"
-                    android:textSize="14sp"
-                    android:visibility="gone" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- MATERI 6 -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="1dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:id="@+id/headerQ6"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="6. Memahami Laporan Keliru dan Palsu"
-                        android:textColor="@color/kawan_text"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/arrowQ6"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="▼"
-                        android:textColor="@color/kawan_dark_green" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/bodyQ6"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="16dp"
-                    android:text="Tidak semua laporan yang ternyata keliru berarti pelapornya sengaja berbohong. Ada dua kondisi yang perlu dibedakan:\n\nA. Laporan keliru yang tidak disengaja\n\nTerjadi ketika seseorang melapor berdasarkan pemahamannya, tetapi setelah diperiksa ternyata ada kesalahpahaman, informasi yang kurang lengkap, atau kejadian tersebut bukan termasuk bullying.\n\nContoh: Seorang siswa mengira dirinya sengaja dikucilkan, padahal ternyata terjadi kesalahpahaman komunikasi.\n\nB. Laporan palsu yang disengaja\n\nTerjadi ketika seseorang dengan sadar membuat cerita atau tuduhan yang tidak benar, memanipulasi bukti, atau sengaja ingin merugikan orang lain.\n\nContoh: Seseorang mengarang cerita bahwa temannya melakukan bullying agar temannya mendapat masalah.\n\nApa yang harus dilakukan?\n\n• Sampaikan kejadian berdasarkan fakta yang diketahui.\n• Jangan mengarang cerita atau memanipulasi bukti.\n• Jika belum yakin, sampaikan bahwa informasi belum pasti.\n• Jika ada kesalahan, segera berikan klarifikasi.\n• Setiap laporan harus diperiksa secara objektif.\n\nIngat: Salah memahami kejadian tidak sama dengan sengaja berbohong. Jangan takut melapor ketika kamu benar-benar membutuhkan bantuan."
-                    android:textColor="@color/kawan_text"
-                    android:textSize="14sp"
-                    android:visibility="gone" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- QUIZ -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
-            app:cardBackgroundColor="@color/kawan_surface"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="2dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="🧠 Uji Pengetahuanmu!"
-                    android:textColor="@color/kawan_text"
-                    android:textSize="19sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="Jawab pertanyaan berikut untuk menguji pemahamanmu tentang bullying."
-                    android:textColor="@color/kawan_text_soft"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:id="@+id/tvQuizScore"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="Pertanyaan 1 dari 5"
-                    android:textColor="@color/kawan_dark_green"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvQuizQuestion"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="Pertanyaan quiz"
-                    android:textColor="@color/kawan_text"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <RadioGroup
-                    android:id="@+id/rgQuizOptions"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
                     android:orientation="vertical">
 
-                    <RadioButton
-                        android:id="@+id/rbQuiz1"
+                    <LinearLayout
+                        android:id="@+id/headerQ1"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Pilihan 1"
-                        android:textColor="@color/kawan_text" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
 
-                    <RadioButton
-                        android:id="@+id/rbQuiz2"
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="1. Mengenal Bullying"
+                            android:textColor="#14532D"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/arrowQ1"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="▼"
+                            android:textColor="#1F7A45" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/bodyQ1"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Pilihan 2"
-                        android:textColor="@color/kawan_text" />
+                        android:layout_marginTop="-6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:paddingHorizontal="16dp"
+                        android:paddingTop="0dp"
+                        android:paddingBottom="16dp"
+                        android:text="Bullying (perundungan) adalah perilaku yang menyakiti, merendahkan, atau membuat orang lain merasa takut.\n\nBentuknya bisa macam-macam:\n• Fisik: memukul, menendang, mendorong, atau merusak barang.\n• Verbal: mengejek, menghina, mengancam, atau memberi julukan yang menyakitkan.\n• Sosial: mengucilkan, mempermalukan, atau mengajak orang lain menjauhi seseorang.\n• Cyberbullying: menghina, mengancam, atau menyebarkan hal yang menyakiti orang lain lewat internet.\n\nBullying bisa bikin seseorang kehilangan percaya diri, merasa tertekan, dan nggak nyaman belajar. Kalau kamu pernah mengalaminya, itu bukan salahmu."
+                        android:textColor="#14532D"
+                        android:textSize="13sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                    <RadioButton
-                        android:id="@+id/rbQuiz3"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Pilihan 3"
-                        android:textColor="@color/kawan_text" />
-
-                    <RadioButton
-                        android:id="@+id/rbQuiz4"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Pilihan 4"
-                        android:textColor="@color/kawan_text" />
-                </RadioGroup>
-
-                <TextView
-                    android:id="@+id/tvQuizFeedback"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:textColor="@color/kawan_dark_green"
-                    android:textSize="14sp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnQuizSubmit"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="Periksa Jawaban"
-                    app:backgroundTint="@color/kawan_dark_green"
-                    app:cornerRadius="12dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnQuizNext"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="Lanjut"
-                    android:visibility="gone"
-                    app:backgroundTint="@color/kawan_sage"
-                    app:cornerRadius="12dp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- MOOD CHECK-IN -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="24dp"
-            app:cardBackgroundColor="@color/kawan_sage_soft"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="0dp">
-
-            <LinearLayout
+            <!-- MATERI 2 -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
+                android:layout_marginTop="10dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#BFE3CC"
+                app:strokeWidth="1dp">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="💚 Bagaimana Perasaanmu Hari Ini?"
-                    android:textColor="@color/kawan_dark_green"
-                    android:textSize="19sp"
-                    android:textStyle="bold" />
+                    android:orientation="vertical">
 
-                <TextView
+                    <LinearLayout
+                        android:id="@+id/headerQ2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="2. Cara Melaporkan Bullying"
+                            android:textColor="#14532D"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/arrowQ2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="▼"
+                            android:textColor="#1F7A45" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/bodyQ2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="-6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:paddingHorizontal="16dp"
+                        android:paddingTop="0dp"
+                        android:paddingBottom="16dp"
+                        android:text="Kalau kamu mengalami atau melihat bullying, kamu bisa lapor lewat cara ini. Pelan-pelan aja ya:\n\n1. Buka menu Laporkan di aplikasi KAWAN.\n2. Pilih jenis kejadiannya.\n3. Isi waktu, lokasi, dan ceritanya sebisamu.\n4. Tambahkan bukti kalau ada. Kalau ga ada, tetap boleh melapor.\n5. Pilih opsi anonim kalau kamu pengen identitasmu disembunyikan.\n6. Kirim laporan, terus simpan kode tiketnya untuk lihat status laporanmu.\n\nLaporan kamu akan melalui tahapan:\nDiterima → Diproses → Ditindaklanjuti → Selesai.\n\nCatatan: Opsi anonim nyembunyiin identitas dari tampilan penanganan laporan. Sistem tetap pakai informasi akunmu secara internal untuk keamanan dan pengelolaan akses."
+                        android:textColor="#14532D"
+                        android:textSize="13sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- MATERI 3 -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#BFE3CC"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="Luangkan waktu sebentar untuk mengenali perasaanmu. Tidak ada jawaban benar atau salah."
-                    android:textColor="@color/kawan_text"
-                    android:textSize="14sp" />
+                    android:orientation="vertical">
 
-                <TextView
+                    <LinearLayout
+                        android:id="@+id/headerQ3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="3. Kalau Kamu Mengalami"
+                            android:textColor="#14532D"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/arrowQ3"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="▼"
+                            android:textColor="#1F7A45" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/bodyQ3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="-6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:paddingHorizontal="16dp"
+                        android:paddingTop="0dp"
+                        android:paddingBottom="16dp"
+                        android:text="Kalau kamu mengalami bullying, ingat ya: kamu ga pantas diperlakukan seperti itu, dan kamu ga harus menghadapinya sendirian.\n\n• Cari tempat yang aman dulu.\n• Ceritain ke orang dewasa yang kamu percaya.\n• Simpan bukti kalau kejadiannya lewat chat atau media sosial.\n• Jangan ragu untuk minta bantuan Guru BK.\n• Kamu juga bisa cerita lewat KAWAN, kapan pun kamu siap.\n\nMeminta bantuan itu bukan tanda kamu lemah. Itu langkah berani, dan kamu berhak dapat perlindungan dan dukungan."
+                        android:textColor="#14532D"
+                        android:textSize="13sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- MATERI 4 -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#BFE3CC"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="Check-in ini hanya untuk refleksi pribadi dan tidak disimpan ke database. Jika kamu merasa tidak aman atau membutuhkan bantuan, ceritakan kepada orang dewasa yang kamu percaya atau Guru BK."
-                    android:textColor="@color/kawan_text_soft"
-                    android:textSize="12sp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    android:orientation="vertical">
 
-    </LinearLayout>
-</androidx.core.widget.NestedScrollView>
+                    <LinearLayout
+                        android:id="@+id/headerQ4"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="4. Kalau Kamu Melihatnya"
+                            android:textColor="#14532D"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/arrowQ4"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="▼"
+                            android:textColor="#1F7A45" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/bodyQ4"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="-6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:paddingHorizontal="16dp"
+                        android:paddingTop="0dp"
+                        android:paddingBottom="16dp"
+                        android:text="Kalau kamu lihat kejadian bullying bukan berarti kamu harus diam. Hal kecil kamu lakuin bisa sangat berarti.\n\n• Jangan ikut menertawakan atau menyebarkan kejadiannya.\n• Jangan rekam untuk dijadikan hiburan atau konten.\n• Temani dan dukung teman yang sedang mengalaminya.\n• Cari bantuan guru atau orang dewasa yang kamu percaya.\n• Kamu juga bisa lapor sebagai saksi di aplikasi KAWAN.\n\nKalau situasinya berbahaya, jangan hadapi pelakunya sendirian. Keselamatanmu yang utama."
+                        android:textColor="#14532D"
+                        android:textSize="13sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- MATERI 5 -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#BFE3CC"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/headerQ5"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="5. Aturan Sekolah dan Konsekuensi"
+                            android:textColor="#14532D"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/arrowQ5"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="▼"
+                            android:textColor="#1F7A45" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/bodyQ5"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="-6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:paddingHorizontal="16dp"
+                        android:paddingTop="0dp"
+                        android:paddingBottom="16dp"
+                        android:text="Menjaga sekolah tetap aman adalah tanggung jawab kita bersama.\n\nPerilaku seperti kekerasan, intimidasi, penghinaan, pengucilan, dan penyalahgunaan media digital bisa ditangani oleh pihak sekolah.\n\nKalau ada dugaan bullying, sekolah bisa memeriksa informasi, mendengar keterangan dari pihak-pihak terkait, memberi pendampingan, melibatkan orang tua, dan mengambil tindakan sesuai tata tertib serta tingkat kejadiannya.\n\nJenis konsekuensi dan prosedurnya mengikuti kebijakan resmi sekolah. Setiap laporan akan diperiksa dengan adil sebelum ada keputusan."
+                        android:textColor="#14532D"
+                        android:textSize="13sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- MATERI 6 -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#BFE3CC"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/headerQ6"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="6. Memahami Laporan Keliru dan Palsu"
+                            android:textColor="#14532D"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/arrowQ6"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="▼"
+                            android:textColor="#1F7A45" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/bodyQ6"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="-6dp"
+                        android:lineSpacingExtra="3dp"
+                        android:paddingHorizontal="16dp"
+                        android:paddingTop="0dp"
+                        android:paddingBottom="16dp"
+                        android:text="Laporan yang ternyata keliru belum tentu berarti pelapornya itu bohong. Ada dua hal yang berbeda:\n\nA. Keliru tanpa sengaja\nKetika seseorang melapor sesuai apa yang ia pahami, tapi setelah diperiksa ternyata ada kesalahpahaman, informasinya kurang lengkap, atau kejadiannya bukan bullying.\n\nContoh: Seorang siswa merasa sengaja dikucilkan, padahal ternyata hanya salah paham soal komunikasi.\n\nB. Palsu dengan sengaja\nKetika seseorang sadar mengarang cerita, memanipulasi bukti, atau sengaja ingin menjatuhkan orang lain.\n\nContoh: Seseorang mengarang cerita bahwa temannya melakukan bullying supaya temannya kena masalah.\n\nYang bisa kamu lakukan:\n• Ceritakan apa yang kamu alami atau lihat, sebisamu.\n• Jangan mengarang cerita atau mengubah bukti.\n• Kalau belum yakin, bilang saja kalau kamu belum yakin.\n• Kalau ternyata ada yang keliru, kamu bisa menyampaikan klarifikasi kapan pun.\n• Setiap laporan akan diperiksa dengan adil.\n\nIngat: salah paham itu manusiawi dan beda dengan berbohong. Jangan takut melapor kalau kamu memang butuh bantuan."
+                        android:textColor="#14532D"
+                        android:textSize="13sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- QUIZ -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                app:cardBackgroundColor="#F0F7FF"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#BFDBFE"
+                app:strokeWidth="1.5dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="🧠 Uji Pengetahuanmu!"
+                        android:textColor="#1E3A8A"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Jawab beberapa pertanyaan ini untuk lihat pemahamanmu tentang bullying."
+                        android:textColor="#475569"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tvQuizScore"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:background="#DBEAFE"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="4dp"
+                        android:text="Pertanyaan 1 dari 5"
+                        android:textColor="#1D4ED8"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvQuizQuestion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Pertanyaan quiz"
+                        android:textColor="#14532D"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgQuizOptions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical">
+
+                        <RadioButton
+                            android:id="@+id/rbQuiz1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="36dp"
+                            android:paddingVertical="2dp"
+                            android:text="Pilihan 1"
+                            android:textColor="#14532D"
+                            android:textSize="13sp"
+                            app:buttonTint="@color/selector_radio_kawan"
+                            app:useMaterialThemeColors="false" />
+
+                        <RadioButton
+                            android:id="@+id/rbQuiz2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="36dp"
+                            android:paddingVertical="2dp"
+                            android:text="Pilihan 2"
+                            android:textColor="#14532D"
+                            android:textSize="13sp"
+                            app:buttonTint="@color/selector_radio_kawan"
+                            app:useMaterialThemeColors="false" />
+
+                        <RadioButton
+                            android:id="@+id/rbQuiz3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="36dp"
+                            android:paddingVertical="2dp"
+                            android:text="Pilihan 3"
+                            android:textColor="#14532D"
+                            android:textSize="13sp"
+                            app:buttonTint="@color/selector_radio_kawan"
+                            app:useMaterialThemeColors="false" />
+
+                        <RadioButton
+                            android:id="@+id/rbQuiz4"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="36dp"
+                            android:paddingVertical="2dp"
+                            android:text="Pilihan 4"
+                            android:textColor="#14532D"
+                            android:textSize="13sp"
+                            app:buttonTint="@color/selector_radio_kawan"
+                            app:useMaterialThemeColors="false" />
+                    </RadioGroup>
+
+                    <TextView
+                        android:id="@+id/tvQuizFeedback"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:lineSpacingExtra="3dp"
+                        android:textColor="#334155"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQuizSubmit"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="12dp"
+                        android:text="Cek Jawabanmu"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="#1F7A45"
+                        app:cornerRadius="16dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQuizNext"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="8dp"
+                        android:text="Lanjut"
+                        android:textAllCaps="false"
+                        android:textColor="#14532D"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        app:backgroundTint="#FFFFFF"
+                        app:cornerRadius="16dp"
+                        app:strokeColor="#1F7A45"
+                        app:strokeWidth="1dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- MOOD CHECK-IN -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="24dp"
+                app:cardBackgroundColor="#E6F5EC"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#BFE3CC"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Gimana perasaan kamu hari ini?"
+                        android:textColor="#14532D"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Luangin waktu kamu bentar aja biar kenal perasaanmu. Nggak ada jawaban yang benar atau salah, kok."                        android:textColor="#14532D"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Check-in ini cuma kamu yang lihat dan ga disimpan ke database. Kalau kamu ngerasa ga aman atau butuh bantuan, cerita ke orang dewasa yang kamu percaya."
+                        android:textColor="#4B6B58"
+                        android:textStyle="bold"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>

@@ -3,6 +3,8 @@ package com.example.kawan.ui;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.text.format.DateFormat;
 import android.util.Base64;
@@ -137,7 +139,29 @@ public class ReportDetailActivity extends AppCompatActivity {
     }
 
     private void tampilkanDetail(Report r) {
-        tvBadgeUrgency.setText("Urgensi: " + r.urgency.toUpperCase() + " • Status saat ini: " + r.status);
+        String urgensi = (r.urgency != null && !r.urgency.trim().isEmpty())
+                ? r.urgency.trim()
+                : "Normal";
+        tvBadgeUrgency.setText("Urgensi: " + urgensi.toUpperCase() + " • Status saat ini: " + r.status);
+
+        float density = getResources().getDisplayMetrics().density;
+        GradientDrawable badgeBg = new GradientDrawable();
+        badgeBg.setCornerRadius(12 * density);
+
+        if (Konstanta.Urgency.MENDESAK.equalsIgnoreCase(urgensi) || "Tinggi".equalsIgnoreCase(urgensi)) {
+            badgeBg.setColor(Color.parseColor("#FEE2E2")); // Merah lembut
+            badgeBg.setStroke((int) (1 * density), Color.parseColor("#FCA5A5"));
+            tvBadgeUrgency.setTextColor(Color.parseColor("#B91C1C"));
+        } else if ("Sedang".equalsIgnoreCase(urgensi)) {
+            badgeBg.setColor(Color.parseColor("#FEF3C7")); // Kuning-oranye lembut
+            badgeBg.setStroke((int) (1 * density), Color.parseColor("#FCD34D"));
+            tvBadgeUrgency.setTextColor(Color.parseColor("#B45309"));
+        } else {
+            badgeBg.setColor(Color.parseColor("#E0F2FE")); // Biru langit lembut (Biasa/Normal)
+            badgeBg.setStroke((int) (1 * density), Color.parseColor("#93C5FD"));
+            tvBadgeUrgency.setTextColor(Color.parseColor("#0369A1"));
+        }
+        tvBadgeUrgency.setBackground(badgeBg);
 
         String tglKejadian = DateFormat.format("dd MMM yyyy", r.incidentDate).toString();
         String tglLapor = DateFormat.format("dd MMM yyyy, HH:mm", r.createdAt).toString();
@@ -279,6 +303,15 @@ public class ReportDetailActivity extends AppCompatActivity {
     }
 
     private void loadNotes() {
+        float d = getResources().getDisplayMetrics().density;
+        android.graphics.drawable.GradientDrawable noteBg = new android.graphics.drawable.GradientDrawable();
+        noteBg.setColor(android.graphics.Color.parseColor("#FFFFFF"));
+        noteBg.setCornerRadius(20 * d);
+        noteBg.setStroke((int) (1.2f * d), android.graphics.Color.parseColor("#FCD34D"));
+
+        tvNotesList.setBackground(noteBg);
+        tvNotesList.setPadding((int) (16 * d), (int) (14 * d), (int) (16 * d), (int) (14 * d));
+
         bkRepo.getNotes(ticket, new Callback<List<Note>>() {
             @Override
             public void onSuccess(List<Note> list) {
