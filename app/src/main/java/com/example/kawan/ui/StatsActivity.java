@@ -16,22 +16,26 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.kawan.R;
-import com.example.kawan.data.BkRepository;
-import com.example.kawan.data.Callback;
 import com.example.kawan.model.Konstanta;
-import com.example.kawan.model.Report;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 import com.google.android.material.button.MaterialButton;
+import com.google.firebase.firestore.AggregateQuerySnapshot;
+import com.google.firebase.firestore.AggregateSource;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class StatsActivity extends AppCompatActivity {
 
+    private static final String SCHOOL_ID = "sma-bintang-utama";
+
     private TextView tvTotal;
     private ProgressBar progress;
     private LinearLayout layoutStatStatus, layoutStatCategory;
 
-    private final BkRepository bkRepo = new BkRepository();
+    private final FirebaseFirestore db = FirebaseFirestore.getInstance();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,54 +57,72 @@ public class StatsActivity extends AppCompatActivity {
     private void loadStats() {
         progress.setVisibility(View.VISIBLE);
 
-        bkRepo.getAllReports(new Callback<List<Report>>() {
-            @Override
-            public void onSuccess(List<Report> list) {
-                progress.setVisibility(View.GONE);
+        List<Task<AggregateQuerySnapshot>> tasks = new ArrayList<>();
 
-                if (list == null) {
-                    list = new ArrayList<>();
-                }
+        // Index 0: Total seluruh laporan sekolah (hanya hitung jumlah dari server)
+        tasks.add(
+                db.collection("reports")
+                        .whereEqualTo("schoolId", SCHOOL_ID)
+                        .count()
+                        .get(AggregateSource.SERVER)
+        );
 
-                int total = list.size();
-                tvTotal.setText(total + " laporan");
+        // Index 1 .. statusCount: Hitung per status
+        String[] statuses = Konstanta.Status.SEMUA;
+        for (String status : statuses) {
+            tasks.add(
+                    db.collection("reports")
+                            .whereEqualTo("schoolId", SCHOOL_ID)
+                            .whereEqualTo("status", status)
+                            .count()
+                            .get(AggregateSource.SERVER)
+            );
+        }
 
-                layoutStatStatus.removeAllViews();
-                layoutStatCategory.removeAllViews();
+        // Index berikutnya: Hitung per kategori
+        String[] categories = Konstanta.Category.SEMUA;
+        for (String category : categories) {
+            tasks.add(
+                    db.collection("reports")
+                            .whereEqualTo("schoolId", SCHOOL_ID)
+                            .whereEqualTo("category", category)
+                            .count()
+                            .get(AggregateSource.SERVER)
+            );
+        }
 
-                // Statistik berdasarkan status (Biru, Amber, Ungu, Hijau)
-                for (String status : Konstanta.Status.SEMUA) {
-                    int count = 0;
-                    for (Report report : list) {
-                        if (status.equals(report.status)) {
-                            count++;
-                        }
+        Tasks.whenAllSuccess(tasks)
+                .addOnSuccessListener(results -> {
+                    progress.setVisibility(View.GONE);
+
+                    int total = (int) ((AggregateQuerySnapshot) results.get(0)).getCount();
+                    tvTotal.setText(total + " laporan");
+
+                    layoutStatStatus.removeAllViews();
+                    layoutStatCategory.removeAllViews();
+
+                    int idx = 1;
+
+                    // Statistik berdasarkan status (Biru, Amber, Ungu, Hijau)
+                    for (String status : statuses) {
+                        int count = (int) ((AggregateQuerySnapshot) results.get(idx++)).getCount();
+                        addStatRow(layoutStatStatus, status, count, total, true);
                     }
-                    addStatRow(layoutStatStatus, status, count, total, true);
-                }
 
-                // Statistik berdasarkan kategori (Coral, Oranye, Toska, Indigo, Pink)
-                for (String category : Konstanta.Category.SEMUA) {
-                    int count = 0;
-                    for (Report report : list) {
-                        if (category.equals(report.category)) {
-                            count++;
-                        }
+                    // Statistik berdasarkan kategori (Coral, Oranye, Toska, Indigo, Pink)
+                    for (String category : categories) {
+                        int count = (int) ((AggregateQuerySnapshot) results.get(idx++)).getCount();
+                        addStatRow(layoutStatCategory, category, count, total, false);
                     }
-                    addStatRow(layoutStatCategory, category, count, total, false);
-                }
-            }
-
-            @Override
-            public void onError(String message) {
-                progress.setVisibility(View.GONE);
-                Toast.makeText(
-                        StatsActivity.this,
-                        message,
-                        Toast.LENGTH_LONG
-                ).show();
-            }
-        });
+                })
+                .addOnFailureListener(e -> {
+                    progress.setVisibility(View.GONE);
+                    Toast.makeText(
+                            StatsActivity.this,
+                            "Gagal memuat statistik: " + e.getMessage(),
+                            Toast.LENGTH_LONG
+                    ).show();
+                });
     }
 
     private void addStatRow(

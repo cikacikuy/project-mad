@@ -110,7 +110,7 @@ public class ReportRepository {
                         ));
     }
 
-    /** Ambil satu laporan dari kode tiket (dipakai juga oleh D untuk Cek Status). */
+    /** Ambil satu laporan dari kode tiket (dipakai jugakoleh D untuk Cek Status). */
     public void getReportById(String ticket, Callback<Report> callback) {
         if (ticket == null || ticket.trim().isEmpty()) { callback.onError("Kode tiket kosong."); return; }
         final String id = ticket.trim().toUpperCase();

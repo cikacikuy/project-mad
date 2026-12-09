@@ -51,16 +51,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:letterSpacing="0.06"
-                android:text="KAWAN"
-                android:textColor="#1F7A45"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
                 android:text="Tambah Akun Guru BK"
                 android:textColor="#14532D"
                 android:textSize="26sp"
@@ -80,7 +70,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
+                android:layout_marginBottom="16dp"
                 app:cardBackgroundColor="#FFFFFF"
                 app:cardCornerRadius="24dp"
                 app:cardElevation="0dp"
@@ -93,18 +83,47 @@
                     android:orientation="vertical"
                     android:padding="20dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <!-- BARIS JUDUL KARTU + BADGE ROLE -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Data Akun Guru BK"
-                        android:textColor="#14532D"
-                        android:textSize="17sp"
-                        android:textStyle="bold" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Data Akun Guru BK"
+                            android:textColor="#14532D"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:cardBackgroundColor="#E0F2FE"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="#7DD3FC"
+                            app:strokeWidth="1dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:paddingHorizontal="10dp"
+                                android:paddingVertical="4dp"
+                                android:text="Role: Guru BK"
+                                android:textColor="#0369A1"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </com.google.android.material.card.MaterialCardView>
+                    </LinearLayout>
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
+                        android:layout_marginTop="4dp"
                         android:lineSpacingExtra="2dp"
                         android:text="Pastikan alamat email aktif dan kata sandi mudah diingat oleh Guru BK terkait."
                         android:textColor="#4B6B58"
@@ -118,7 +137,7 @@
                         android:layout_marginTop="16dp"
                         android:hint="Nama Lengkap"
                         android:textColorHint="#4B6B58"
-                        app:boxBackgroundColor="#FFFFFF"
+                        app:boxBackgroundColor="#F8FCFA"
                         app:boxCornerRadiusBottomEnd="16dp"
                         app:boxCornerRadiusBottomStart="16dp"
                         app:boxCornerRadiusTopEnd="16dp"
@@ -143,13 +162,13 @@
                         android:layout_marginTop="12dp"
                         android:hint="Alamat Email"
                         android:textColorHint="#4B6B58"
-                        app:boxBackgroundColor="#FFFFFF"
+                        app:boxBackgroundColor="#F8FCFA"
                         app:boxCornerRadiusBottomEnd="16dp"
                         app:boxCornerRadiusBottomStart="16dp"
                         app:boxCornerRadiusTopEnd="16dp"
                         app:boxCornerRadiusTopStart="16dp"
-                        app:boxStrokeColor="#1F7A45"
-                        app:hintTextColor="#14532D">
+                        app:boxStrokeColor="#0284C7"
+                        app:hintTextColor="#0369A1">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etEmailBk"
@@ -168,15 +187,15 @@
                         android:layout_marginTop="12dp"
                         android:hint="Password (minimal 6 karakter)"
                         android:textColorHint="#4B6B58"
-                        app:boxBackgroundColor="#FFFFFF"
+                        app:boxBackgroundColor="#F8FCFA"
                         app:boxCornerRadiusBottomEnd="16dp"
                         app:boxCornerRadiusBottomStart="16dp"
                         app:boxCornerRadiusTopEnd="16dp"
                         app:boxCornerRadiusTopStart="16dp"
-                        app:boxStrokeColor="#1F7A45"
+                        app:boxStrokeColor="#7C3AED"
                         app:endIconMode="password_toggle"
-                        app:endIconTint="#1F7A45"
-                        app:hintTextColor="#14532D">
+                        app:endIconTint="#7C3AED"
+                        app:hintTextColor="#6D28D9">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etPasswordBk"
@@ -201,6 +220,42 @@
                         app:backgroundTint="#1F7A45"
                         app:cornerRadius="16dp" />
 
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- KARTU INFORMASI HAK AKSES GURU BK -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                app:cardBackgroundColor="#ECFDF5"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#6EE7B7"
+                app:strokeWidth="1.2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Hak Akses Akun Guru BK"
+                        android:textColor="#047857"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:lineSpacingExtra="4dp"
+                        android:text="• Menerima dan memperbarui status laporan bullying siswa\n• Mengelola permintaan &amp; jadwal sesi konseling\n• Mencatat tindak lanjut penanganan &amp; melihat statistik laporan"
+                        android:textColor="#14532D"
+                        android:textSize="12sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

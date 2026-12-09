@@ -181,7 +181,7 @@ public class ReportFormActivity extends AppCompatActivity {
         });
     }
 
-    /** Kecilkan (lebar maks 1024 px, JPEG, target < 300 KB). Ini juga membuang data EXIF/lokasi. */
+    /** Kecilkan (lebar maks 1024 px, JPEG, target < 300 KB). Ini jugakmembuang data EXIF/lokasi. */
     private String toBase64(Uri uri) throws IOException {
         Bitmap src;
         try (InputStream in = getContentResolver().openInputStream(uri)) {

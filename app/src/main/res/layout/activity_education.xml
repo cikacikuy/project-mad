@@ -151,7 +151,7 @@
                         android:paddingHorizontal="16dp"
                         android:paddingTop="0dp"
                         android:paddingBottom="16dp"
-                        android:text="Bullying (perundungan) adalah perilaku yang menyakiti, merendahkan, atau membuat orang lain merasa takut.\n\nBentuknya bisa macam-macam:\n• Fisik: memukul, menendang, mendorong, atau merusak barang.\n• Verbal: mengejek, menghina, mengancam, atau memberi julukan yang menyakitkan.\n• Sosial: mengucilkan, mempermalukan, atau mengajak orang lain menjauhi seseorang.\n• Cyberbullying: menghina, mengancam, atau menyebarkan hal yang menyakiti orang lain lewat internet.\n\nBullying bisa bikin seseorang kehilangan percaya diri, merasa tertekan, dan nggak nyaman belajar. Kalau kamu pernah mengalaminya, itu bukan salahmu."
+                        android:text="Bullying (perundungan) adalah perilaku yang menyakiti, merendahkan, atau membuat orang lain merasa takut.\n\nBentuknya bisa macam-macam:\n• Fisik: memukul, menendang, mendorong, atau merusak barang.\n• Verbal: mengejek, menghina, mengancam, atau memberi julukan yang menyakitkan.\n• Sosial: mengucilkan, mempermalukan, atau mengajak orang lain menjauhi seseorang.\n• Cyberbullying: menghina, mengancam, atau menyebarkan hal yang menyakiti orang lain lewat internet.\n\nBullying bisa bikin seseorang kehilangan percaya diri, merasa tertekan, dan gaknyaman belajar. Kalau kamu pernah mengalaminya, itu bukan salahmu."
                         android:textColor="#14532D"
                         android:textSize="13sp"
                         android:visibility="gone" />
@@ -208,7 +208,7 @@
                         android:paddingHorizontal="16dp"
                         android:paddingTop="0dp"
                         android:paddingBottom="16dp"
-                        android:text="Kalau kamu mengalami atau melihat bullying, kamu bisa lapor lewat cara ini. Pelan-pelan aja ya:\n\n1. Buka menu Laporkan di aplikasi KAWAN.\n2. Pilih jenis kejadiannya.\n3. Isi waktu, lokasi, dan ceritanya sebisamu.\n4. Tambahkan bukti kalau ada. Kalau ga ada, tetap boleh melapor.\n5. Pilih opsi anonim kalau kamu pengen identitasmu disembunyikan.\n6. Kirim laporan, terus simpan kode tiketnya untuk lihat status laporanmu.\n\nLaporan kamu akan melalui tahapan:\nDiterima → Diproses → Ditindaklanjuti → Selesai.\n\nCatatan: Opsi anonim nyembunyiin identitas dari tampilan penanganan laporan. Sistem tetap pakai informasi akunmu secara internal untuk keamanan dan pengelolaan akses."
+                        android:text="Kalau kamu mengalami atau melihat bullying, kamu bisa lapor lewat cara ini. Pelan-pelan aja ya:\n\n1. Buka menu Laporkan di aplikasi KAWAN.\n2. Pilih jenis kejadiannya.\n3. Isi waktu, lokasi, dan ceritanya sebisamu.\n4. Tambahkan bukti kalau ada. Kalau gakada, tetap boleh melapor.\n5. Pilih opsi anonim kalau kamu pengen identitasmu disembunyikan.\n6. Kirim laporan, terus simpan kode tiketnya untuk lihat status laporanmu.\n\nLaporan kamu akan melalui tahapan:\nDiterima → Diproses → Ditindaklanjuti → Selesai.\n\nCatatan: Opsi anonim nyembunyiin identitas dari tampilan penanganan laporan. Sistem tetap pakai informasi akunmu secara internal untuk keamanan dan pengelolaan akses."
                         android:textColor="#14532D"
                         android:textSize="13sp"
                         android:visibility="gone" />
@@ -265,7 +265,7 @@
                         android:paddingHorizontal="16dp"
                         android:paddingTop="0dp"
                         android:paddingBottom="16dp"
-                        android:text="Kalau kamu mengalami bullying, ingat ya: kamu ga pantas diperlakukan seperti itu, dan kamu ga harus menghadapinya sendirian.\n\n• Cari tempat yang aman dulu.\n• Ceritain ke orang dewasa yang kamu percaya.\n• Simpan bukti kalau kejadiannya lewat chat atau media sosial.\n• Jangan ragu untuk minta bantuan Guru BK.\n• Kamu juga bisa cerita lewat KAWAN, kapan pun kamu siap.\n\nMeminta bantuan itu bukan tanda kamu lemah. Itu langkah berani, dan kamu berhak dapat perlindungan dan dukungan."
+                        android:text="Kalau kamu mengalami bullying, ingat ya: kamu gakpantas diperlakukan seperti itu, dan kamu gakharus menghadapinya sendirian.\n\n• Cari tempat yang aman dulu.\n• Ceritain ke orang dewasa yang kamu percaya.\n• Simpan bukti kalau kejadiannya lewat chat atau media sosial.\n• Jangan ragu untuk minta bantuan Guru BK.\n• Kamu jugakbisa cerita lewat KAWAN, kapan pun kamu siap.\n\nMeminta bantuan itu bukan tanda kamu lemah. Itu langkah berani, dan kamu berhak dapat perlindungan dan dukungan."
                         android:textColor="#14532D"
                         android:textSize="13sp"
                         android:visibility="gone" />
@@ -322,7 +322,7 @@
                         android:paddingHorizontal="16dp"
                         android:paddingTop="0dp"
                         android:paddingBottom="16dp"
-                        android:text="Kalau kamu lihat kejadian bullying bukan berarti kamu harus diam. Hal kecil kamu lakuin bisa sangat berarti.\n\n• Jangan ikut menertawakan atau menyebarkan kejadiannya.\n• Jangan rekam untuk dijadikan hiburan atau konten.\n• Temani dan dukung teman yang sedang mengalaminya.\n• Cari bantuan guru atau orang dewasa yang kamu percaya.\n• Kamu juga bisa lapor sebagai saksi di aplikasi KAWAN.\n\nKalau situasinya berbahaya, jangan hadapi pelakunya sendirian. Keselamatanmu yang utama."
+                        android:text="Kalau kamu lihat kejadian bullying bukan berarti kamu harus diam. Hal kecil kamu lakuin bisa sangat berarti.\n\n• Jangan ikut menertawakan atau menyebarkan kejadiannya.\n• Jangan rekam untuk dijadikan hiburan atau konten.\n• Temani dan dukung teman yang sedang mengalaminya.\n• Cari bantuan guru atau orang dewasa yang kamu percaya.\n• Kamu jugakbisa lapor sebagai saksi di aplikasi KAWAN.\n\nKalau situasinya berbahaya, jangan hadapi pelakunya sendirian. Keselamatanmu yang utama."
                         android:textColor="#14532D"
                         android:textSize="13sp"
                         android:visibility="gone" />
@@ -379,7 +379,7 @@
                         android:paddingHorizontal="16dp"
                         android:paddingTop="0dp"
                         android:paddingBottom="16dp"
-                        android:text="Menjaga sekolah tetap aman adalah tanggung jawab kita bersama.\n\nPerilaku seperti kekerasan, intimidasi, penghinaan, pengucilan, dan penyalahgunaan media digital bisa ditangani oleh pihak sekolah.\n\nKalau ada dugaan bullying, sekolah bisa memeriksa informasi, mendengar keterangan dari pihak-pihak terkait, memberi pendampingan, melibatkan orang tua, dan mengambil tindakan sesuai tata tertib serta tingkat kejadiannya.\n\nJenis konsekuensi dan prosedurnya mengikuti kebijakan resmi sekolah. Setiap laporan akan diperiksa dengan adil sebelum ada keputusan."
+                        android:text="Menjagaksekolah tetap aman adalah tanggung jawab kita bersama.\n\nPerilaku seperti kekerasan, intimidasi, penghinaan, pengucilan, dan penyalahgunaan media digital bisa ditangani oleh pihak sekolah.\n\nKalau ada dugaan bullying, sekolah bisa memeriksa informasi, mendengar keterangan dari pihak-pihak terkait, memberi pendampingan, melibatkan orang tua, dan mengambil tindakan sesuai tata tertib serta tingkat kejadiannya.\n\nJenis konsekuensi dan prosedurnya mengikuti kebijakan resmi sekolah. Setiap laporan akan diperiksa dengan adil sebelum ada keputusan."
                         android:textColor="#14532D"
                         android:textSize="13sp"
                         android:visibility="gone" />
@@ -576,7 +576,7 @@
                         android:textColor="#FFFFFF"
                         android:textSize="14sp"
                         android:textStyle="bold"
-                        app:backgroundTint="#1F7A45"
+                        app:backgroundTint="#1E3A8A"
                         app:cornerRadius="16dp" />
 
                     <com.google.android.material.button.MaterialButton
@@ -629,7 +629,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:lineSpacingExtra="2dp"
-                        android:text="Luangin waktu kamu bentar aja biar kenal perasaanmu. Nggak ada jawaban yang benar atau salah, kok."                        android:textColor="#14532D"
+                        android:text="Luangin waktu kamu bentar aja biar kenal perasaanmu. gakada jawaban yang benar atau salah, kok."                        android:textColor="#14532D"
                         android:textSize="13sp" />
 
                     <TextView
@@ -637,7 +637,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:lineSpacingExtra="2dp"
-                        android:text="Check-in ini cuma kamu yang lihat dan ga disimpan ke database. Kalau kamu ngerasa ga aman atau butuh bantuan, cerita ke orang dewasa yang kamu percaya."
+                        android:text="Check-in ini cuma kamu yang lihat dan gakdisimpan ke database. Kalau kamu ngerasa gakaman atau butuh bantuan, cerita ke orang dewasa yang kamu percaya."
                         android:textColor="#4B6B58"
                         android:textStyle="bold"
                         android:textSize="12sp" />

@@ -62,7 +62,7 @@
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="18dp"
                 android:lineSpacingExtra="2dp"
-                android:text="Kamu bisa ajukan sesi konseling dengan Guru BK lewat formulir ini. Ga perlu cerita panjang dulu."
+                android:text="Kamu bisa ajukan sesi konseling dengan Guru BK lewat formulir ini. gakperlu cerita panjang dulu."
                 android:textColor="#4B6B58"
                 android:textSize="13sp" />
 
@@ -247,7 +247,7 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="16dp"
                 android:gravity="center"
-                android:text="Kamu ga harus menghadapi semuanya sendirian."
+                android:text="Kamu gakharus menghadapi semuanya sendirian."
                 android:textColor="#4B6B58"
                 android:textSize="13sp" />
 

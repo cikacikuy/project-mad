@@ -19,7 +19,7 @@
         android:layout_weight="1"
         android:fillViewport="true"
         android:clipToPadding="false"
-        android:paddingBottom="12dp">
+        android:paddingBottom="16dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -39,7 +39,8 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:paddingEnd="8dp">
 
                     <TextView
                         android:id="@+id/tvSapaan"
@@ -62,8 +63,9 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnNotifikasi"
                     style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_marginEnd="8dp"
                     android:contentDescription="Notifikasi"
                     android:insetLeft="0dp"
                     android:insetTop="0dp"
@@ -73,18 +75,41 @@
                     android:padding="0dp"
                     android:text=""
                     app:backgroundTint="#FFFFFF"
-                    app:cornerRadius="24dp"
-                    app:strokeColor="#BFE3CC"
+                    app:cornerRadius="23dp"
                     app:icon="@drawable/ic_nav_notification"
                     app:iconGravity="textStart"
                     app:iconPadding="0dp"
-                    app:iconSize="22dp"
-                    app:iconTint="#14532D" />
+                    app:iconSize="21dp"
+                    app:iconTint="#14532D"
+                    app:strokeColor="#BFE3CC"
+                    app:strokeWidth="1.5dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnKeluar"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:contentDescription="Keluar"
+                    android:insetLeft="0dp"
+                    android:insetTop="0dp"
+                    android:insetRight="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:padding="0dp"
+                    android:text=""
+                    app:backgroundTint="#FEF2F2"
+                    app:cornerRadius="23dp"
+                    app:icon="@drawable/ic_logout"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="20dp"
+                    app:iconTint="#C5392F"
+                    app:strokeColor="#FCA5A5"
+                    app:strokeWidth="1.5dp" />
             </LinearLayout>
 
             <!-- MOOD CHECK-IN -->
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardMoodCheckIn"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
@@ -182,7 +207,6 @@
                             android:text="" />
 
                         <RadioButton
-                            android:id="@+id/rbMood5"
                             android:layout_width="56dp"
                             android:layout_height="56dp"
                             android:layout_marginHorizontal="4dp"
@@ -195,7 +219,6 @@
                             android:foregroundTint="#D96A7A"
                             android:text="" />
                     </RadioGroup>
-
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnMoodSubmit"
@@ -220,7 +243,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:text="Private and safe. Pilihan mood kamu nggak dikirim ke sistem sekolah kok."
+                        android:text="Private and safe. Pilihan mood kamu gakdikirim ke sistem sekolah kok."
                         android:textColor="#789084"
                         android:textSize="11sp" />
                 </LinearLayout>
@@ -408,7 +431,6 @@
                     app:strokeWidth="1dp" />
             </LinearLayout>
 
-
             <!-- EDUCATION -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnEdukasi"
@@ -416,6 +438,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
                 android:layout_marginTop="10dp"
+                android:layout_marginBottom="16dp"
                 android:text="Pojok Edukasi"
                 android:textAllCaps="false"
                 android:textColor="#14532D"
@@ -426,20 +449,6 @@
                 app:iconGravity="textStart"
                 app:iconTint="#1B6B2E"
                 app:strokeColor="#BFE3CC" />
-
-            <!-- LOGOUT -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnKeluar"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginTop="14dp"
-                android:layout_marginBottom="12dp"
-                android:text="Keluar"
-                android:textAllCaps="false"
-                android:textColor="#C62828"
-                app:cornerRadius="16dp"
-                app:strokeColor="#C62828" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

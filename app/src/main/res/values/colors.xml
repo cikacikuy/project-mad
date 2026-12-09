@@ -2,7 +2,6 @@
 <resources>
     <!-- Palet utama (cocokkan dengan theme.css) -->
     <color name="kawan_dark_green">#334E4B</color>
-    <color name="kawan_sage">#52706B</color>
     <color name="kawan_sage_soft">#C5D8D1</color>
     <color name="kawan_rose">#B56A63</color>
     <color name="kawan_rose_soft">#D3A5A0</color>
@@ -13,13 +12,7 @@
     <color name="kawan_white">#FFFFFF</color>
     <color name="kawan_text">#24302E</color>
     <color name="kawan_text_soft">#5F7371</color>
-    <color name="kawan_text_on_dark">#FFFFFF</color>
-    <color name="kawan_text_on_dark_soft">#A9BDB9</color>
 
     <!-- Warna status laporan -->
-    <color name="status_diterima">#8FA6A1</color>
-    <color name="status_diproses">#C98B6B</color>
-    <color name="status_tindaklanjut">#4F7F78</color>
-    <color name="status_selesai">#6FA58A</color>
     <color name="urgensi_mendesak">#8B2E2E</color>
 </resources>

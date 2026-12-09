@@ -83,7 +83,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:layout_marginBottom="18dp"
-                        android:text="Masuk dulu, yuk. Ceritamu aman bersama kami."
+                        android:text="Masuk untuk melanjutkan. Semua informasi dijaga kerahasiaannya."
                         android:textColor="#4B6B58"
                         android:textSize="13sp" />
 
@@ -91,7 +91,7 @@
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Email sekolah atau pribadimu"
+                        android:hint="Email sekolah atau pribadi"
                         app:boxCornerRadiusBottomEnd="16dp"
                         app:boxCornerRadiusBottomStart="16dp"
                         app:boxCornerRadiusTopEnd="16dp"

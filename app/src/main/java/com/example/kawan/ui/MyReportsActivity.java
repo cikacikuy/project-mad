@@ -122,7 +122,7 @@ public class MyReportsActivity extends AppCompatActivity {
 
             h.tvStatus.setText(r.status);
             int statusColor = getStatusColor(r.status);
-            h.viewAccent.setBackgroundColor(urgent ? Color.parseColor("#C62828") : statusColor);
+            h.viewAccent.setBackgroundColor(urgent ? Color.parseColor("#E11D48") : statusColor);
 
             GradientDrawable bg = new GradientDrawable();
             bg.setCornerRadius(24f);
@@ -133,10 +133,10 @@ public class MyReportsActivity extends AppCompatActivity {
         }
 
         private int getStatusColor(String status) {
-            if (Konstanta.Status.DIPROSES.equals(status)) return Color.parseColor("#EF6C00");
-            if (Konstanta.Status.DITINDAKLANJUTI.equals(status)) return Color.parseColor("#1565C0");
-            if (Konstanta.Status.SELESAI.equals(status)) return Color.parseColor("#2E7D32");
-            return Color.parseColor("#6D4C41"); // Diterima
+            if (Konstanta.Status.DIPROSES.equals(status)) return Color.parseColor("#D97706");        // Kuning-Amber
+            if (Konstanta.Status.DITINDAKLANJUTI.equals(status)) return Color.parseColor("#7C3AED"); // Ungu
+            if (Konstanta.Status.SELESAI.equals(status)) return Color.parseColor("#16A34A");         // Hijau
+            return Color.parseColor("#0284C7");                                                      // Biru (Diterima)
         }
 
         @Override

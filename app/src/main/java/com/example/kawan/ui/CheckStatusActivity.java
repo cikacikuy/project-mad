@@ -1,9 +1,15 @@
 package com.example.kawan.ui;
 
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -27,8 +33,9 @@ public class CheckStatusActivity extends AppCompatActivity {
     private Button btnCheck;
     private View cardResult;
     private View cardHistory;
-    private TextView tvResult;
-    private TextView tvHistory;
+    private TextView tvResultMessage;
+    private TextView tvHistoryEmpty;
+    private LinearLayout layoutTimeline;
 
     private final ReportRepository repository = new ReportRepository();
 
@@ -43,8 +50,9 @@ public class CheckStatusActivity extends AppCompatActivity {
         btnCheck = findViewById(R.id.btnCheck);
         cardResult = findViewById(R.id.cardResult);
         cardHistory = findViewById(R.id.cardHistory);
-        tvResult = findViewById(R.id.tvResult);
-        tvHistory = findViewById(R.id.tvHistory);
+        tvResultMessage = findViewById(R.id.tvResultMessage);
+        tvHistoryEmpty = findViewById(R.id.tvHistoryEmpty);
+        layoutTimeline = findViewById(R.id.layoutTimeline);
 
         btnCheck.setOnClickListener(v -> checkStatus());
 
@@ -66,8 +74,8 @@ public class CheckStatusActivity extends AppCompatActivity {
         btnCheck.setEnabled(false);
         cardResult.setVisibility(View.VISIBLE);
         cardHistory.setVisibility(View.GONE);
-        tvResult.setText("Sedang mencari laporan...");
-        tvHistory.setText("");
+        tvResultMessage.setText("Sedang mencari laporan...");
+        layoutTimeline.removeAllViews();
 
         repository.getReportById(ticket, new Callback<Report>() {
             @Override
@@ -75,29 +83,22 @@ public class CheckStatusActivity extends AppCompatActivity {
                 btnCheck.setEnabled(true);
 
                 if (report == null) {
-                    tvResult.setText("Kode tiket tidak ditemukan. Coba periksa lagi huruf dan angkanya ya.");
+                    cardResult.setVisibility(View.VISIBLE);
+                    tvResultMessage.setText("Kode tiket tidak ditemukan. Coba periksa lagi huruf dan angkanya ya.");
                     return;
                 }
 
-                tvResult.setText(
-                        "Kode Tiket: " + report.id +
-                                "\nStatus Laporan: " + report.status
-                );
-
+                // Tiket ditemukan: sembunyikan kartu tengah dan langsung tampilkan riwayat
+                cardResult.setVisibility(View.GONE);
                 loadHistory(ticket);
             }
 
             @Override
             public void onError(String message) {
                 btnCheck.setEnabled(true);
-                tvResult.setText("Kode tiket tidak ditemukan.");
+                cardResult.setVisibility(View.VISIBLE);
+                tvResultMessage.setText("Kode tiket tidak ditemukan.");
                 cardHistory.setVisibility(View.GONE);
-
-                Toast.makeText(
-                        CheckStatusActivity.this,
-                        message == null ? "Terjadi kesalahan." : message,
-                        Toast.LENGTH_SHORT
-                ).show();
             }
         });
     }
@@ -107,40 +108,165 @@ public class CheckStatusActivity extends AppCompatActivity {
             @Override
             public void onSuccess(List<StatusUpdate> updates) {
                 cardHistory.setVisibility(View.VISIBLE);
-                StringBuilder history = new StringBuilder();
-                history.append("Riwayat Perubahan Status\n\n");
+                layoutTimeline.removeAllViews();
 
                 if (updates == null || updates.isEmpty()) {
-                    history.append("Guru BK belum kasih perubahan status.");
-                } else {
-                    SimpleDateFormat dateFormat =
-                            new SimpleDateFormat("dd-MM-yyyy HH:mm", Locale.getDefault());
-
-                    for (StatusUpdate update : updates) {
-                        history.append("Status: ")
-                                .append(update.status)
-                                .append("\n");
-
-                        String pesan = (update.message == null || update.message.trim().isEmpty())
-                                ? "-" : update.message;
-                        history.append("Pesan: ")
-                                .append(pesan)
-                                .append("\n");
-
-                        history.append("Tanggal: ")
-                                .append(dateFormat.format(new Date(update.createdAt)))
-                                .append("\n\n");
-                    }
+                    tvHistoryEmpty.setVisibility(View.VISIBLE);
+                    tvHistoryEmpty.setText("Guru BK belum memberikan pembaruan status.");
+                    return;
                 }
 
-                tvHistory.setText(history.toString().trim());
+                tvHistoryEmpty.setVisibility(View.GONE);
+                SimpleDateFormat dateFormat =
+                        new SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.getDefault());
+
+                for (int i = 0; i < updates.size(); i++) {
+                    StatusUpdate update = updates.get(i);
+                    boolean isLast = (i == updates.size() - 1);
+                    String formattedDate = dateFormat.format(new Date(update.createdAt));
+                    addTimelineItem(update, formattedDate, isLast);
+                }
             }
 
             @Override
             public void onError(String message) {
                 cardHistory.setVisibility(View.VISIBLE);
-                tvHistory.setText("Riwayat belum dapat dimuat.");
+                tvHistoryEmpty.setVisibility(View.VISIBLE);
+                tvHistoryEmpty.setText("Riwayat belum dapat dimuat.");
             }
         });
+    }
+
+    private void addTimelineItem(StatusUpdate update, String formattedDate, boolean isLast) {
+        int[] colors = getStatusColors(update.status);
+        int mainColor = colors[0];
+        int pastelBg = colors[1];
+
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        ));
+
+        // --- KOLOM KIRI: TITIK & GARIS PENGHUBUNG ---
+        LinearLayout leftCol = new LinearLayout(this);
+        leftCol.setOrientation(LinearLayout.VERTICAL);
+        leftCol.setGravity(Gravity.CENTER_HORIZONTAL);
+        LinearLayout.LayoutParams leftParams = new LinearLayout.LayoutParams(
+                dp(24),
+                ViewGroup.LayoutParams.MATCH_PARENT
+        );
+        leftParams.rightMargin = dp(10);
+        leftCol.setLayoutParams(leftParams);
+
+        View dot = new View(this);
+        LinearLayout.LayoutParams dotParams = new LinearLayout.LayoutParams(dp(14), dp(14));
+        dotParams.topMargin = dp(4);
+        dot.setLayoutParams(dotParams);
+        GradientDrawable dotBg = new GradientDrawable();
+        dotBg.setShape(GradientDrawable.OVAL);
+        dotBg.setColor(mainColor);
+        dotBg.setStroke(dp(3), pastelBg);
+        dot.setBackground(dotBg);
+        leftCol.addView(dot);
+
+        if (!isLast) {
+            View line = new View(this);
+            LinearLayout.LayoutParams lineParams = new LinearLayout.LayoutParams(dp(2), 0, 1f);
+            lineParams.topMargin = dp(4);
+            line.setLayoutParams(lineParams);
+            line.setBackgroundColor(Color.parseColor("#D1E7DD"));
+            leftCol.addView(line);
+        }
+
+        row.addView(leftCol);
+
+        // --- KOLOM KANAN: KONTEN RIWAYAT ---
+        LinearLayout rightCol = new LinearLayout(this);
+        rightCol.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams rightParams = new LinearLayout.LayoutParams(
+                0,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                1f
+        );
+        rightParams.bottomMargin = isLast ? 0 : dp(18);
+        rightCol.setLayoutParams(rightParams);
+
+        LinearLayout headerRow = new LinearLayout(this);
+        headerRow.setOrientation(LinearLayout.HORIZONTAL);
+        headerRow.setGravity(Gravity.CENTER_VERTICAL);
+
+        TextView tvBadge = new TextView(this);
+        tvBadge.setText(update.status);
+        tvBadge.setTextSize(11);
+        tvBadge.setTextColor(Color.WHITE);
+        tvBadge.setTypeface(null, Typeface.BOLD);
+        tvBadge.setPadding(dp(10), dp(4), dp(10), dp(4));
+        GradientDrawable badgeBg = new GradientDrawable();
+        badgeBg.setCornerRadius(dp(12));
+        badgeBg.setColor(mainColor);
+        tvBadge.setBackground(badgeBg);
+        headerRow.addView(tvBadge);
+
+        View spacer = new View(this);
+        spacer.setLayoutParams(new LinearLayout.LayoutParams(0, 1, 1f));
+        headerRow.addView(spacer);
+
+        TextView tvDate = new TextView(this);
+        tvDate.setText(formattedDate);
+        tvDate.setTextSize(11);
+        tvDate.setTextColor(Color.parseColor("#6B8A77"));
+        headerRow.addView(tvDate);
+
+        rightCol.addView(headerRow);
+
+        LinearLayout msgBox = new LinearLayout(this);
+        msgBox.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams msgBoxParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        );
+        msgBoxParams.topMargin = dp(8);
+        msgBox.setLayoutParams(msgBoxParams);
+        msgBox.setPadding(dp(14), dp(10), dp(14), dp(10));
+
+        GradientDrawable boxBg = new GradientDrawable();
+        boxBg.setCornerRadius(dp(14));
+        boxBg.setColor(pastelBg);
+        msgBox.setBackground(boxBg);
+
+        String pesan = (update.message == null || update.message.trim().isEmpty())
+                ? "Tidak ada catatan tambahan."
+                : update.message.trim();
+
+        TextView tvMsg = new TextView(this);
+        tvMsg.setText(pesan);
+        tvMsg.setTextSize(13);
+        tvMsg.setLineSpacing(dp(2), 1f);
+        tvMsg.setTextColor(Color.parseColor("#1E293B"));
+        msgBox.addView(tvMsg);
+
+        rightCol.addView(msgBox);
+        row.addView(rightCol);
+
+        layoutTimeline.addView(row);
+    }
+
+    private int[] getStatusColors(String status) {
+        String key = status == null ? "" : status.toLowerCase();
+        if (key.contains("diproses")) {
+            return new int[]{Color.parseColor("#D97706"), Color.parseColor("#FEF3C7")}; // Kuning-Amber
+        } else if (key.contains("ditindaklanjuti")) {
+            return new int[]{Color.parseColor("#7C3AED"), Color.parseColor("#F3E8FF")}; // Ungu
+        } else if (key.contains("selesai")) {
+            return new int[]{Color.parseColor("#16A34A"), Color.parseColor("#DCFCE7")}; // Hijau
+        } else {
+            return new int[]{Color.parseColor("#0284C7"), Color.parseColor("#E0F2FE")}; // Biru (Diterima)
+        }
+    }
+
+    private int dp(int value) {
+        return (int) (value * getResources().getDisplayMetrics().density);
     }
 }

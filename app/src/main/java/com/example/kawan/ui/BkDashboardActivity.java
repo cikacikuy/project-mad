@@ -32,6 +32,7 @@ import com.example.kawan.data.FcmTokenManager;
 import com.example.kawan.model.Konstanta;
 import com.example.kawan.model.Report;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -118,10 +119,17 @@ public class BkDashboardActivity extends AppCompatActivity {
                 )));
 
         btnKeluar.setOnClickListener(v -> {
-            new AuthRepository().logout();
-            Intent intent = new Intent(BkDashboardActivity.this, LoginActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
+            new MaterialAlertDialogBuilder(this)
+                    .setTitle("Keluar dari Akun?")
+                    .setMessage("Anda perlu masuk kembali untuk memantau laporan dan jadwal konseling siswa.")
+                    .setNegativeButton("Batal", null)
+                    .setPositiveButton("Keluar", (dialog, which) -> {
+                        new AuthRepository().logout();
+                        Intent intent = new Intent(BkDashboardActivity.this, LoginActivity.class);
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                    })
+                    .show();
         });
     }
 
@@ -147,7 +155,8 @@ public class BkDashboardActivity extends AppCompatActivity {
                     TextView tv = (TextView) v;
                     tv.setTextColor(Color.parseColor("#14532D"));
                     tv.setTextSize(14);
-                    tv.setTypeface(tv.getTypeface(), Typeface.NORMAL);                }
+                    tv.setTypeface(tv.getTypeface(), Typeface.NORMAL);
+                }
                 return v;
             }
 

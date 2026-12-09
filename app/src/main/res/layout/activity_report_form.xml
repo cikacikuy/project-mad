@@ -62,7 +62,7 @@
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="18dp"
                 android:lineSpacingExtra="2dp"
-                android:text="Tulis sebisamu, kamu ga harus buru-buru. Identitasmu bisa disembunyikan dari Guru BK."
+                android:text="Tulis sebisamu, kamu gakharus buru-buru. Identitasmu bisa disembunyikan dari Guru BK."
                 android:textColor="#4B6B58"
                 android:textSize="13sp" />
 
@@ -92,7 +92,6 @@
                         android:textStyle="bold" />
 
                     <RadioGroup
-                        android:id="@+id/rgPeran"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
@@ -112,7 +111,6 @@
                             app:useMaterialThemeColors="false" />
 
                         <RadioButton
-                            android:id="@+id/rbSaksi"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:minHeight="36dp"

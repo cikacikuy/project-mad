@@ -79,7 +79,7 @@
             android:gravity="center"
             android:lineSpacingExtra="3dp"
             android:padding="24dp"
-            android:text="Kamu belum buat laporan, nih. Semoga harimu selalu aman ya."
+            android:text="Kamu belum buat laporan, nih. Semogakharimu selalu aman ya."
             android:textColor="#4B6B58"
             android:textSize="14sp"
             android:visibility="gone" />

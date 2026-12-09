@@ -185,11 +185,11 @@ public class SiswaHomeActivity extends AppCompatActivity {
 
         if (selectedId == R.id.rbMood1) {
 
-            feedback = "Yay, ikut happy! Semoga harimu makin seru ke depannya.";
+            feedback = "Yay, ikut happy! Semogakharimu makin seru ke depannya.";
 
         } else if (selectedId == R.id.rbMood2) {
 
-            feedback = "Seneng bacanya. Semoga rasa tenang ini terus nemenin aktivitasmu hari ini ya.";
+            feedback = "Seneng bacanya. Semogakrasa tenang ini terus nemenin aktivitasmu hari ini ya.";
 
         } else if (selectedId == R.id.rbMood3) {
 

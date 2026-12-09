@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_home_gradient"
@@ -63,7 +62,7 @@
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="18dp"
                 android:lineSpacingExtra="2dp"
-                android:text="Kalau lagi merasa berat atau nggak aman, jangan ditahan sendiri. Hubungi kontak di bawah ini ya."
+                android:text="Kalau lagi merasa berat atau gakaman, jangan ditahan sendiri. Hubungi kontak di bawah ini ya."
                 android:textColor="#4B6B58"
                 android:textSize="13sp" />
 

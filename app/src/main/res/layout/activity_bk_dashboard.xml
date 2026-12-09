@@ -27,7 +27,7 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- BARIS ATAS: SAPAAN BESAR ALA SISWA HOME + IKON NOTIFIKASI BULAT -->
+            <!-- BARIS ATAS: SAPAAN + NOTIFIKASI & KELUAR DI POJOK KANAN ATAS -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -38,7 +38,7 @@
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="12dp"
+                    android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
@@ -50,7 +50,7 @@
                         android:maxLines="1"
                         android:text="Halo, Guru BK!"
                         android:textColor="#14532D"
-                        android:textSize="28sp"
+                        android:textSize="26sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -59,31 +59,56 @@
                         android:layout_marginTop="2dp"
                         android:text="Ruang aman untuk mendampingi siswa."
                         android:textColor="#4B6B58"
-                        android:textSize="14sp" />
+                        android:textSize="13sp" />
                 </LinearLayout>
 
                 <!-- TOMBOL IKON NOTIFIKASI BULAT -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/btnNotifikasi"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_marginEnd="8dp"
                     android:clickable="true"
                     android:contentDescription="Notifikasi"
                     android:focusable="true"
                     app:cardBackgroundColor="#FFFFFF"
-                    app:cardCornerRadius="24dp"
+                    app:cardCornerRadius="23dp"
                     app:cardElevation="0dp"
                     app:strokeColor="#BFE3CC"
                     app:strokeWidth="1.5dp">
 
                     <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
+                        android:layout_width="21dp"
+                        android:layout_height="21dp"
                         android:layout_gravity="center"
                         android:contentDescription="Ikon Notifikasi"
                         android:src="@drawable/ic_nav_notification"
                         app:tint="#14532D" />
                 </com.google.android.material.card.MaterialCardView>
+
+                <!-- TOMBOL KELUAR BULAT -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnKeluar"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:contentDescription="Keluar"
+                    android:insetLeft="0dp"
+                    android:insetTop="0dp"
+                    android:insetRight="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:padding="0dp"
+                    android:text=""
+                    app:backgroundTint="#FEF2F2"
+                    app:cornerRadius="23dp"
+                    app:icon="@drawable/ic_logout"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="20dp"
+                    app:iconTint="#C5392F"
+                    app:strokeColor="#FCA5A5"
+                    app:strokeWidth="1.5dp" />
             </LinearLayout>
 
             <!-- KARTU RINGKASAN & AKSI CEPAT (PEACH-AMBER HANGAT) -->
@@ -278,26 +303,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
+                android:layout_marginBottom="20dp"
                 android:clipToPadding="false"
                 android:nestedScrollingEnabled="false" />
-
-            <!-- TOMBOL KELUAR -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnKeluar"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="20dp"
-                android:text="Keluar"
-                android:textAllCaps="false"
-                android:textColor="#C5392F"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                app:backgroundTint="#FEF2F2"
-                app:cornerRadius="18dp"
-                app:strokeColor="#FCA5A5"
-                app:strokeWidth="1.5dp" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
